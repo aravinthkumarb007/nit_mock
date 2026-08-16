@@ -1,0 +1,17 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_日工大通信発送先管理保守.xlsx",
+  "procedure_or_object_name": "N/A (Node update/delete)",
+  "schema": "NITAS DATA MODEL",
+  "tables": [
+    "001_T_日工大通信発送先",
+    "001_TCD_学校住所"
+  ],
+  "key_columns": [
+    "ID"
+  ],
+  "description": "Updates existing record keyed by ID; references school address master for school lookups."
+}
+

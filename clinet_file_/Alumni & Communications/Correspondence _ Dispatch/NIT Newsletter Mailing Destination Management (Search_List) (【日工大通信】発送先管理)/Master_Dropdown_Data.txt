@@ -1,0 +1,9 @@
+Master / Dropdown Data
+======================
+
+1. 001_TBL_発送分類 (Mailing Category Master)
+
+2. 001_TCD_学校住所 (School Address Master)
+
+3. 001_TBL_都道府県 (Prefecture Master)
+

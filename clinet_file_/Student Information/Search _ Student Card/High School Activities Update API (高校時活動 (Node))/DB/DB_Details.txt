@@ -1,0 +1,18 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_高校時活動.xlsx",
+  "procedure_or_object_name": "DB mapping for /sss/beforeentranceinformation/u",
+  "schema": "N/A (Node/DB2 mapping)",
+  "tables": [
+    "002_高校時活動状況MST",
+    "002_高校担任"
+  ],
+  "key_columns": [
+    "学籍分類CD",
+    "学籍番号"
+  ],
+  "description": "Node-to-DB2 mapping updating up to 3 club activities plus remarks in 002_高校時活動状況MST, and up to 3 homeroom teacher names plus 'closest teacher' in 002_高校担任, keyed by student category and student ID; backs R214."
+}
+

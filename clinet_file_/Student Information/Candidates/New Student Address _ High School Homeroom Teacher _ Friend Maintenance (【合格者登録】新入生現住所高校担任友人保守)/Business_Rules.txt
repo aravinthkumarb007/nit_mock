@@ -1,0 +1,13 @@
+Business Rules
+==============
+
+1. Report ID R206; navigated from R205 (新入生検索・一覧); updates T_学生現住所友人高校担任 table.
+
+2. Address dropdown/選択肢 for 住居区分 (residence type) changed (H-C-00019).
+
+3. When 都道府県 (prefecture) is updated, the corresponding 都道府県CD is also set on 学生現住所MST simultaneously.
+
+4. 区郡市 (ward/city) can potentially be auto-derived from postal code (郵便番号) per note in the design.
+
+5. Department name shown uses latest-flag filter for consistency with other screens (H-C-00185).
+

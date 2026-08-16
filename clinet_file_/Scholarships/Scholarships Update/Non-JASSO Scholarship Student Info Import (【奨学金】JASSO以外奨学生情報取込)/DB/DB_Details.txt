@@ -1,0 +1,16 @@
+Database Details
+================
+
+1. {
+  "file": "DB2_設計書_20_奨学金情報_201_JASSO以外奨学金情報登録.xlsx",
+  "procedure_or_object_name": "pr_JASSO以外奨学金情報登録",
+  "schema": "CARATDATA",
+  "tables": [
+    "511_WT_奨学金取込 (source/work table)",
+    "002_T_奨学金情報 (target)",
+    "002_T_奨学金変更履歴 (target)"
+  ],
+  "key_columns": "PK1: 学生分類CD; PK2: 学籍番号; PK3: 奨学金No",
+  "description": "Reads the Non-JASSO scholarship import work table and registers Non-JASSO scholarship student info into the scholarship info table and scholarship change-history table."
+}
+

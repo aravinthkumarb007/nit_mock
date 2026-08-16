@@ -1,0 +1,17 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_学生登録カードCSV一括取込.xlsx",
+  "api_or_function_name": "/mng/studentregistercardcsvimport",
+  "method_or_type": "POST (screen, application/x-www-form-urlencoded)",
+  "description": "Displays the CSV upload screen for bulk-importing student registration card data exported from the web application system."
+}
+
+2. {
+  "file": "01_基本設計/Node/Node_設計書_学生登録カードCSV一括取込.xlsx",
+  "api_or_function_name": "/mng/studentregistercardcsvimport/fileupload (FN0003)",
+  "method_or_type": "POST (multipart/form-data)",
+  "description": "Reads the uploaded CSV, validates it, loads rows into work table 010_WT_学生登録カード取込, verifies each exam number exists in 010_T_学生現住所友人高校担任, then calls pr学生登録カード取込作業処理 to update the target table. Supports a forceexecute flag identical in behavior to the survey CSV import."
+}
+

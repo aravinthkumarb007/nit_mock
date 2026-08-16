@@ -1,0 +1,21 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Db2/DB2_設計書_2_学籍番号登録_25_学籍番号登録（大学院生）.xlsx",
+  "procedure_or_object_name": "ｂｔ_25_学籍番号登録（大学院生）",
+  "schema": "CARATDATA",
+  "tables": [
+    "010_T_大学院合格者調査票出身校",
+    "010_T_合格者調査票",
+    "010_TBL_合格者調査票_処理年度設定"
+  ],
+  "key_columns": [
+    "受験番号",
+    "DB学生分類CD",
+    "DB学籍番号",
+    "学籍番号"
+  ],
+  "description": "Updates the 学籍番号 (and related fields) in 010_T_合格者調査票 for graduate students using 学籍番号 values sourced from 010_T_大学院合格者調査票出身校, joined with the processing-year/term master to scope the target records."
+}
+

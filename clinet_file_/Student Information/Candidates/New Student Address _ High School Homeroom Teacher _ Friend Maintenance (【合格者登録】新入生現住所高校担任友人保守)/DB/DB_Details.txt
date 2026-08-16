@@ -1,0 +1,24 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Cognos/R206_Cognos_設計書_【合格者登録】新入生現住所高校担任友人保守.xlsx",
+  "procedure_or_object_name": "N/A (Cognos edit report backed by Db2 update, exact Node/procedure not detailed in this file)",
+  "schema": "CARATDATA / NITAS DATA MODEL",
+  "tables": [
+    "010_T_学生現住所友人高校担任",
+    "002_学籍番号管理MST",
+    "002_学籍基本情報MST",
+    "002_学生現住所MST",
+    "001_TBL_都道府県"
+  ],
+  "key_columns": [
+    "表示学籍番号",
+    "学生分類CD",
+    "学籍番号",
+    "郵便番号",
+    "都道府県CD"
+  ],
+  "description": "Edit screen (R206) for maintaining a new student's current address, on-campus friends, and high-school homeroom teacher information; updates 010_T_学生現住所友人高校担任 and related address master."
+}
+

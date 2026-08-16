@@ -1,0 +1,24 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Db2/DB2_設計書_3_学籍番号MST登録_31_学籍番号、学籍基本MST登録.xlsx",
+  "procedure_or_object_name": "bt_31_学籍番号、学籍基本MST登録",
+  "schema": "CARATDATA",
+  "tables": [
+    "010_T_合格者調査票",
+    "002_学籍基本情報MST",
+    "002_学籍番号管理MST",
+    "010_T_学籍番号変換DAT",
+    "010_TBL_合格者調査票_処理年度設定"
+  ],
+  "key_columns": [
+    "DB学生分類CD",
+    "DB学籍番号",
+    "学生分類CD",
+    "学籍番号",
+    "受験番号"
+  ],
+  "description": "Batch procedure that inserts/updates 002_学籍基本情報MST (basic enrollment master) from 010_T_合格者調査票, and inserts new-enrollment or re-enrollment rows into 002_学籍番号管理MST (student ID management master) for undergraduate and non-undergraduate additions as well as returning students (元在籍)."
+}
+

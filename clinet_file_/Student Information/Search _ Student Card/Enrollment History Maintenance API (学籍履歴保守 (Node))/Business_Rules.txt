@@ -1,0 +1,9 @@
+Business Rules
+==============
+
+1. Updated timestamp is always computed server-side as CURRENT_TIMESTAMP adjusted +9 hours (converted to JST) rather than accepted from the client.
+
+2. The delete flag in the update/delete endpoint is used only for branching logic in the API and is never written to the database.
+
+3. 生死区分 update on 002_学籍基本情報 only ever performs an UPDATE, even during the 'registration' flow — no insert path exists for that table from this API.
+

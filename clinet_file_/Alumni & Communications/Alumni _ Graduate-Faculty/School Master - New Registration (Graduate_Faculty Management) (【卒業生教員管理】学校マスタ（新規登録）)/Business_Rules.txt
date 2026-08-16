@@ -1,0 +1,9 @@
+Business Rules
+==============
+
+1. Reached via navigation from R235 '学校マスタ追加' button.
+
+2. School category (kbn) fixed values: 0 = elementary/junior-high, 1 = high school.
+
+3. School code acts as part of the primary key together with kbn (registration only).
+

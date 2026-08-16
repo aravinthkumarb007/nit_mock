@@ -1,0 +1,13 @@
+Business Rules
+==============
+
+1. Visible mailing categories differ by logged-in department.
+
+2. Category code 99 aggregates codes 6-13; category code 98 aggregates codes 6-10.
+
+3. When mailing category is 1, 2, or 22, school code + school name displayed with drill-through to school master update screen.
+
+4. 'New Add' button navigates to mailing destination new registration screen.
+
+5. Clicking on principal name/full name drill-throughs to Graduate/Faculty Management Search screen.
+

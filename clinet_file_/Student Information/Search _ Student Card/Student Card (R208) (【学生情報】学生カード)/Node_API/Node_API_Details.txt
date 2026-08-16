@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Cognos/R208_Cognos_設計書_【学生情報】学生カード.xlsx",
+  "api_or_function_name": "R208 【学生情報】学生カード (Cognos report, report group: システム部/学生支援課/後援会)",
+  "method_or_type": "Cognos report (HTML + PDF output, on-demand)",
+  "description": "Consolidated single-student profile screen displaying student ID, name (kanji/kana), birthdate, admission info, student ID card validity, locker number, nationality, department/grade/enrollment category, blood type, lab assignment, freshman seminar teacher, current address, guarantor info, scholarship info, health checkup info, and high school activities. Includes an appendix SQL joining student ID management, basic info, emergency contact, address, family, guarantor, hobby, qualification, homeroom, friend, lab assignment, freshman seminar, and locker-loan tables. Provides buttons to print, view enrollment history, and (for eligible departments) fill out a new-student survey."
+}
+

@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Cognos/R03_Cognos_設計書_学生カード.xlsx",
+  "api_or_function_name": "R03 学生カード (Cognos report, report group: 学生健康管理)",
+  "method_or_type": "Cognos report (HTML output, on-demand)",
+  "description": "Legacy student card report displaying origin high school, homeroom teachers, hobbies, high school club activities, qualifications, and family composition for a single student, sourced from 002_入学資格状況MST, 002_高校担任, 002_趣味特技MST, 002_高校時活動状況MST, 002_資格免許MST, and 002_家族構成MST."
+}
+

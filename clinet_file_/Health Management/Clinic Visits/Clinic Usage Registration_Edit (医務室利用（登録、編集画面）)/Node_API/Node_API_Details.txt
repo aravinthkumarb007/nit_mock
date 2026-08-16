@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_医務室利用.xlsx",
+  "api_or_function_name": "/hpec/usageinfo/i (FN0061) and /hpec/usageinfo/u (FN0062)",
+  "method_or_type": "POST",
+  "description": "Registers or updates a clinic usage/visit record (date, time, student classification, student ID, disease classification, disease name, symptom/treatment notes, signature, grade)."
+}
+

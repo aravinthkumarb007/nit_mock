@@ -1,0 +1,7 @@
+Business Rules
+==============
+
+1. Supports full CRUD: new registration (02_2 screen), update, and delete (via a delete checkbox on the confirmation screen).
+
+2. Delete checkbox takes precedence: if checked, any other entered fields on that row are ignored.
+

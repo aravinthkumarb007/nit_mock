@@ -1,0 +1,19 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Db2/DB2_設計書_2_学籍番号登録_21_辞退者登録.xlsx",
+  "procedure_or_object_name": "bt_21_辞退者登録",
+  "schema": "CARATDATA",
+  "tables": [
+    "009_入学辞退者",
+    "010_T_合格者調査票"
+  ],
+  "key_columns": [
+    "受験番号",
+    "DB学生分類CD",
+    "DB学籍番号"
+  ],
+  "description": "Batch procedure that reads applicants marked as withdrawn (入学辞退) from the input table 009_入学辞退者 and updates the corresponding 010_T_合格者調査票 rows, joined on the exam number."
+}
+

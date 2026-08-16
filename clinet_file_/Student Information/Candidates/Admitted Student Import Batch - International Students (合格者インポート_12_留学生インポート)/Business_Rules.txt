@@ -1,0 +1,13 @@
+Business Rules
+==============
+
+1. If 氏名名 (given name) is blank, splits the combined 氏名姓 field into surname/given-name using fnc_姓name/fnc_名name; otherwise uses 氏名姓/氏名名 directly.
+
+2. Fixed classification value 学生分類='留学生別科' applied.
+
+3. 学籍番号 constructed with prefix '20' plus 6 digits of 表示学籍番号.
+
+4. Registration timestamp (登録日時) set via fnc_JST日時 function.
+
+5. Only rows with 処理日付 between P_FROM日付 and P_TO日付 processed.
+

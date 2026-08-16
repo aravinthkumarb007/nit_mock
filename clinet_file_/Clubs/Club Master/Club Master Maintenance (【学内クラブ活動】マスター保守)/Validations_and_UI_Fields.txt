@@ -1,0 +1,11 @@
+Validations & UI Fields
+=======================
+
+1. 登録クラブコード and 登録クラブ名 are required.
+
+2. 登録クラブ名 must be 40 characters or fewer.
+
+3. 代表責任者入力 must be 7 characters or fewer.
+
+4. 役員1入力 must reference an existing student ID.
+

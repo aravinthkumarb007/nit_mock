@@ -1,0 +1,5 @@
+Shared Dependencies
+===================
+
+1. Uses same club/member master data as other club reports
+

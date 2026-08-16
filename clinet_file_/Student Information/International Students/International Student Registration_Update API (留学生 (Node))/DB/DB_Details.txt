@@ -1,0 +1,18 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_留学生.xlsx",
+  "procedure_or_object_name": "DB mapping for /internationalStudent/i and /internationalStudent/u",
+  "schema": "N/A (Node/DB2 mapping)",
+  "tables": [
+    "002_留学生",
+    "002_留学生_変更履歴"
+  ],
+  "key_columns": [
+    "学生分類CD",
+    "学籍番号"
+  ],
+  "description": "Node-to-DB2 mapping registering or updating international student residence details in 002_留学生, and duplicating the same data into 002_留学生_変更履歴 for change history tracking on both insert and update."
+}
+

@@ -1,0 +1,9 @@
+Business Rules
+==============
+
+1. Package layer hierarchy: DatabaseView -> Business View (Tran/Mast namespaces) -> Presentation View (健康管理センター, 学修支援センター packages).
+
+2. Row-level/group security expressions defined centrally to filter data by logged-in user's group.
+
+3. Two packages published: 健康管理センター and 学修支援センター.
+

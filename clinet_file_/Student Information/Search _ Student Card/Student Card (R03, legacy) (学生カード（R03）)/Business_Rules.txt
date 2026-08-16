@@ -1,0 +1,5 @@
+Business Rules
+==============
+
+1. Displays read-only aggregated pre-admission and personal background data for one student across several master tables.
+

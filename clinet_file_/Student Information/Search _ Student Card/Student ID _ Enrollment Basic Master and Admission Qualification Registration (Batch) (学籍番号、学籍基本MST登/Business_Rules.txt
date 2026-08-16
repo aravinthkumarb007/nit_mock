@@ -1,0 +1,11 @@
+Business Rules
+==============
+
+1. Enrollment category (学籍区分) is derived from the examinee number's first two digits: ranges 81-85/87-88/93-94 map to '編入学' (transfer admission), 98-99 map to '再入学' (re-admission), otherwise '入学' (admission); student category codes 4, 5, 7 map to '開始' (start) instead.
+
+2. Returning students (元在籍) are distinguished from newly admitted students by whether a prior student ID already exists.
+
+3. Records are not inserted into 002_学籍番号管理MST if a matching student category/ID combination is already present.
+
+4. Admission qualification records for undergraduate students draw high school graduation data from 010_T_手続台帳; for graduate/research/auditing/international-preparatory students, the origin school table 010_T_大学院合格者調査票出身校 is used instead.
+

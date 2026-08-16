@@ -1,0 +1,9 @@
+Validations & UI Fields
+=======================
+
+1. Same field-level validations as New Registration screen.
+
+2. Delete flag must be 0 (update) or 1 (delete).
+
+3. ID must be a positive integer.
+

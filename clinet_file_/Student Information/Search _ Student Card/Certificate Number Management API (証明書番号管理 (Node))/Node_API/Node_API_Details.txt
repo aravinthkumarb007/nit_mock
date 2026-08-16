@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_証明書番号管理.xlsx",
+  "api_or_function_name": "/certificate/i",
+  "method_or_type": "POST",
+  "description": "Registers a new certificate number allocation record; supports certificate numbering shown on graduation/transcript certificates (R242)."
+}
+

@@ -1,0 +1,13 @@
+Validations & UI Fields
+=======================
+
+1. Spring/fall credits: integer up to 3 digits, non-negative.
+
+2. Spring/fall GPA: numeric with up to 1 integer digit and 3 decimal digits.
+
+3. Placement test result: max 258 characters.
+
+4. Staff/person-in-charge: required, max 10 characters, restricted to a fixed dropdown list.
+
+5. Response content: max 2400 characters on main entry screen.
+

@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. fnc_学生分類CD returns TRUE/FALSE depending on whether the input code is registered in 001_学生分類CD, used by callers to validate student category code parameters.
+

@@ -17,7 +17,11 @@ import CandidatesLabels from './pages/Candidates/CandidatesLabels';
 import CandidatesPhotos from './pages/Candidates/CandidatesPhotos';
 import CandidatesNew from './pages/Candidates/CandidatesNew';
 import Scholarships from './pages/Scholarships'
-import LearningSupport from './pages/LearningSupport';
+import ConsultationSearch from './pages/AcademicSupport/ConsultationSearch';
+import ConsultationCard from './pages/AcademicSupport/ConsultationCard';
+import ReceptionSlipList from './pages/AcademicSupport/ReceptionSlipList';
+import ReceptionSlipForm from './pages/AcademicSupport/ReceptionSlipForm';
+import ReceptionSlipSummary from './pages/AcademicSupport/ReceptionSlipSummary';
 
 import HealthLedger from './pages/HealthManagement/HealthLedger';
 import HealthHistory from './pages/HealthManagement/HealthHistory';
@@ -34,10 +38,13 @@ import ClubsMaster from './pages/Clubs/ClubsMaster';
 import ClubsFormation from './pages/Clubs/ClubsFormation';
 import ClubsMembers from './pages/Clubs/ClubsMembers';
 import ClubsRoster from './pages/Clubs/ClubsRoster';
+import ClubsMemberCount from './pages/Clubs/ClubsMemberCount';
+import ClubsOrgHeadcount from './pages/Clubs/ClubsOrgHeadcount';
 
 import CorrespondenceSearch from './pages/Correspondence/CorrespondenceSearch';
 import CorrespondenceForm from './pages/Correspondence/CorrespondenceForm';
-import Alumni from './pages/Alumni';
+import AlumniSearch from './pages/Alumni/AlumniSearch';
+import AlumniSchoolMaster from './pages/Alumni/AlumniSchoolMaster';
 
 import BusinessRulesModuleList from './pages/BusinessRules/BusinessRulesModuleList';
 import BusinessRulesModuleDetail from './pages/BusinessRules/BusinessRulesModuleDetail';
@@ -75,8 +82,26 @@ export default function App() {
           <Route path="/candidates/photos" element={<CandidatesPhotos />} />
           <Route path="/candidates/new" element={<CandidatesNew />} />
 
-          {/* Module 2: Learning Support */}
-          <Route path="/learning-support" element={<LearningSupport />} />
+          {/* Module 2: Learning Support / Academic Support Center
+              (R24 Consultation Card, R25 Search, R26 Reception Slip List,
+              R27 Reception Slip Register/Edit, R28 Reception Slip Summary).
+              REBUILT (this pass): previously a single monolithic
+              LearningSupport.jsx implementing only R24-style free-text
+              counseling notes with the entire R26/R27/R28 reception-slip
+              flow (用件/項目/対応者/SA対応者/ファイル作成要否/time-range
+              tracking, full create/edit/delete) completely unbuilt — see
+              businessRules/learningSupport.js. Split into 5 real routes
+              matching each distinct Cognos report, mirroring the
+              Candidates/Scholarships/Correspondence split pattern used
+              elsewhere in this app. /learning-support is the R25 search
+              entry point (sidebar destination); the Consultation Card is
+              reached only via a search-result click (drillthrough D1, not
+              browsed to directly), matching R25's own design. */}
+          <Route path="/learning-support" element={<ConsultationSearch />} />
+          <Route path="/learning-support/card/:studentId" element={<ConsultationCard />} />
+          <Route path="/learning-support/reception" element={<ReceptionSlipList />} />
+          <Route path="/learning-support/reception/:id" element={<ReceptionSlipForm />} />
+          <Route path="/learning-support/summary" element={<ReceptionSlipSummary />} />
 
           {/* Module 3: Health Management */}
           <Route path="/health" element={<Navigate to="/health/ledger" replace />} />
@@ -97,12 +122,28 @@ export default function App() {
           <Route path="/scholarships/labels/:mode" element={<ScholarshipsLabels />} />
           <Route path="/scholarships/update" element={<ScholarshipsUpdate />} />
 
-          {/* Module 5: Clubs */}
+          {/* Module 5: Clubs (R221 Master Maintenance, R222 Member
+              Registration/Update, R223 Member Roster, R224 Formation
+              Notice, R225 Member Count by Grade, R226 Headcount by
+              Affiliated Organization). REBUILT (this pass): full reading of
+              all 6 Excel design workbooks + 2 Node interface docs confirmed
+              R221-R224 were already well-implemented by a prior pass (which
+              cited a different, now-superseded summary document rather than
+              this actual Excel corpus) — see businessRules/clubs.js for the
+              fixes made THIS pass: a duplicate-membership + student-
+              classification-CD check on R222, the "9999 = clear this field"
+              convention on R221, a mislabeled 加盟団体/学外加盟団体 field-pair
+              data-model bug, and — the most significant gap — R225 and R226
+              were entirely unbuilt (no route, no screen, no mockData
+              support existed anywhere for either). Both added as new
+              routes below. */}
           <Route path="/clubs" element={<Navigate to="/clubs/master" replace />} />
           <Route path="/clubs/master" element={<ClubsMaster />} />
           <Route path="/clubs/formation" element={<ClubsFormation />} />
           <Route path="/clubs/members" element={<ClubsMembers />} />
           <Route path="/clubs/roster" element={<ClubsRoster />} />
+          <Route path="/clubs/member-count" element={<ClubsMemberCount />} />
+          <Route path="/clubs/org-headcount" element={<ClubsOrgHeadcount />} />
 
           {/* Module 6: Correspondence / Dispatch (R231 search/list, R232
               update, R233 new registration) — rebuilt as 3 real routes per
@@ -117,8 +158,29 @@ export default function App() {
           <Route path="/correspondence/new" element={<CorrespondenceForm />} />
           <Route path="/correspondence/edit/:id" element={<CorrespondenceForm />} />
 
-          {/* Module 7: Alumni / Graduate-Faculty */}
-          <Route path="/alumni" element={<Alumni />} />
+          {/* Module 7: Alumni / Graduate-Faculty (R235 search/list, R236
+              school-master update, R237 school-master new registration).
+              REBUILT (this pass): the previous Alumni.jsx stored
+              alumni-teacher rows in a wholly separate `alumni` array with
+              its own save/delete functions and its own (different) job-
+              title master than Correspondence used for the identical field.
+              Full reading of R235/R236/R237 plus Correspondence's own
+              R231/R232/R233 confirmed alumni-teacher "records" are ordinary
+              001_T_日工大通信発送先 rows (発送分類CD IN (2,22)) — the SAME
+              table Module 6 manages, not a parallel one; see
+              businessRules/alumni.js for the full evidence trail (independently
+              produced sources on both sides agree). Rebuilt as 2 real
+              routes: /alumni (R235 search, sidebar entry, reads/writes the
+              shared dispatches array via mockDb.getAlumniTeachers()) and
+              /alumni/schools/:cd (R236/R237 school-master register/update,
+              drillthrough-only from either module — the sole write path for
+              the school master shared with Correspondence's own
+              school-search widget). New alumni-teacher registration routes
+              through Correspondence's own CorrespondenceForm (R233), exactly
+              as R235's own drill-through (D05/D09) specifies — not a
+              separate Alumni form. */}
+          <Route path="/alumni" element={<AlumniSearch />} />
+          <Route path="/alumni/schools/:cd" element={<AlumniSchoolMaster />} />
 
           {/* Business Rules — module list -> module detail */}
           <Route path="/business-rules" element={<BusinessRulesModuleList />} />

@@ -1,0 +1,7 @@
+Business Rules
+==============
+
+1. Registering or updating 002_留学生 automatically writes an identical copy of the change into 002_留学生_変更履歴 (change history) table for audit purposes.
+
+2. Department display for this screen follows the same admission-date-based department name resolution as other screens.
+

@@ -1,0 +1,9 @@
+Business Rules
+==============
+
+1. Environment variables configure DB2 connection, CORS allowed origins separately for Cognos and CSV bulk-upload origins.
+
+2. Column-level validation driven by config/*.json 'check' properties.
+
+3. Coding standards mandate JavaScript Standard Style and specific naming conventions.
+

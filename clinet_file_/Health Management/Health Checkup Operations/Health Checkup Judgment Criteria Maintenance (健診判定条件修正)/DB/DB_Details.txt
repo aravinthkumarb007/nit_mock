@@ -1,0 +1,17 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_健診判定基準.xlsx",
+  "procedure_or_object_name": "064_TBL_検査判定基準 register/update mapping",
+  "schema": "CARATDATA (implied)",
+  "tables": [
+    "064_TBL_検査判定基準"
+  ],
+  "key_columns": [
+    "年度",
+    "各種判定閾値"
+  ],
+  "description": "Registers a new fiscal year's judgment-criteria thresholds (copied from a prior year then edited) or updates an existing year's thresholds."
+}
+

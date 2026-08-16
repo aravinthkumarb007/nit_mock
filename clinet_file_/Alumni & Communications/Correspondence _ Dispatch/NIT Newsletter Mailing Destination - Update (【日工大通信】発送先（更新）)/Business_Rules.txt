@@ -1,0 +1,9 @@
+Business Rules
+==============
+
+1. Reached via navigation from R231, pre-populated with existing record data.
+
+2. Delete checkbox available: when checked, marks the selected record for deletion.
+
+3. ID field hidden on screen but used as the PK for update.
+

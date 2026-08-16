@@ -1,0 +1,7 @@
+Validations & UI Fields
+=======================
+
+1. P_メールアドレス required and must exist in 000_NITAS_ユーザー.
+
+2. P_学生分類CD1/CD2 combination validated: (2,7) and (3,7) rejected as invalid.
+

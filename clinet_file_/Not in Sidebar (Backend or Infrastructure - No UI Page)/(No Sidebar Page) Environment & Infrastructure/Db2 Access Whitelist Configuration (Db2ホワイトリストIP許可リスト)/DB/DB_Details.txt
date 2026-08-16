@@ -1,0 +1,7 @@
+Database Details
+================
+
+1. Governs whitelist IP configuration for the Db2 on Cloud instance.
+
+2. Whitelist entries cover global IP, DB replication/backup, Customer1-7 endpoints, Cognos, zeal main/backup, and NODE.js application endpoints.
+

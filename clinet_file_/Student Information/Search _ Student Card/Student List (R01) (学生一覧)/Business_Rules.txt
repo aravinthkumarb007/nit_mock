@@ -1,0 +1,13 @@
+Business Rules
+==============
+
+1. List is restricted to student category CD=1 (undergraduate) students.
+
+2. Department dropdown only shows departments where 最新フラグ (latest flag) = 1 and only lists departments belonging to student category 1.
+
+3. 'Enrolled only' checkbox defaults to checked, filtering to 学籍番号管理MST.在籍F = '*' when checked; unchecked shows all.
+
+4. Free-word search matches against a dedicated free-word search view when text is entered.
+
+5. Department display is filtered by admission date falling within the department's effective date range (学科開始日～学科終了日).
+

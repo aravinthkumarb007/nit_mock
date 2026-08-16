@@ -1,0 +1,7 @@
+Shared Dependencies
+===================
+
+1. Academic Support Reception Slip Register/Edit screen (R27) — drillthrough target
+
+2. Academic Support Reception Slip Aggregation screen (R28) — navigation target
+

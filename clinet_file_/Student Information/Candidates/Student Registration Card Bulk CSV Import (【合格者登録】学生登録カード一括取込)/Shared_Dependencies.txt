@@ -1,0 +1,7 @@
+Shared Dependencies
+===================
+
+1. 010_T_学生現住所友人高校担任
+
+2. 010_WT_学生登録カード取込 (work table specific to this import)
+

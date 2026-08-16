@@ -1,0 +1,13 @@
+Validations & UI Fields
+=======================
+
+1. Filter requires 最新フラグ (latest flag) = 1.
+
+2. Department code filter (学科CD) must match selected department.
+
+3. Excludes students whose 学籍区分 (enrollment status) = '休学' (leave of absence).
+
+4. Guarantor prefecture code (正保証人_都道府県CD) must be < 98.
+
+5. Student ID filter supports partial match (contains) via 表示学籍番号 or exact match via 学籍番号.
+

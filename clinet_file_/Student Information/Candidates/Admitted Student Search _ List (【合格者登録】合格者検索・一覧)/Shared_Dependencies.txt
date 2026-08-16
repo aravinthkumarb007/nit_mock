@@ -1,0 +1,7 @@
+Shared Dependencies
+===================
+
+1. 010_T_合格者調査票 (shared master survey table used across nearly all Admissions screens/procedures)
+
+2. 010_TBL_合格者調査票_処理年度設定 (current processing year/term master used across most screens and batch procedures)
+

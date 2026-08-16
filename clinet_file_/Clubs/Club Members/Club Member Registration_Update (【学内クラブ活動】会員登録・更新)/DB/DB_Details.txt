@@ -1,0 +1,19 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_会員更新.xlsx",
+  "procedure_or_object_name": "N/A (direct table insert/update/delete via Node API)",
+  "schema": "NITAS DATA MODEL",
+  "tables": [
+    "002_学内ｸﾗﾌﾞ活動 (Campus Club Activity/membership record)",
+    "002_学内ｸﾗﾌﾞMST"
+  ],
+  "key_columns": [
+    "年度クラブコード",
+    "学生分類CD",
+    "学籍番号"
+  ],
+  "description": "Inserts, updates, or deletes a single student's club membership record; also updates aggregate membership counts in 002_学内ｸﾗﾌﾞMST."
+}
+

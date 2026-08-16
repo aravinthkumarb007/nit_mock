@@ -1,0 +1,15 @@
+Business Rules
+==============
+
+1. Access to printing/update buttons is controlled by department group (student support vs. job placement support vs. system admin vs. faculty/research groups), with faculty/research users seeing print-only, no update buttons.
+
+2. Scholarship 'combined use flag' (併用F) displays as '*' when TRUE and blank when FALSE/NULL.
+
+3. Lab name (研究室名) is sourced from the most recent 004_内定情報 (job offer/lab assignment) record per student by taking the maximum 対象年度 (target year) per student.
+
+4. Locker number is derived from the latest-year locker loan record (003_T_ロッカー貸出DAT) per student, restricted to display for the 学生支援課 (student support) group.
+
+5. Department name displayed depends on the student's admission date relative to department effective date ranges.
+
+6. New PDF pagination rules prevent health checkup and certificate issuance sections from splitting awkwardly across pages.
+

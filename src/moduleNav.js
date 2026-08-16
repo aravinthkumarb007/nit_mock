@@ -45,7 +45,17 @@ export const moduleNav = [
     labelKey: 'nav_learning_support',
     labelJp: '学修支援',
     path: '/learning-support',
-    screens: [{ label: 'Learning Support Center', labelKey: 'nav_learning_support_center', labelJp: '学修支援センター', path: '/learning-support' }],
+    // R24/R25 (Consultation Card + Search) and R26/R27/R28 (Reception Slip
+    // List/Register/Summary) are two structurally separate flows (see
+    // businessRules/learningSupport.js) — 2 sidebar destinations, matching
+    // that split. The Consultation Card (R24) and Reception Slip
+    // Register/Edit (R27) and Summary (R28) are reached only via their
+    // respective search screens' own drill-throughs, not browsed to
+        // directly, so only the 2 search/list entry points are sidebar items.
+    screens: [
+      { label: 'Consultation Search', labelKey: 'nav_learning_support_center', labelJp: '学修支援対応票検索', path: '/learning-support' },
+      { label: 'Reception Slip List', labelKey: 'nav_reception_slip_list', labelJp: '学修支援受付票一覧', path: '/learning-support/reception' },
+    ],
   },
   {
     key: 'health-management',
@@ -93,6 +103,10 @@ export const moduleNav = [
       { label: 'Club Formation', labelKey: 'nav_clubs_formation', labelJp: '団体結成届', path: '/clubs/formation' },
       { label: 'Club Members', labelKey: 'nav_clubs_members', labelJp: 'クラブ会員登録・更新', path: '/clubs/members' },
       { label: 'Club Roster', labelKey: 'nav_clubs_roster', labelJp: 'クラブ構成会員名簿', path: '/clubs/roster' },
+      // R225/R226 — new this pass; previously entirely unbuilt with no
+      // route or screen anywhere in the app.
+      { label: 'Member Count by Grade', labelKey: 'nav_clubs_member_count', labelJp: '構成会員数', path: '/clubs/member-count' },
+      { label: 'Headcount by Organization', labelKey: 'nav_clubs_org_headcount', labelJp: '加盟団体別人数', path: '/clubs/org-headcount' },
     ],
   },
   {

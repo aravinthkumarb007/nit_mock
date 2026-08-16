@@ -1,0 +1,9 @@
+Validations & UI Fields
+=======================
+
+1. keyParams must be set for search/update/delete or an error 'no columns retrieved' is returned.
+
+2. Field type/length checks (item count, required fields, data type/length) are performed on JSON payload; mismatched types raise item-specific error messages.
+
+3. 学生分類CD limited to 1 character; 学籍番号 to 8 characters; 奨学金№ to 13 characters; 奨学金名 to 20 characters; 貸与区分 to 4 characters; 採用種別/金利 to 2 characters; 異動FLG to 12 characters (dropdown-limited).
+

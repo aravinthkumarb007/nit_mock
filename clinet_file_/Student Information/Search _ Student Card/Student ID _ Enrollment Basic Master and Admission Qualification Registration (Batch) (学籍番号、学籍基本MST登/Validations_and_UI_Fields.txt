@@ -1,0 +1,9 @@
+Validations & UI Fields
+=======================
+
+1. Caller email must exist in 000_NITAS_ユーザー.
+
+2. Input student category code parameter is checked against valid ranges/values before processing.
+
+3. 010_T_合格者調査票 records with 入学辞退F (admission-declined flag) set to false only are processed.
+

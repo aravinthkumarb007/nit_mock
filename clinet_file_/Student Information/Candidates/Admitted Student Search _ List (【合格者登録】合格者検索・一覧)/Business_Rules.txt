@@ -1,0 +1,19 @@
+Business Rules
+==============
+
+1. Report ID R201, output formats HTML and PDF, executed on demand (随時).
+
+2. Exam category code (入試区分CD) and department code (学科CD) are derived from substrings of the exam registration number (受験番号) rather than stored directly: for student classification code (学生分類CD)=1 (undergraduate), exam category = first 2 digits and department = 3rd digit of the exam number; for other classifications, exam category = digits 2-4 and department = 1st digit.
+
+3. Only rows where 学生分類CD<>0 are shown.
+
+4. Buttons drill through to: new graduate registration screen, survey (update) screen in PDF mode (whole/student-only/guarantor-only), list print, address label (タックシール) print screen, and photo lookup (写真照会) screen.
+
+5. Default withdrawal filter (PRM_辞退フラグ) excludes withdrawn applicants (辞退者除く) unless the user changes it.
+
+6. 'Processing year setting change' toggle (PRM_合格者処理年度設定変更) controls whether the current year/admission term come from the year-setting master or are freely entered by the user.
+
+7. Department name filter uses only rows where 最新フラグ (latest flag) = 1 or is null, to avoid duplicate rows after department name changes.
+
+8. History log shows fixes for splitting department/major columns, remapping exam-department to department mapping, and adding a latest-flag filter for exam-category tables (H-C-00062, H-C-00066, H-C-00080, H-C-00172, H-C-00185, H-C-00191).
+

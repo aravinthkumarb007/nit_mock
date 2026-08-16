@@ -1,0 +1,7 @@
+Business Rules
+==============
+
+1. Updates a wide range of survey fields (name, address, guarantor, emergency-contact fields, etc.) for each withdrawn applicant matched by 受験番号.
+
+2. Logs the update event to the batch log table with '更新' (update) operation type.
+

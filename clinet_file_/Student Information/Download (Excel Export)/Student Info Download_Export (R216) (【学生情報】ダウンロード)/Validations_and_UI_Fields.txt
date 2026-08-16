@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. Department dropdown filtered to 最新フラグ=1 entries.
+

@@ -1,0 +1,17 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_新入生学生現住所友人保守.xlsx",
+  "procedure_or_object_name": "DB mapping for /mng/newstudentadressfriendmanagment/u",
+  "schema": "N/A (Node/DB2 mapping)",
+  "tables": [
+    "010_T_学生現住所友人高校担任"
+  ],
+  "key_columns": [
+    "学生分類CD",
+    "学籍番号"
+  ],
+  "description": "Node-to-DB2 mapping that lets Cognos update a new (pre-registered) student's address, up to 3 school friends, and up to 3 homeroom teacher names in the staging table 010_T_学生現住所友人高校担任, prior to that data being propagated into the permanent master tables by the MST登録① batch."
+}
+

@@ -1,0 +1,17 @@
+Validations & UI Fields
+=======================
+
+1. File extension must be 'csv'; error message otherwise.
+
+2. File size must be > 0 bytes and <= 2MB.
+
+3. Each row must have exactly 103 fields.
+
+4. Required fields (e.g., 氏名姓(ｶﾅ), 氏名姓(漢)) must not be blank; error identifies exam number and field name.
+
+5. Type/length checks per field, e.g., 氏名姓(ｶﾅ) up to 20 half-width kana/space chars only, 英字氏名姓 up to 30 half-width alphabetic chars, 学生個人メールアドレス up to 254 chars with restricted symbol set, 保証人生年月日 in yyyy/mm/dd format, 郵便番号/電話番号 numeric+hyphen only.
+
+6. Existence check: each 受験番号 in the uploaded file must already exist in 010_T_合格者調査票, otherwise import is rejected with an error naming the exam number.
+
+7. Origin header of the HTTP request must match the configured server origin or the request is rejected with HTTP 403.
+

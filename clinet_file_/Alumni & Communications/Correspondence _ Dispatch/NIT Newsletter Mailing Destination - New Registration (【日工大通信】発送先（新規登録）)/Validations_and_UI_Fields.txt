@@ -1,0 +1,11 @@
+Validations & UI Fields
+=======================
+
+1. Name/principal name: max 255 characters.
+
+2. Postal code validated against postal code master.
+
+3. Prefecture selected via dropdown.
+
+4. Error banner shown if input has errors or no input provided.
+

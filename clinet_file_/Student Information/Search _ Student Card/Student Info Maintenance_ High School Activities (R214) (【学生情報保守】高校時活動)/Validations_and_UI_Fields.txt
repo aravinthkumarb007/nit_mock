@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. Club/organization name limited to 20 characters, role/position to 10 characters, remarks to 36 characters, homeroom teacher name to 40 characters.
+

@@ -1,0 +1,7 @@
+Business Rules
+==============
+
+1. Every insert and update to 002_留学生 is mirrored into 002_留学生_変更履歴 (change history) automatically for audit purposes.
+
+2. Student category and student ID are not updatable via the update endpoint (used only as lookup keys).
+

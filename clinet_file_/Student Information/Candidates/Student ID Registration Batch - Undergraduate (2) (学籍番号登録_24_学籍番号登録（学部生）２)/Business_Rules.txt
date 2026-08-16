@@ -1,0 +1,5 @@
+Business Rules
+==============
+
+1. Logic mirrors 23_学籍番号登録（学部生）１: 学生分類CD/学籍番号 derivation, name splitting, and duplicate-prevention NOT EXISTS check are the same, only the source table differs (009_学籍番号登録_2).
+

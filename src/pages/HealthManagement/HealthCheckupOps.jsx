@@ -237,8 +237,8 @@ export default function HealthCheckupOps() {
   return (
     <div>
       <PageHeader
-        title="Health Check-up Operations (健康診断業務)"
-        subtitle="Manage same-day examinees, perform bulk csv imports, extract re-examination lists, print notifications, and adjust diagnostic thresholds."
+        title={t('hco_title')}
+        subtitle={t('hco_subtitle')}
       />
 
       <Tabs

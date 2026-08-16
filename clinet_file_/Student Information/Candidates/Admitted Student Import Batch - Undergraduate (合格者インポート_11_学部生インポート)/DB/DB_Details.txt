@@ -1,0 +1,22 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Db2/DB2_設計書_1_合格者インポート_11_学部生インポート.xlsx",
+  "procedure_or_object_name": "bt_11_学部生インポート",
+  "schema": "CARATDATA",
+  "tables": [
+    "009_合格者インポート_学部",
+    "010_T_手続台帳",
+    "010_T_合格者調査票",
+    "010_TBL_合格者調査票_処理年度設定",
+    "010_TBL_受験番号受験学科"
+  ],
+  "key_columns": [
+    "受験番号",
+    "処理日付",
+    "氏名(ﾌﾘｶﾞﾅ)"
+  ],
+  "description": "Batch procedure that inserts records from input table 009_合格者インポート_学部 into 010_T_手続台帳 (procedure ledger), then inserts matching records into 010_T_合格者調査票, restricted to records whose 処理日付 falls within the given from/to date range."
+}
+

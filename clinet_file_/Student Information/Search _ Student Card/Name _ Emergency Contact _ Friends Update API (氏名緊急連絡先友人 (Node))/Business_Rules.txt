@@ -1,0 +1,5 @@
+Business Rules
+==============
+
+1. This endpoint performs update only — no insert path exists, since operationally every student is guaranteed to already have rows in all four target tables.
+

@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Cognos/R212_Cognos_設計書_【学生情報保守】資格免許（新規登録・更新）.xlsx",
+  "api_or_function_name": "R212 【学生情報保守】資格免許（新規登録・更新） (Cognos report → Node APIs: /cmn/qualificationmst/i, /cmn/qualificationmst/ud, /cmn/qualificationmst/d)",
+  "method_or_type": "Cognos register/update/delete-flow report submitting to Node POST endpoints",
+  "description": "Screen (navigated from the Name/Emergency Contact/Friends screen) for viewing, adding, updating, and deleting a student's qualification/license records (year obtained, qualification content), with a delete checkbox on the confirmation screen."
+}
+

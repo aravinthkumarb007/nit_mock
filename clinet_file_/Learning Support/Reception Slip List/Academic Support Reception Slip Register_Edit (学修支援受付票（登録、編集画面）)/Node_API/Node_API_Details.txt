@@ -1,0 +1,17 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_学修支援センター受付票.xlsx",
+  "api_or_function_name": "/lsc/lscReceptionSlip/i (FN0241)",
+  "method_or_type": "POST",
+  "description": "Registers a new academic support reception slip."
+}
+
+2. {
+  "file": "01_基本設計/Node/Node_設計書_学修支援センター受付票.xlsx",
+  "api_or_function_name": "/lsc/lscReceptionSlip/ud (FN0245)",
+  "method_or_type": "POST",
+  "description": "Updates or deletes an existing academic support reception slip."
+}
+

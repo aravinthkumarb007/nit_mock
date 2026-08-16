@@ -1,0 +1,9 @@
+Business Rules
+==============
+
+1. Report R245 shows a button that navigates to the Node.js CSV import screen ('学生登録カードCSV一括取込').
+
+2. CSV must be Shift-JIS encoded, comma-delimited, with header row, 28 columns.
+
+3. Processing flow mirrors the survey CSV import: origin check -> userid check -> file attribute checks -> per-line validation -> load to work table -> existence check against 010_T_学生現住所友人高校担任 -> transactional commit -> invoke update procedure -> return result.
+

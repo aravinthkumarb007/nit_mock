@@ -1,0 +1,30 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Cognos/R201_Cognos_設計書_【合格者登録】合格者検索・一覧.xlsx",
+  "procedure_or_object_name": "N/A (Cognos report queries against data model, no dedicated procedure)",
+  "schema": "CARATDATA / NITAS DATA MODEL",
+  "tables": [
+    "010_T_合格者調査票",
+    "010_TBL_合格者調査票_処理年度設定",
+    "010_TBL_受験番号入試区分",
+    "010_TBL_大学院受験番号入試区分",
+    "010_TBL_受験番号受験学科",
+    "001_TBL_学科",
+    "001_学生分類CD"
+  ],
+  "key_columns": [
+    "受験番号",
+    "学生分類CD",
+    "学籍番号",
+    "入試区分CD",
+    "学科CD",
+    "年度",
+    "入学時期",
+    "入学辞退F(辞退F)",
+    "最新フラグ"
+  ],
+  "description": "Search/list report (R201) that queries the admitted-student survey table joined with exam-category and department master tables to display and print a filtered list of applicants."
+}
+

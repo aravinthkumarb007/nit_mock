@@ -1,0 +1,13 @@
+Validations & UI Fields
+=======================
+
+1. File name/selection/extension(.csv)/size checks.
+
+2. Row item count must equal 51.
+
+3. Student ID (奨学生学籍番号) must exist in 002_学籍番号管理MST or transaction rolls back.
+
+4. Duplicate-check against 002_T_奨学金情報 required before commit unless force-executed.
+
+5. Origin header must match configured server or HTTP 403 returned.
+

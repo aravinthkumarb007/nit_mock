@@ -1,0 +1,75 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Db2/DB2_設計書_fnc_フリガナ桁あふれ情報.xlsx",
+  "procedure_or_object_name": "fnc_フリガナ桁あふれ情報",
+  "schema": "CARATDATA",
+  "tables": [
+    "009_合格者インポート_学部",
+    "009_合格者インポート_留学生",
+    "009_合格者インポート_MOT",
+    "010_T_合格者調査票"
+  ],
+  "key_columns": [
+    "P_処理名",
+    "P_チェック文字列"
+  ],
+  "description": "Builds a formatted log message when furigana data exceeds 60 characters after kana conversion during batch import."
+}
+
+2. {
+  "file": "01_基本設計/Db2/DB2_設計書_fnc_全角カナ.xlsx",
+  "procedure_or_object_name": "fnc_全角カナ",
+  "schema": "CARATDATA",
+  "tables": [],
+  "key_columns": [
+    "V_KANA"
+  ],
+  "description": "Converts half-width kana to full-width kana."
+}
+
+3. {
+  "file": "01_基本設計/Db2/DB2_設計書_fnc_半角カナ.xlsx",
+  "procedure_or_object_name": "fnc_半角カナ",
+  "schema": "CARATDATA",
+  "tables": [],
+  "key_columns": [
+    "V_KANA"
+  ],
+  "description": "Converts full-width kana to half-width kana."
+}
+
+4. {
+  "file": "01_基本設計/Db2/DB2_設計書_fnc_半角フリガナ.xlsx",
+  "procedure_or_object_name": "fnc_半角フリガナ",
+  "schema": "CARATDATA",
+  "tables": [],
+  "key_columns": [
+    "V_KANA"
+  ],
+  "description": "Converts full-width hiragana/katakana to half-width katakana for furigana fields."
+}
+
+5. {
+  "file": "01_基本設計/Db2/DB2_設計書_fnc_名name.xlsx",
+  "procedure_or_object_name": "fnc_名name",
+  "schema": "CARATDATA",
+  "tables": [],
+  "key_columns": [
+    "p_氏名"
+  ],
+  "description": "Splits a space-delimited full name and returns the given name portion."
+}
+
+6. {
+  "file": "01_基本設計/Db2/DB2_設計書_fnc_姓name.xlsx",
+  "procedure_or_object_name": "fnc_姓name",
+  "schema": "CARATDATA",
+  "tables": [],
+  "key_columns": [
+    "p_氏名"
+  ],
+  "description": "Splits a space-delimited full name and returns the surname portion."
+}
+

@@ -1,0 +1,17 @@
+Business Rules
+==============
+
+1. Aggregates checkup data into 12 selectable summary types: BMI statistics, X-ray/ECG/internal-medicine/hearing findings count, physical measurements, blood pressure, blood tests, hearing, urine re-exam count, vision screening.
+
+2. Grouping dimension selectable: by department, by admission year/grade, or both.
+
+3. BMI categorized into 6 bands: 低体重(<18.5), 普通体重(<25), 肥満1度(<30), 肥満2度(<35), 肥満3度(<40), 肥満4度(>=40).
+
+4. Blood pressure categorized into 低血圧/正常/境界血圧/高血圧 bands with specific numeric thresholds.
+
+5. Department name for 学生分類CD=1 (undergrad) is shown; for 2/3 shows '大学院' (graduate school) instead of department.
+
+6. Newest-flag filter (最新フラグ=1) applied to avoid duplicate counting after department name changes.
+
+7. Test year (検査年度) computed same way as other checkup reports via 006_年度切替日MST comparison.
+

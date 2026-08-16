@@ -1,0 +1,18 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_証明書番号管理.xlsx",
+  "procedure_or_object_name": "DB mapping for /certificate/i",
+  "schema": "N/A (Node/DB2 mapping)",
+  "tables": [
+    "024_証明書番号管理"
+  ],
+  "key_columns": [
+    "証明書CD",
+    "証明書発行年度",
+    "証明書発行番号"
+  ],
+  "description": "Node-to-DB2 mapping registering a new certificate-number record (certificate type code, issue fiscal year, sequential issue number, student category, student ID, issue date) into 024_証明書番号管理, used to allocate serial numbers for graduation/transcript certificates issued via R242."
+}
+

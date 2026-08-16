@@ -1,0 +1,11 @@
+Business Rules
+==============
+
+1. Lists students whose 再検査=1 flag is set, grouped/labeled with a composite heading like '血液.心電図.レントゲンの再検査' when multiple test categories require re-exam.
+
+2. Prompt filters: fiscal year, grade, student classification, department, checkup date range, student ID.
+
+3. Output format is PDF; can be run as a batch (with filters) or reached via drill-through with fixed parameters.
+
+4. Test year (検査年度) computed same way as other checkup reports via 006_年度切替日MST comparison.
+

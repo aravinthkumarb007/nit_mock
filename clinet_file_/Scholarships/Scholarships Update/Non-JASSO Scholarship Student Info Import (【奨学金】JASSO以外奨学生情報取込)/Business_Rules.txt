@@ -1,0 +1,9 @@
+Business Rules
+==============
+
+1. Accessed from Cognos report R246 button 'CSV取り込み'.
+
+2. CSV format: comma-separated Shift-JIS, header row, expects 20 fields.
+
+3. Validates 学籍No exists in 002_学籍番号管理MST; validates 奨学金名, 保証, 種別, 採用種別, 金利, 貸与区分, 異動FLG each exist in their respective master tables; checks duplicates; commits and invokes procedure if all checks pass.
+

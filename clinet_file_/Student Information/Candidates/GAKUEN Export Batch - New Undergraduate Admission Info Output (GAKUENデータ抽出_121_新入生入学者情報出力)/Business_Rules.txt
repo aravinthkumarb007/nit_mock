@@ -1,0 +1,15 @@
+Business Rules
+==============
+
+1. Invoked with P_メールアドレス parameter (portion before @); user must exist in 000_NITAS_ユーザー or the procedure exits.
+
+2. Only undergraduate students (学生分類CD=1) who have not withdrawn (入学辞退F condition) and have a non-null 学籍番号 are exported.
+
+3. Full-width kana conversion applied to kana names via fnc_全角カナ function.
+
+4. Student ID composed as 2-digit student classification + last 6 digits of student number.
+
+5. Photo filename derived as 学生分類CD + last 6 digits of 学籍番号 + '.jpg'.
+
+6. Logs start, end, and each SQL execution to a batch log table with timestamps converted to JST.
+

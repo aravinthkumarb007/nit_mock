@@ -1,0 +1,9 @@
+Validations & UI Fields
+=======================
+
+1. Character-length limits per input field type documented as a shared convention.
+
+2. Role/category-based conditional field and button visibility rules.
+
+3. Empty-input validation producing a standard message.
+

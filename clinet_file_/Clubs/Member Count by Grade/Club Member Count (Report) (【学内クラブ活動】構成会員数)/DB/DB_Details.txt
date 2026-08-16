@@ -1,0 +1,19 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Cognos/R225_Cognos_設計書_【学内クラブ活動】構成会員数.xlsx",
+  "procedure_or_object_name": "N/A (Cognos report query, read-only)",
+  "schema": "NITAS DATA MODEL",
+  "tables": [
+    "学内ｸﾗﾌﾞMST",
+    "学籍番号管理MST",
+    "学内ｸﾗﾌﾞ活動"
+  ],
+  "key_columns": [
+    "年度クラブコード",
+    "在籍フラグ"
+  ],
+  "description": "Read-only aggregate query counting active members per club, grouped by affiliated organization, broken down by grade, output to Excel."
+}
+

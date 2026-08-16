@@ -1,0 +1,51 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Db2/DB2_設計書_fnc_卒業年月.xlsx",
+  "procedure_or_object_name": "fnc_卒業年月",
+  "schema": "CARATDATA",
+  "tables": [],
+  "key_columns": [
+    "p_高校卒業年月"
+  ],
+  "description": "Function that converts a Japanese-era high school graduation year/month string (format 'YYMM', supporting Heisei/Reiwa) into a Western calendar DATE (YYYY-MM-01). Values '3003' and above are treated as Heisei era (+1988), below that as Reiwa era (+2018)."
+}
+
+2. {
+  "file": "01_基本設計/Db2/DB2_設計書_fnc_卒業年月変換_研究生.xlsx",
+  "procedure_or_object_name": "fnc_卒業年月変換_研究生",
+  "schema": "CARATDATA",
+  "tables": [],
+  "key_columns": [
+    "p_卒業年月"
+  ],
+  "description": "Function that converts research-student import graduation year/month text (formats like 'H30.3卒業' or 'R02.3卒業') into the 'YYMM' format expected by fnc_卒業年月."
+}
+
+3. {
+  "file": "01_基本設計/Db2/DB2_設計書_fnc_卒業年月変換_研究生2.xlsx",
+  "procedure_or_object_name": "fnc_卒業年月変換_研究生2",
+  "schema": "CARATDATA",
+  "tables": [
+    "010_T_大学院合格者調査票出身校"
+  ],
+  "key_columns": [
+    "p_卒業年月"
+  ],
+  "description": "Function that converts a broader range of research-student graduation year/month text formats (Japanese era or Western calendar, various separators) into the 'YYYY-MM-01' format used by 010_T_大学院合格者調査票出身校."
+}
+
+4. {
+  "file": "01_基本設計/Db2/DB2_設計書_fnc_学生分類CD.xlsx",
+  "procedure_or_object_name": "fnc_学生分類CD",
+  "schema": "CARATDATA",
+  "tables": [
+    "001_学生分類CD"
+  ],
+  "key_columns": [
+    "学生分類CD"
+  ],
+  "description": "Function that checks whether a given student category code (学生分類CD) exists in the 001_学生分類CD master, returning a boolean."
+}
+

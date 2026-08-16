@@ -1,0 +1,9 @@
+Validations & UI Fields
+=======================
+
+1. 発生場所 (occurrence location) limited to 50 characters.
+
+2. 症状 (symptom progression) limited to 2600 characters, supports line breaks.
+
+3. 病名 (disease name) limited to 50 characters.
+

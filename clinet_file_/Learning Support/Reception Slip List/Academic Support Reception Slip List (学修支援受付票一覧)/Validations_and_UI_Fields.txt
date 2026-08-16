@@ -1,0 +1,7 @@
+Validations & UI Fields
+=======================
+
+1. Year is required and must be numeric.
+
+2. All other search filters are optional.
+

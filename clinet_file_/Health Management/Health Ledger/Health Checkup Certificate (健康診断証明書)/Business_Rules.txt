@@ -1,0 +1,15 @@
+Business Rules
+==============
+
+1. Certificate PDF prints student ID, name, department, DOB, height, weight, blood pressure, chest X-ray finding, urine test results, visual acuity, hearing test result, physician name, and fixed university address/office info.
+
+2. Department display: 学生分類CD=5 shows '研究生'; =9 shows '留学生別科'; otherwise actual department name filtered by enrollment date range against department start/end dates.
+
+3. Visual acuity of 0 displayed as '0.1以下' (changed to 1 decimal place format in 2023 revision).
+
+4. Chest X-ray judgment displayed as 正常/異常 if judgment <= 'C'; displayed as 未検査 (or per new rule D以上/D1以上) if D-or-worse.
+
+5. Sex field removed from the certificate per change H-C-00205.
+
+6. Physician name is a maintained static value (subject to periodic updates).
+

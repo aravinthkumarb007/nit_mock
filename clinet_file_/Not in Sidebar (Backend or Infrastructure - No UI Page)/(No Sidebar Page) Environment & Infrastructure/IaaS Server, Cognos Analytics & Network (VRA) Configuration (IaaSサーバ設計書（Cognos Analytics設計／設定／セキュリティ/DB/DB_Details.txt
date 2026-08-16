@@ -1,0 +1,9 @@
+Database Details
+================
+
+1. Content Store for IBM Cognos Analytics is a relational database (RDBMS) using DB2 V11.1.4, storing report metadata and executed report results.
+
+2. Content Manager connects to Content Store via JDBC.
+
+3. Db2 services present: DB2COPY1-DB2-0, Db2ガバナー, DB2ライセンス・サーバー, DB2リモート・コマンド・サーバー, DB2管理サービス, DB2DAS.
+

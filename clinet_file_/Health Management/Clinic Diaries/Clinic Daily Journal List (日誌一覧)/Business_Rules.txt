@@ -1,0 +1,9 @@
+Business Rules
+==============
+
+1. Lists daily clinic journal entries filterable by fiscal year (4/1-3/31 cutoff) and year-month.
+
+2. Displays date, staff on duty, working hours, student patient count, staff/faculty patient count, certificate issue count, and PE-related accident count.
+
+3. 'Add' button navigates via drill-through to the Journal registration screen (R17).
+

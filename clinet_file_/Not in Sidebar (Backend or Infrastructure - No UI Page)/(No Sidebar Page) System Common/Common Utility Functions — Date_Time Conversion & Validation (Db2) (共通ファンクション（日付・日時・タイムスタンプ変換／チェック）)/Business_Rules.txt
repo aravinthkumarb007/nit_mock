@@ -1,0 +1,9 @@
+Business Rules
+==============
+
+1. Converts current UTC server time to JST timestamp/date/datetime for use across the system.
+
+2. Rejects dates that are NULL or not calendar-valid.
+
+3. Validates a FROM/TO date range requiring FROM <= TO.
+

@@ -1,0 +1,7 @@
+Validations & UI Fields
+=======================
+
+1. School name max 255 characters.
+
+2. Address max 255 characters.
+

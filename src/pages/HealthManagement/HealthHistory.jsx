@@ -165,23 +165,17 @@ export default function HealthHistory() {
   return (
     <div>
       <div style={{ marginBottom: 24 }}>
-        <Title level={2}>Health Checkup History (R04)</Title>
+        <Title level={2}>{t('hh_title')}</Title>
         <Paragraph>
-          Access and trace historical records of students' physical examinations, clinical diagnostics, and vital measurements.
+          {t('hh_subtitle')}
         </Paragraph>
-        <Alert
-          type="info"
-          showIcon
-          message="This same data is also available as a tab on the Health Ledger detail screen (学生健康管理 &gt; 健診履歴 R04) — R04's own drill-through definition is empty in the source spec, suggesting it's meant as an inline view rather than a standalone destination. This screen remains available as a direct search-by-ID entry point."
-          style={{ marginBottom: 16 }}
-        />
       </div>
 
-      <SectionCard title="Student Lookup">
+      <SectionCard title={t('hl_searchFilters')}>
         <Row gutter={16} align="middle">
           <Col xs={24} md={8}>
-            <Form.Item label="Student ID (学籍番号)" style={{ margin: 0 }}>
-              <Input placeholder="e.g. 20261001" value={studentIdInput} onChange={(e) => setStudentIdInput(e.target.value)} onPressEnter={handleSearch} />
+            <Form.Item label={t('studentIdRequired')} style={{ margin: 0 }}>
+              <Input placeholder="20261001" value={studentIdInput} onChange={(e) => setStudentIdInput(e.target.value)} onPressEnter={handleSearch} />
             </Form.Item>
           </Col>
           <Col xs={24} md={16}>

@@ -1,0 +1,7 @@
+Validations & UI Fields
+=======================
+
+1. Column-level validation combining dbtype + pattern + limit.
+
+2. Required-field and nullability checks implemented per-router.
+

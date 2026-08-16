@@ -1,0 +1,9 @@
+Validations & UI Fields
+=======================
+
+1. 病名 (disease name) limited to 50 characters.
+
+2. 症状 (symptom/treatment) limited to 800 characters.
+
+3. サイン (signature) limited to 50 characters.
+

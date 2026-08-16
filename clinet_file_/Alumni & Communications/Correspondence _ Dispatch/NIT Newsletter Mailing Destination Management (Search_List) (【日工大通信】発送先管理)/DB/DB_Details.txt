@@ -1,0 +1,19 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Cognos/R231_Cognos_設計書_【日工大通信】発送先管理.xlsx",
+  "procedure_or_object_name": "N/A (Cognos report query)",
+  "schema": "NITAS DATA MODEL",
+  "tables": [
+    "001_T_日工大通信発送先",
+    "001_TCD_学校住所",
+    "001_TBL_発送分類"
+  ],
+  "key_columns": [
+    "発送分類CD",
+    "校長名/氏名"
+  ],
+  "description": "Reads from the mailing destination table joined with school address master for school code/name when mailing category is 1, 2, or 22."
+}
+

@@ -1,0 +1,13 @@
+Business Rules
+==============
+
+1. Report ID R203; reached from R201 (合格者検索・一覧); registers a single applicant's information.
+
+2. 受験番号 (exam number) length limit increased from 6 to 10 digits (change H-C-00082).
+
+3. If the old student ID (旧学籍番号) is searched and not found, an error is shown; if the exam number entered is already registered, an error is shown.
+
+4. Selected field values are passed Cognos -> NODE.js -> Db2 procedure as arguments.
+
+5. '0=success/other=error' return-code convention used by the underlying procedure.
+

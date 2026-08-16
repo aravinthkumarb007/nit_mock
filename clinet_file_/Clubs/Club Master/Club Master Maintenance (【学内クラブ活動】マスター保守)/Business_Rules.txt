@@ -1,0 +1,13 @@
+Business Rules
+==============
+
+1. Screen is reached via a prompt where the user selects target fiscal year and year-club code, and chooses whether to register (copy an existing club) or update an existing club.
+
+2. Registration copies data from a selected existing club code into a new club code/name.
+
+3. Update screen additionally displays and allows editing of membership counts by grade/gender.
+
+4. Officer input fields, when entered as '9999', cascade to set officer name fields to '9999' as well, converted to NULL when saved.
+
+5. Representative and officer names are derived by joining the entered student ID against 学籍基本情報MST.
+

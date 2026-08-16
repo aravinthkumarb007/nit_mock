@@ -1,0 +1,7 @@
+Shared Dependencies
+===================
+
+1. Connects to the Db2 on Cloud database instance also referenced by the Db2 whitelist IP configuration document.
+
+2. Underlying data source for Cognos reporting is the same DB2 database whose schema is defined in the Table Definitions Reference.
+

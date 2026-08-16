@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   Table, Button, Form, Input, Select, DatePicker, Space,
-  Modal, message, Row, Col, Tag
+  Modal, message, Row, Col, Tag, Card, Typography, Divider, Alert
 } from 'antd';
 import {
   SearchOutlined, PlusOutlined, EditOutlined,
-  DeleteOutlined, ClearOutlined
+  DeleteOutlined, ClearOutlined, TeamOutlined, UserAddOutlined, FilterOutlined, CheckCircleOutlined
 } from '@ant-design/icons';
 import { useLocation, useNavigate } from 'react-router-dom';
 import dayjs from 'dayjs';
@@ -14,6 +14,7 @@ import { useLanguage } from '../../i18n';
 import { confirmSave, confirmDelete } from '../../utils/confirm';
 
 const { Option } = Select;
+const { Title, Text, Paragraph } = Typography;
 
 const POSITIONS = [
   'Captain (部長)',
@@ -30,12 +31,6 @@ const DEPARTMENTS = [
   { value: 'A', label: 'Advanced Engineering (専攻科)' },
 ];
 
-const cognosStyle = {
-  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Meiryo, "MS PGothic", sans-serif',
-  fontSize: 13,
-};
-
-// R222 — Club Member Registration / Update (クラブ員登録・更新)
 export default function ClubsMembers() {
   const { t } = useLanguage();
   const location = useLocation();
@@ -62,11 +57,6 @@ export default function ClubsMembers() {
     loadData();
   }, [loadData]);
 
-  // Module 5 report (screenBehavior — R223 drill-throughs): consume route
-  // state sent by ClubsRoster.jsx's Student-ID drill-through
-  // (editMemberId) and page-level Add button (openAdd), then clear the
-  // state so returning to this screen later (e.g. via browser back) doesn't
-  // re-trigger the modal.
   useEffect(() => {
     if (!location.state) return;
     if (location.state.editMemberId) {
@@ -80,7 +70,6 @@ export default function ClubsMembers() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.state]);
 
-  // Auto-fill club name when club code is selected in modal
   const handleClubSelect = (clubCode) => {
     const club = mockDb.getClubMasters().find(c => c.clubCode === clubCode);
     if (club) {
@@ -88,28 +77,45 @@ export default function ClubsMembers() {
     }
   };
 
-  // Auto-fill student info when student ID is entered.
-  // Module 5 report (fieldRules): grade/department are a one-time snapshot
-  // taken at registration — on an edit of an existing membership row, do
-  // NOT let this lookup re-sync them to the student's current values (the
-  // Select fields are already disabled in that case, but this guard keeps
-  // the underlying form state from silently drifting too).
   const handleStudentLookup = () => {
     const sid = editForm.getFieldValue('studentId');
     if (!sid) return;
     const student = mockDb.getStudentById(sid);
-    if (student) {
-      editForm.setFieldsValue({
-        studentName: `${student.lastName} ${student.firstName} (${student.lastNameKana} ${student.firstNameKana})`,
-        ...(editTarget ? {} : { department: student.departmentCd, grade: student.grade }),
-      });
-      message.success('Student record found.');
-    } else {
+    if (!student) {
       message.warning('Student ID not found — you may enter details manually.');
+      return;
     }
+
+    if (!editTarget) {
+      const clubCode = editForm.getFieldValue('clubCode');
+      const academicYear = editForm.getFieldValue('academicYear');
+      const studentClassCd = student.studentClassCd;
+
+      if (![1, 2, 3].includes(Number(studentClassCd))) {
+        message.error(`This student's classification (学生分類CD=${studentClassCd ?? '不明'}) is not eligible for club membership registration. Only undergraduate/graduate students (学生分類CD 1・2・3) can be registered.`);
+        editForm.setFieldsValue({ studentName: '' });
+        return;
+      }
+
+      if (clubCode && academicYear) {
+        const existing = mockDb.getClubMembers().find(
+          m => m.studentId === sid && m.clubCode === clubCode && m.academicYear === academicYear
+        );
+        if (existing) {
+          message.error(`入会済の会員です。 (This student is already registered as a member of this club for ${academicYear}.)`);
+          editForm.setFieldsValue({ studentName: '' });
+          return;
+        }
+      }
+    }
+
+    editForm.setFieldsValue({
+      studentName: `${student.lastName} ${student.firstName} (${student.lastNameKana} ${student.firstNameKana})`,
+      ...(editTarget ? {} : { department: student.departmentCd, grade: student.grade }),
+    });
+    message.success('Student record found.');
   };
 
-  // ── Search ─────────────────────────────────────────────────────────────────
   const handleSearch = (values) => {
     let result = [...members];
     if (values.clubCode) {
@@ -135,7 +141,6 @@ export default function ClubsMembers() {
     setFiltered(members);
   };
 
-  // ── Add / Edit ─────────────────────────────────────────────────────────────
   const openAdd = () => {
     setEditTarget(null);
     editForm.resetFields();
@@ -152,17 +157,23 @@ export default function ClubsMembers() {
     setModalOpen(true);
   };
 
-  // Step 1: validate then show confirmation
-  // Module 5 report (fieldRules — "Grade, gender, and academic category on
-  // the membership row"): these are a ONE-TIME snapshot copied from the
-  // student master at registration time and must never re-sync afterward.
-  // On an edit of an existing row, grade/department are rendered read-only
-  // (see the modal form below) so the form cannot submit changed values for
-  // them in the first place; as a defense-in-depth belt-and-suspenders
-  // measure we also force the payload back to editTarget's original values
-  // here, in case a disabled AntD field is ever bypassed.
   const handleModalNext = () => {
     editForm.validateFields().then((values) => {
+      if (!editTarget) {
+        const student = mockDb.getStudentById(values.studentId);
+        if (student && ![1, 2, 3].includes(Number(student.studentClassCd))) {
+          message.error(`This student's classification (学生分類CD=${student.studentClassCd ?? '不明'}) is not eligible for club membership registration.`);
+          return;
+        }
+        const duplicate = mockDb.getClubMembers().find(
+          m => m.studentId === values.studentId && m.clubCode === values.clubCode && m.academicYear === values.academicYear
+        );
+        if (duplicate) {
+          message.error(`入会済の会員です。 (This student is already registered as a member of this club for ${values.academicYear}.)`);
+          return;
+        }
+      }
+
       const payload = {
         ...values,
         joinDate: values.joinDate ? values.joinDate.format('YYYY-MM-DD') : null,
@@ -179,21 +190,6 @@ export default function ClubsMembers() {
     });
   };
 
-  // Step 2: confirmed — persist.
-  // NOTE: this screen already shows a bespoke "Input Confirmation" review
-  // table (every field) before this handler runs, which is itself the
-  // enterprise confirm-before-save step. We still gate the actual mockDb
-  // write behind confirmSave() per convention, but keep the detail text
-  // short since the review table above already covers specifics.
-  //
-  // R221 §fieldRules / R222 (Module 5 report): this screen — not
-  // ClubsMaster.jsx — is the correct write-owner of the club master's 10
-  // member-count columns. On add, increment the new member's grade/gender/
-  // total buckets. On edit, if the member's grade changed (the only bucket
-  // key that can legitimately differ between the pre-edit record and the
-  // post-edit payload, since grade/gender/department are otherwise locked
-  // read-only above), decrement the OLD grade's bucket and increment the
-  // NEW grade's bucket so the totals stay correct.
   const handleConfirmSave = () => {
     confirmSave({
       t,
@@ -203,13 +199,9 @@ export default function ClubsMembers() {
         const genderCd = student?.genderCd;
 
         if (editTarget) {
-          // Edit: adjust old bucket down, new bucket up (no-op if grade
-          // and club/year are unchanged, since both deltas land on the
-          // same bucket and net to zero via two calls below).
           mockDb.adjustClubHeadcount(editTarget.clubCode, editTarget.academicYear, editTarget.grade, genderCd, -1);
           mockDb.adjustClubHeadcount(pendingValues.clubCode, pendingValues.academicYear, pendingValues.grade, genderCd, +1);
         } else {
-          // New registration: increment only.
           mockDb.adjustClubHeadcount(pendingValues.clubCode, pendingValues.academicYear, pendingValues.grade, genderCd, +1);
         }
 
@@ -227,14 +219,11 @@ export default function ClubsMembers() {
     setModalOpen(true);
   };
 
-  // ── Delete ─────────────────────────────────────────────────────────────────
   const handleDelete = (record) => {
     confirmDelete({
       t,
       itemLabel: `${record.studentName} — ${record.clubName}`,
       onOk: () => {
-        // R221 §fieldRules / R222: decrement the club master's headcount
-        // bucket this member belonged to — mirror of the increment on add.
         const student = mockDb.getStudentById(record.studentId);
         mockDb.adjustClubHeadcount(record.clubCode, record.academicYear, record.grade, student?.genderCd, -1);
         mockDb.deleteClubMember(record.id);
@@ -244,31 +233,34 @@ export default function ClubsMembers() {
     });
   };
 
-  // ── Table columns ──────────────────────────────────────────────────────────
   const columns = [
     {
-      title: 'Club Code (クラブコード)',
+      title: 'Club Code (コード)',
       dataIndex: 'clubCode',
       key: 'clubCode',
       width: 120,
+      render: (val) => <Text strong style={{ color: '#1677ff' }}>{val}</Text>
     },
     {
       title: 'Club Name (クラブ名)',
       dataIndex: 'clubName',
       key: 'clubName',
-      width: 200,
+      width: 210,
+      render: (val) => <Text strong>{val}</Text>
     },
     {
-      title: 'Academic Year (年度)',
+      title: 'Year (年度)',
       dataIndex: 'academicYear',
       key: 'academicYear',
-      width: 100,
+      width: 90,
+      align: 'center'
     },
     {
       title: 'Student ID (学籍番号)',
       dataIndex: 'studentId',
       key: 'studentId',
-      width: 110,
+      width: 130,
+      render: (val) => <Tag color="blue">{val}</Tag>
     },
     {
       title: 'Student Name (氏名)',
@@ -277,39 +269,46 @@ export default function ClubsMembers() {
       width: 200,
     },
     {
-      title: 'Dept. (学科)',
+      title: 'Dept (学科)',
       dataIndex: 'department',
       key: 'department',
-      width: 80,
+      width: 90,
+      align: 'center',
       render: (val) => {
         const colors = { M: 'blue', E: 'orange', I: 'green', A: 'purple' };
-        return <Tag color={colors[val] || 'default'}>{val}</Tag>;
+        return <Tag color={colors[val] || 'default'} style={{ fontWeight: 600 }}>{val}</Tag>;
       },
     },
     {
       title: 'Grade (学年)',
       dataIndex: 'grade',
       key: 'grade',
-      width: 70,
+      width: 80,
+      align: 'center',
+      render: (val) => <Text strong>{val} Year</Text>
     },
     {
       title: 'Position (役職)',
       dataIndex: 'position',
       key: 'position',
-      width: 140,
+      width: 160,
+      render: (val) => {
+        const isLeader = val?.includes('Captain') || val?.includes('部長');
+        return <Tag color={isLeader ? 'gold' : 'cyan'}>{val}</Tag>;
+      }
     },
     {
       title: 'Join Date (加入日)',
       dataIndex: 'joinDate',
       key: 'joinDate',
-      width: 100,
+      width: 110,
     },
     {
       title: 'Leave Date (退部日)',
       dataIndex: 'leaveDate',
       key: 'leaveDate',
-      width: 100,
-      render: (val) => val || '—',
+      width: 110,
+      render: (val) => val ? <Text type="secondary">{val}</Text> : <Tag color="green">Active</Tag>,
     },
     {
       title: 'Remarks (備考)',
@@ -319,15 +318,18 @@ export default function ClubsMembers() {
     {
       title: 'Actions (操作)',
       key: 'actions',
-      width: 120,
+      width: 140,
       fixed: 'right',
+      align: 'center',
       render: (_, record) => (
-        <Space size={4}>
+        <Space size={6}>
           <Button
             size="small"
+            type="primary"
+            ghost
             icon={<EditOutlined />}
             onClick={() => openEdit(record)}
-            style={{ fontSize: 12 }}
+            style={{ borderRadius: 4 }}
           >
             {t('edit')}
           </Button>
@@ -336,7 +338,7 @@ export default function ClubsMembers() {
             danger
             icon={<DeleteOutlined />}
             onClick={() => handleDelete(record)}
-            style={{ fontSize: 12 }}
+            style={{ borderRadius: 4 }}
           >
             {t('delete')}
           </Button>
@@ -345,7 +347,6 @@ export default function ClubsMembers() {
     },
   ];
 
-  // ── Confirmation table rows ────────────────────────────────────────────────
   const confirmRows = pendingValues
     ? [
         { label: 'Club Code (クラブコード)', value: pendingValues.clubCode },
@@ -363,106 +364,178 @@ export default function ClubsMembers() {
     : [];
 
   return (
-    <div style={cognosStyle}>
-      {/* ── Page Header ── */}
-      <div
-        style={{
-          background: 'var(--color-primary)',
-          color: '#fff',
-          padding: '6px 12px',
-          marginBottom: 12,
-          fontWeight: 'bold',
-          fontSize: 14,
-        }}
-      >
-        【学内クラブ活動】Club Member Registration / Update (R222)
+    <div style={{ maxWidth: 1400, margin: '0 auto', paddingBottom: 40 }}>
+      {/* ── Header Banner ── */}
+      <div style={{
+        background: 'linear-gradient(135deg, #003a8c 0%, #1677ff 100%)',
+        borderRadius: 12,
+        padding: '20px 24px',
+        marginBottom: 24,
+        color: '#fff',
+        boxShadow: '0 8px 24px rgba(22, 119, 255, 0.2)',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        flexWrap: 'wrap',
+        gap: 16
+      }}>
+        <div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
+            <Tag color="#ffffff22" style={{ color: '#fff', borderColor: 'transparent', fontWeight: 600 }}>R222</Tag>
+            <Text style={{ color: '#e6f4ff', fontSize: 13 }}>{t('cmemb_subtitle')}</Text>
+          </div>
+          <Title level={3} style={{ color: '#fff', margin: 0, fontWeight: 700 }}>
+            <TeamOutlined style={{ marginRight: 10 }} />
+            {t('cmemb_title')}
+          </Title>
+        </div>
+        <Button
+          type="primary"
+          size="large"
+          icon={<PlusOutlined />}
+          onClick={openAdd}
+          style={{
+            background: '#52c41a',
+            borderColor: '#52c41a',
+            borderRadius: 8,
+            fontWeight: 600,
+            boxShadow: '0 4px 12px rgba(82, 196, 26, 0.4)'
+          }}
+        >
+          {t('cmemb_addMember')}
+        </Button>
       </div>
 
-      {/* ── Search Panel ── */}
-      <div
-        style={{
-          border: '1px solid var(--color-border)',
-          padding: '10px 14px',
-          marginBottom: 12,
-          background: 'var(--color-bg-container)',
-        }}
+      {/* ── KPI Stats Summary Cards ── */}
+      <Row gutter={[16, 16]} style={{ marginBottom: 24 }}>
+        <Col xs={12} sm={6}>
+          <Card bordered={false} style={{ borderRadius: 10, boxShadow: '0 2px 10px rgba(0,0,0,0.04)', background: '#f6ffed', border: '1px solid #b7eb8f' }}>
+            <Text type="secondary" style={{ fontSize: 12 }}>{t('cmemb_totalMembers')}</Text>
+            <Title level={3} style={{ margin: '4px 0 0 0', color: '#389e0d' }}>{filtered.length}</Title>
+          </Card>
+        </Col>
+        <Col xs={12} sm={6}>
+          <Card bordered={false} style={{ borderRadius: 10, boxShadow: '0 2px 10px rgba(0,0,0,0.04)', background: '#e6f4ff', border: '1px solid #91caff' }}>
+            <Text type="secondary" style={{ fontSize: 12 }}>{t('cmemb_undergradMembers')}</Text>
+            <Title level={3} style={{ margin: '4px 0 0 0', color: '#0958d9' }}>
+              {filtered.filter(m => m.department !== 'A').length}
+            </Title>
+          </Card>
+        </Col>
+        <Col xs={12} sm={6}>
+          <Card bordered={false} style={{ borderRadius: 10, boxShadow: '0 2px 10px rgba(0,0,0,0.04)', background: '#fff7e6', border: '1px solid #ffd591' }}>
+            <Text type="secondary" style={{ fontSize: 12 }}>{t('cmemb_clubLeaders')}</Text>
+            <Title level={3} style={{ margin: '4px 0 0 0', color: '#d46b08' }}>
+              {filtered.filter(m => m.position && !m.position.includes('Member')).length}
+            </Title>
+          </Card>
+        </Col>
+        <Col xs={12} sm={6}>
+          <Card bordered={false} style={{ borderRadius: 10, boxShadow: '0 2px 10px rgba(0,0,0,0.04)', background: '#f9f0ff', border: '1px solid #d3adf7' }}>
+            <Text type="secondary" style={{ fontSize: 12 }}>{t('cm_targetAcademicYear')}</Text>
+            <Title level={3} style={{ margin: '4px 0 0 0', color: '#722ed1' }}>2026</Title>
+          </Card>
+        </Col>
+      </Row>
+
+      {/* ── Desktop Search Grid ── */}
+      <Card
+        title={
+          <Space style={{ fontSize: 15, fontWeight: 600 }}>
+            <FilterOutlined style={{ color: '#1677ff' }} />
+            {t('cmemb_searchRoster')}
+          </Space>
+        }
+        bordered={false}
+        style={{ borderRadius: 12, marginBottom: 24, boxShadow: '0 4px 16px rgba(0,0,0,0.04)' }}
       >
-        <Form form={searchForm} layout="inline" onFinish={handleSearch}>
-          <Form.Item name="clubCode" label={<span style={cognosStyle}>Club Code (クラブコード)</span>}>
-            <Input style={{ width: 120, ...cognosStyle }} />
-          </Form.Item>
-          <Form.Item name="clubName" label={<span style={cognosStyle}>Club Name (クラブ名)</span>}>
-            <Input style={{ width: 160, ...cognosStyle }} />
-          </Form.Item>
-          <Form.Item name="academicYear" label={<span style={cognosStyle}>Academic Year (年度)</span>}>
-            <Input style={{ width: 80, ...cognosStyle }} placeholder="2026" />
-          </Form.Item>
-          <Form.Item name="studentId" label={<span style={cognosStyle}>Student ID (学籍番号)</span>}>
-            <Input style={{ width: 110, ...cognosStyle }} />
-          </Form.Item>
-          <Form.Item name="studentName" label={<span style={cognosStyle}>Student Name (氏名)</span>}>
-            <Input style={{ width: 150, ...cognosStyle }} />
-          </Form.Item>
-          <Form.Item>
-            <Space>
-              <Button
-                type="primary"
-                htmlType="submit"
-                icon={<SearchOutlined />}
-                style={{ background: '#1a50a1', borderColor: '#1a50a1', ...cognosStyle }}
-              >
-                {t('search')}
-              </Button>
-              <Button icon={<ClearOutlined />} onClick={handleReset} style={cognosStyle}>
-                {t('reset')}
-              </Button>
-              <Button
-                type="primary"
-                icon={<PlusOutlined />}
-                onClick={openAdd}
-                style={{ background: '#217645', borderColor: '#217645', ...cognosStyle }}
-              >
-                {t('add')}
-              </Button>
-            </Space>
-          </Form.Item>
+        <Form form={searchForm} layout="vertical" onFinish={handleSearch}>
+          <Row gutter={[16, 8]}>
+            <Col xs={24} sm={12} md={6} lg={4}>
+              <Form.Item name="clubCode" label="Club Code (コード)">
+                <Input placeholder="e.g. SP001" allowClear />
+              </Form.Item>
+            </Col>
+            <Col xs={24} sm={12} md={6} lg={5}>
+              <Form.Item name="clubName" label="Club Name (クラブ名)">
+                <Input placeholder="Keyword" allowClear />
+              </Form.Item>
+            </Col>
+            <Col xs={24} sm={12} md={6} lg={4}>
+              <Form.Item name="academicYear" label="Academic Year (年度)">
+                <Input placeholder="2026" allowClear />
+              </Form.Item>
+            </Col>
+            <Col xs={24} sm={12} md={6} lg={5}>
+              <Form.Item name="studentId" label="Student ID (学籍番号)">
+                <Input placeholder="Student ID" allowClear />
+              </Form.Item>
+            </Col>
+            <Col xs={24} sm={12} md={6} lg={6}>
+              <Form.Item name="studentName" label="Student Name (氏名)">
+                <Input placeholder="Student Name" allowClear />
+              </Form.Item>
+            </Col>
+          </Row>
+
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, marginTop: 8 }}>
+            <Button icon={<ClearOutlined />} onClick={handleReset} style={{ borderRadius: 6 }}>
+              {t('reset')}
+            </Button>
+            <Button
+              type="primary"
+              htmlType="submit"
+              icon={<SearchOutlined />}
+              style={{ borderRadius: 6, paddingInline: 24, fontWeight: 600 }}
+            >
+              {t('search')}
+            </Button>
+          </div>
         </Form>
-      </div>
+      </Card>
 
-      {/* ── Results Table ── */}
-      <div style={{ overflowX: 'auto' }}>
+      {/* ── Table Results Card ── */}
+      <Card
+        title={
+          <Space>
+            <TeamOutlined style={{ color: '#1677ff' }} />
+            <span style={{ fontWeight: 600 }}>Roster Records ({filtered.length} entries)</span>
+          </Space>
+        }
+        bordered={false}
+        style={{ borderRadius: 12, boxShadow: '0 4px 16px rgba(0,0,0,0.04)' }}
+      >
         <Table
           columns={columns}
           dataSource={filtered}
           rowKey="id"
-          size="small"
+          size="middle"
           bordered
-          scroll={{ x: 1400 }}
-          pagination={{ pageSize: 20, showSizeChanger: false }}
+          scroll={{ x: 1300 }}
+          pagination={{ pageSize: 15, showSizeChanger: true }}
           locale={{ emptyText: t('noResults') }}
-          style={cognosStyle}
         />
-      </div>
+      </Card>
 
       {/* ── Add / Edit Modal ── */}
       <Modal
         title={
-          editTarget
-            ? 'Edit Member Record — Update (更新)'
-            : 'New Member Registration (新規登録)'
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <UserAddOutlined style={{ color: '#1677ff', fontSize: 18 }} />
+            <span>{editTarget ? 'Edit Member Record (更新)' : 'New Member Registration (新規登録)'}</span>
+          </div>
         }
         open={modalOpen}
         onOk={handleModalNext}
         onCancel={() => setModalOpen(false)}
         okText="Next → Confirm (確認へ)"
         cancelText="Cancel (キャンセル)"
-        width={640}
-        styles={{ body: cognosStyle }}
+        width={700}
+        destroyOnClose
       >
-        <Form form={editForm} layout="vertical" style={cognosStyle}>
-          {/* Club selector */}
+        <Form form={editForm} layout="vertical" style={{ marginTop: 16 }}>
           <Row gutter={16}>
-            <Col span={10}>
+            <Col xs={24} sm={10}>
               <Form.Item
                 name="clubCode"
                 label="Club Code (クラブコード)"
@@ -471,52 +544,52 @@ export default function ClubsMembers() {
                 <Select
                   showSearch
                   placeholder="Select club"
-                  style={cognosStyle}
                   onChange={handleClubSelect}
                   optionFilterProp="label"
                   options={clubOptions}
+                  size="large"
                 />
               </Form.Item>
             </Col>
-            <Col span={14}>
+            <Col xs={24} sm={14}>
               <Form.Item
                 name="clubName"
                 label="Club Name (クラブ名)"
                 rules={[{ required: true, message: t('clubNameRequired') }]}
               >
-                <Input style={cognosStyle} placeholder="Auto-filled from club code" />
+                <Input placeholder="Auto-filled from club code" size="large" />
               </Form.Item>
             </Col>
           </Row>
 
-          {/* Academic year */}
           <Row gutter={16}>
-            <Col span={8}>
+            <Col xs={24} sm={8}>
               <Form.Item
                 name="academicYear"
                 label="Academic Year (年度)"
                 rules={[{ required: true, message: t('targetYearRequired') }]}
                 initialValue="2026"
               >
-                <Input style={cognosStyle} placeholder="2026" />
+                <Input placeholder="2026" />
               </Form.Item>
             </Col>
           </Row>
 
-          {/* Student lookup */}
+          <Divider style={{ margin: '12px 0 20px 0' }} />
+
           <Row gutter={16} align="bottom">
-            <Col span={10}>
+            <Col xs={24} sm={14}>
               <Form.Item
                 name="studentId"
                 label="Student ID (学籍番号)"
                 rules={[{ required: true, message: t('studentIdRequired') }]}
               >
-                <Input style={cognosStyle} placeholder="e.g. 20261001" />
+                <Input placeholder="e.g. 20261001" size="large" />
               </Form.Item>
             </Col>
-            <Col span={14}>
+            <Col xs={24} sm={10}>
               <Form.Item label=" " colon={false}>
-                <Button onClick={handleStudentLookup} style={cognosStyle}>
+                <Button type="primary" ghost onClick={handleStudentLookup} style={{ width: '100%' }} size="large">
                   Lookup Student (学生検索)
                 </Button>
               </Form.Item>
@@ -528,44 +601,35 @@ export default function ClubsMembers() {
             label="Student Name (氏名)"
             rules={[{ required: true, message: t('studentNameRequired') }]}
           >
-            <Input style={cognosStyle} placeholder="Auto-filled after lookup, or enter manually" />
+            <Input placeholder="Auto-filled after lookup, or enter manually" size="large" />
           </Form.Item>
 
           <Row gutter={16}>
-            <Col span={12}>
-              {/* Module 5 report (fieldRules — "Grade, gender, and academic
-                  category on the membership row"): explicitly documented as
-                  copied ONCE from the student master at registration time
-                  and never re-synced afterward — a deliberate historical
-                  snapshot so a past year's roster still shows what
-                  department/grade a student held during that specific
-                  club-year. Locked read-only when editing an existing row;
-                  still editable/auto-populated (via Lookup Student) at
-                  initial registration. */}
+            <Col xs={24} sm={10}>
               <Form.Item name="department" label="Department (学科)">
-                <Select style={cognosStyle} placeholder="Select department" allowClear disabled={!!editTarget}>
+                <Select placeholder="Select department" allowClear disabled={!!editTarget}>
                   {DEPARTMENTS.map(d => (
                     <Option key={d.value} value={d.value}>{d.label}</Option>
                   ))}
                 </Select>
               </Form.Item>
             </Col>
-            <Col span={6}>
+            <Col xs={12} sm={7}>
               <Form.Item name="grade" label="Grade (学年)">
-                <Select style={cognosStyle} placeholder="—" allowClear disabled={!!editTarget}>
+                <Select placeholder="Select" allowClear disabled={!!editTarget}>
                   {[1, 2, 3, 4, 5].map(g => (
-                    <Option key={g} value={g}>{g}</Option>
+                    <Option key={g} value={g}>{g} Year</Option>
                   ))}
                 </Select>
               </Form.Item>
             </Col>
-            <Col span={6}>
+            <Col xs={12} sm={7}>
               <Form.Item
                 name="position"
                 label="Position (役職)"
                 initialValue="Member (一般)"
               >
-                <Select style={cognosStyle}>
+                <Select>
                   {POSITIONS.map(p => (
                     <Option key={p} value={p}>{p}</Option>
                   ))}
@@ -575,24 +639,24 @@ export default function ClubsMembers() {
           </Row>
 
           <Row gutter={16}>
-            <Col span={12}>
+            <Col xs={24} sm={12}>
               <Form.Item
                 name="joinDate"
                 label="Join Date (加入日)"
                 rules={[{ required: true, message: t('joinDateRequired') }]}
               >
-                <DatePicker style={{ width: '100%', ...cognosStyle }} format="YYYY-MM-DD" />
+                <DatePicker style={{ width: '100%' }} format="YYYY-MM-DD" />
               </Form.Item>
             </Col>
-            <Col span={12}>
+            <Col xs={24} sm={12}>
               <Form.Item name="leaveDate" label="Leave Date (退部日)">
-                <DatePicker style={{ width: '100%', ...cognosStyle }} format="YYYY-MM-DD" />
+                <DatePicker style={{ width: '100%' }} format="YYYY-MM-DD" />
               </Form.Item>
             </Col>
           </Row>
 
           <Form.Item name="remarks" label="Remarks (備考)">
-            <Input.TextArea rows={2} style={cognosStyle} />
+            <Input.TextArea rows={2} placeholder="Optional notes" />
           </Form.Item>
         </Form>
       </Modal>
@@ -603,49 +667,26 @@ export default function ClubsMembers() {
         open={confirmOpen}
         onOk={handleConfirmSave}
         onCancel={handleConfirmBack}
-        okText="Save (保存)"
+        okText="Save & Complete (保存確定)"
         cancelText="← Back (戻る)"
-        width={520}
-        styles={{ body: cognosStyle }}
+        width={560}
       >
-        <p style={{ color: '#555', marginBottom: 12 }}>
-          Please confirm the details below before saving. (以下の内容で登録します。よろしいですか？)
-        </p>
-        <table
-          style={{
-            width: '100%',
-            borderCollapse: 'collapse',
-            fontSize: 13,
-            fontFamily: cognosStyle.fontFamily,
-          }}
-        >
-          <tbody>
+        <Alert
+          message="Please verify the member details before saving."
+          type="info"
+          showIcon
+          style={{ marginBottom: 20 }}
+        />
+        <Card size="small" style={{ background: '#f8fafc', borderRadius: 8 }}>
+          <Row gutter={[16, 12]}>
             {confirmRows.map((row) => (
-              <tr key={row.label}>
-                <td
-                  style={{
-                    background: '#d0ddf0',
-                    border: '1px solid #b5b8c8',
-                    padding: '4px 8px',
-                    fontWeight: 'bold',
-                    width: '45%',
-                    whiteSpace: 'nowrap',
-                  }}
-                >
-                  {row.label}
-                </td>
-                <td
-                  style={{
-                    border: '1px solid #b5b8c8',
-                    padding: '4px 8px',
-                  }}
-                >
-                  {row.value}
-                </td>
-              </tr>
+              <React.Fragment key={row.label}>
+                <Col span={10}><Text type="secondary">{row.label}:</Text></Col>
+                <Col span={14}><Text strong>{row.value}</Text></Col>
+              </React.Fragment>
             ))}
-          </tbody>
-        </table>
+          </Row>
+        </Card>
       </Modal>
     </div>
   );

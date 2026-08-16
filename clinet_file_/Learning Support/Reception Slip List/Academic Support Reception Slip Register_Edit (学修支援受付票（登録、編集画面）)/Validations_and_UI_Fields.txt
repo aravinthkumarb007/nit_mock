@@ -1,0 +1,11 @@
+Validations & UI Fields
+=======================
+
+1. Reception date required for registration; default is system date.
+
+2. SA responder required when responder = SA and left blank.
+
+3. Special notes max 400 characters.
+
+4. Student number entered must exist in 学籍番号管理MST.
+

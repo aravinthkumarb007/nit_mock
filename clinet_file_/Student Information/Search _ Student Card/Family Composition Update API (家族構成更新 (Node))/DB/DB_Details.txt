@@ -1,0 +1,16 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_家族構成更新.xlsx",
+  "procedure_or_object_name": "DB mapping for /cmn/familycomposition/u",
+  "schema": "N/A (Node/DB2 mapping)",
+  "tables": [
+    "002_家族構成MST"
+  ],
+  "key_columns": [
+    "学籍番号"
+  ],
+  "description": "Node-to-DB2 mapping updating up to 5 family members' name/relationship/occupation-school/age/remarks fields in 002_家族構成MST, keyed by 学籍番号."
+}
+

@@ -1,0 +1,7 @@
+Business Rules
+==============
+
+1. Prompt allows selecting target fiscal year then club name, with a Print button to output as PDF.
+
+2. Report displays representative, term of office, officer names, advisor, supervisor, external instructors, affiliations, dues, and the full member roster.
+

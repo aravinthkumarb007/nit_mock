@@ -1,0 +1,15 @@
+Validations & UI Fields
+=======================
+
+1. Numeric fields such as 裸眼右/左, 矯正右/左 must be integer 3 digits, decimal 2 digits max.
+
+2. Blood pressure and blood test re-exam numeric values limited to specific integer/decimal digit lengths (e.g., 3-digit integers).
+
+3. Text fields such as 既往症/現症/手帳有無/合理的配慮の有無/命に係わる特記 have max character length checks (80, 64 chars etc.).
+
+4. Free-text findings fields (尿再１所見, 血圧再１所見, etc.) limited to 40 characters.
+
+5. General remarks field (備考) limited to 200 characters.
+
+6. BMI re-exam height/weight existence check: submitting height without a corresponding weight (or vice versa), when neither exists in DB, is an error.
+

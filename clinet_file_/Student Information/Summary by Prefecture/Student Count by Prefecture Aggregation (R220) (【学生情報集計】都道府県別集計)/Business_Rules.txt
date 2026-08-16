@@ -1,0 +1,11 @@
+Business Rules
+==============
+
+1. Only students with 在籍F='*' (currently enrolled) and student category = 1 (undergraduate) are counted.
+
+2. Guarantor prefecture value '***' (unknown) is excluded from the aggregation.
+
+3. Department name blank/null/bracketed variants are all normalized to display as '工学部' (Faculty of Engineering).
+
+4. Department 'latest flag' (最新フラグ=1) filter avoids duplicate counting from department renames.
+

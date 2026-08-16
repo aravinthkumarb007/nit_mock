@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Cognos/R243_Cognos_設計書_【学生情報】アンケート.xlsx",
+  "api_or_function_name": "R243 アンケート (Cognos report, report group: 学生情報)",
+  "method_or_type": "Cognos report (HTML output, on-demand)",
+  "description": "Displays a new student's pre-admission survey responses (reason for choosing the university, application priority, whether the assigned department was their preference, high school study habits, subject comprehension levels, homework impressions, university activity intentions, concerns, etc.) sourced from 入学時アンケート_学生支援課, plus a printable PDF version of the original survey form."
+}
+

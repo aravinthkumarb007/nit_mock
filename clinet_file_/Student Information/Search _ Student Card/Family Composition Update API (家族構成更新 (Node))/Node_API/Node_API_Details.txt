@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_家族構成更新.xlsx",
+  "api_or_function_name": "/cmn/familycomposition/u",
+  "method_or_type": "POST",
+  "description": "Updates a student's family composition record (5 slots of name/relationship/occupation/age/remarks) along with updater name and date; backs the Family Composition maintenance screen (R213)."
+}
+

@@ -1,0 +1,28 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Cognos/R204_Cognos_設計書_【合格者登録】入試区分別入学者数.xlsx",
+  "procedure_or_object_name": "N/A (Cognos aggregate report)",
+  "schema": "CARATDATA / NITAS DATA MODEL",
+  "tables": [
+    "010_T_合格者調査票",
+    "010_TBL_受験番号入試区分",
+    "010_TBL_大学院受験番号入試区分",
+    "010_TBL_受験番号受験学科",
+    "001_TBL_学科",
+    "001_学生分類CD",
+    "010_TBL_合格者調査票_処理年度設定"
+  ],
+  "key_columns": [
+    "年度",
+    "入学時期",
+    "学生分類CD",
+    "入試区分CD",
+    "受験学科CD",
+    "受験番号",
+    "辞退F"
+  ],
+  "description": "Aggregate/count report (R204) showing counts of admitted students grouped by exam category and department for a given year/term, output in Excel format."
+}
+

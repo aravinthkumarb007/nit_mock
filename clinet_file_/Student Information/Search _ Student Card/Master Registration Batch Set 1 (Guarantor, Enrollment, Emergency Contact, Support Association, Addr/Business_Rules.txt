@@ -1,0 +1,11 @@
+Business Rules
+==============
+
+1. Guarantor, emergency contact, and support association records use coalesce(DB学生分類CD/DB学籍番号, 学生分類CD/学籍番号) as the merge key, distinguishing returning students from new students by which pair is populated.
+
+2. Guarantor prefecture code defaults to '99' when not provided.
+
+3. Enrollment master (学籍MST) is populated both from newly admitted students (from 010_T_合格者調査票) and from students undergoing end-of-term enrollment changes (from 010_T_学期末学籍異動); duplicate (student category/ID/enrollment category/date) combinations are not re-inserted.
+
+4. Address/friend/homeroom teacher records are inserted only once per student (not already registered).
+

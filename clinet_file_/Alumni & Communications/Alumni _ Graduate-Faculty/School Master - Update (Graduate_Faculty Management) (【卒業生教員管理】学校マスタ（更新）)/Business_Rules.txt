@@ -1,0 +1,9 @@
+Business Rules
+==============
+
+1. Reached via navigation from R235 or drill-through from R231.
+
+2. Delete checkbox available on update screen.
+
+3. School category (kbn) values on update screen: 0, 1, or 9 (other).
+

@@ -232,3 +232,42 @@ export function confirmHeaderText(isEdit, isDelete) {
     ? { jp: '以下の内容で更新します。よろしいですか？', en: 'The following content will be updated. Are you sure?' }
     : { jp: '以下の内容で追加します。よろしいですか？', en: 'The following content will be added. Are you sure?' };
 }
+
+// ---------------------------------------------------------------------------
+// 職名 (Job title) master — 001_TBL_卒業生教員_職種, used by the 職名CD dropdown
+// (R232/R233 I30, category 2/22 only) AND by Alumni's own R235
+// search/AlumniTeacherForm screens (both edit the SAME jobTitleCd field on
+// the SAME shared dispatch record — see mockData.js getAlumniTeachers()).
+// REBUILT: previously duplicated as two DIFFERENT hardcoded lists — one
+// inline in the old CorrespondenceForm.jsx (1教諭/2教頭/3校長/4非常勤講師/
+// 9その他), a completely different one inline in the old Alumni.jsx
+// (1教諭/2副校長/3校長/4主任/5非常勤講師) — neither matching the other, and
+// neither sourced from the real master (only "1 教諭" is confirmed by
+// R232/R233's own example annotation; the remaining codes/labels here are
+// an [ASSUMPTION] placeholder pending the real 001_TBL_卒業生教員_職種 data).
+// Unified into ONE list here so both modules always agree.
+// ---------------------------------------------------------------------------
+export const JOB_TITLE_OPTIONS = [
+  { value: '1', label: '教諭' },
+  { value: '2', label: '教頭' },
+  { value: '3', label: '校長' },
+  { value: '4', label: '非常勤講師' },
+  { value: '9', label: 'その他' },
+];
+export const JOB_TITLE_MAP = Object.fromEntries(JOB_TITLE_OPTIONS.map(o => [o.value, o.label]));
+
+// ---------------------------------------------------------------------------
+// 卒業学科 (Graduation department) options — used by R232/R233 I32 for
+// category 2/22 recipients. Shares the same M/E/I/... department codes used
+// throughout the rest of this mock (Student Information, etc.) rather than
+// a separate invented list.
+// ---------------------------------------------------------------------------
+export const GRAD_DEPT_OPTIONS = [
+  { value: 'M', label: '機械工学科' },
+  { value: 'E', label: '電気電子工学科' },
+  { value: 'I', label: '情報工学科' },
+  { value: 'C', label: '応用化学科' },
+  { value: 'A', label: '建築学科' },
+  { value: 'D', label: 'デザイン学科' },
+];
+export const GRAD_DEPT_MAP = Object.fromEntries(GRAD_DEPT_OPTIONS.map(o => [o.value, o.label]));

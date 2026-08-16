@@ -1,0 +1,40 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Cognos/R203_Cognos_設計書_【合格者登録】合格者調査票（新規）.xlsx",
+  "procedure_or_object_name": "N/A (input/confirmation report; DB write done via Node -> Db2 procedure pr_17_合格者調査票登録)",
+  "schema": "CARATDATA / NITAS DATA MODEL",
+  "tables": [
+    "002_学籍番号管理MST",
+    "002_学籍基本情報MST",
+    "001_TBL_学科",
+    "010_TBL_合格者調査票_処理年度設定",
+    "001_学生分類CD"
+  ],
+  "key_columns": [
+    "受験番号",
+    "旧学籍番号(表示学籍番号)",
+    "学生分類CD"
+  ],
+  "description": "Input screen (R203) for registering one new graduate/other-classification applicant; supports searching an existing student by old student ID (旧学籍番号) to pre-fill name/DOB/gender, then shows a confirmation page before saving."
+}
+
+2. {
+  "file": "01_基本設計/Db2/DB2_設計書_1_合格者インポート_17_合格者調査票登録.xlsx",
+  "procedure_or_object_name": "pr_17_合格者調査票登録",
+  "schema": "CARATDATA",
+  "tables": [
+    "010_T_合格者調査票",
+    "002_学籍番号管理MST"
+  ],
+  "key_columns": [
+    "受験番号",
+    "学生分類CD",
+    "旧学籍番号(表示学籍番号)",
+    "DB学生分類CD",
+    "DB学籍番号"
+  ],
+  "description": "Procedure that inserts a new record into 010_T_合格者調査票 for graduate/other student classifications; if 002_学籍番号管理MST lookup succeeds, joins other tables to populate full details, otherwise inserts key items only from the input arguments."
+}
+

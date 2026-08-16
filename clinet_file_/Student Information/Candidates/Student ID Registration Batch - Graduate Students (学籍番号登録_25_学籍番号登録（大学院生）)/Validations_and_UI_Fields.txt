@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. メールアドレス required, format 'XXX@nit.ac.jp', must exist in 000_NITAS_ユーザー; otherwise batch aborts (異常終了).
+

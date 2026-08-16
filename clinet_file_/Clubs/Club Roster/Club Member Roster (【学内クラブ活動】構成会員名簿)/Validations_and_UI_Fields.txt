@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. Filter requires exact match on year-club code parameter, marked required.
+

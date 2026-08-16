@@ -1,0 +1,7 @@
+Shared Dependencies
+===================
+
+1. 010_T_合格者調査票
+
+2. 010_WT_合格者調査票取込 (work table specific to this import)
+

@@ -1,0 +1,8 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "02_詳細設計/Node/Node_設計書_アプリ詳細設計.xlsx",
+  "description": "Documents the full Node.js application file/folder structure (Express, Node.js 12.x): app.js, config/*.json, routes/, util/ (dbtransaction.js, queryutil.js, routerutil.js, validation.js)."
+}
+

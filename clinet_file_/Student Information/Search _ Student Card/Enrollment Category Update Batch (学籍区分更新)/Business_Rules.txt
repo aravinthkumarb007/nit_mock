@@ -1,0 +1,5 @@
+Business Rules
+==============
+
+1. Only end-of-term change records whose 異動年月日 (change date) falls within P_FROM日付 and P_TO日付 are applied to 002_学籍番号管理MST.
+

@@ -1,0 +1,9 @@
+Business Rules
+==============
+
+1. No prompt screen; navigated to directly from the Reception Slip List with the year parameter passed through.
+
+2. Displays all purposes/items regardless of whether visitor counts exist for them (includes zero-count rows).
+
+3. Department breakdown for Architecture department splits further into two courses based on the last 3 digits of the student number.
+

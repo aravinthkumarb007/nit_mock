@@ -1,0 +1,13 @@
+Business Rules
+==============
+
+1. Certificate title, number-prefix text, and content vary by student category (undergraduate vs graduate) and by graduated vs not-yet-graduated status (e.g., '卒業証明書' vs '在籍期間証明書').
+
+2. Department name displayed depends on complex historical rules: if 024_学籍基本情報 has a record for the student, its department name is used; otherwise falls back to 001_TBL_学科, with special-cased legacy department names ('電気工学科'/'システム工学科') for students admitted before specific cutoff years (1983/2008) under department codes 2/4.
+
+3. Degree text is determined by graduation-judgment code and graduation date: pre-1992/3/2 graduates get old-style degree names (工学士/工学修士/工学博士), post-cutoff graduates get new-style names (学士（工学）/修士（工学）/博士（工学）); non-graduates show their enrollment change type as the label instead.
+
+4. English department name follows the same historical department-name-switch logic as the Japanese name, with matching legacy English names.
+
+5. Displayed student ID uses the old student ID (旧学籍番号) if present, otherwise the current displayed ID; some student category 2 records intentionally show only a 6-digit ID.
+

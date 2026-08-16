@@ -1,0 +1,11 @@
+Business Rules
+==============
+
+1. Cross-module registry documenting drill-through navigation between reports, including passed parameters and target format.
+
+2. Documents shared Cognos report variables and their business logic across many screens (e.g. isPDF, role-based update flags).
+
+3. Documents the standard prompt catalog reused across many search and input screens.
+
+4. Documents standard input-form validation conventions reused across maintenance screens.
+

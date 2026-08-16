@@ -1,0 +1,13 @@
+Business Rules
+==============
+
+1. Displays extensive student profile data sourced from multiple master tables.
+
+2. Locker number is the latest record per student, shown only when a '学生支援課フラグ' flag is 'はい'.
+
+3. Department name is resolved via 024_学籍基本情報MST first, falling back to 002_TBL_学科.
+
+4. Response history records are shown in descending date order; clicking a date navigates to the edit screen.
+
+5. Node.js integration triggered from a Save button using a JSON payload; destination endpoint chosen via a registration-target parameter (1=basic info, 2=history).
+

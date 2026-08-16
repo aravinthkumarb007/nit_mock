@@ -1,0 +1,9 @@
+Business Rules
+==============
+
+1. Converts kana between half-width and full-width forms using fixed character mapping tables.
+
+2. Splits full name strings into surname/given-name components.
+
+3. Truncates and logs overflow when furigana exceeds 60 characters after conversion.
+

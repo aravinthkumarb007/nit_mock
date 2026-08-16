@@ -1,0 +1,9 @@
+Validations & UI Fields
+=======================
+
+1. School code required, max 10 characters.
+
+2. School name optional, max 255 characters.
+
+3. Address max 255 characters.
+

@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "Node_設計書_日工大通信発送先管理保守.xlsx",
+  "api_or_function_name": "/cmn/nitcommunicationdestination/i",
+  "method_or_type": "POST",
+  "description": "Registers a new NIT Newsletter mailing destination record."
+}
+

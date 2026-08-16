@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. Postal code up to 8 digits, prefecture text up to 10 characters/2-digit code, city/ward up to 16 characters, town up to 30 characters, street up to 20 characters, phone numbers up to 15 characters.
+

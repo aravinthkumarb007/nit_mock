@@ -1,0 +1,11 @@
+Business Rules
+==============
+
+1. 学生分類CD derived as the first character (Left 1) of 表示学籍番号; 学籍番号 built as '20' + last 6 digits of 表示学籍番号.
+
+2. Splits 学生氏名 into surname/given-name using fnc_姓name/fnc_名name (referencing schema TEST_CARAT in this design).
+
+3. Skips insert into 010_T_学籍番号変換DAT if the (学籍番号, 学生分類CD) pair already exists (NOT EXISTS check), preventing duplicate registration.
+
+4. Registration timestamp set via fnc_JST日時.
+

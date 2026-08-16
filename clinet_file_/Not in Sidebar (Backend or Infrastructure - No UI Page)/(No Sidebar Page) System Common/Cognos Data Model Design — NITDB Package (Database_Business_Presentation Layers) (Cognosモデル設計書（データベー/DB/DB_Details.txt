@@ -1,0 +1,19 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Cognos/Cognos_設計書_モデル設計書.xlsx",
+  "procedure_or_object_name": "NITDB Cognos data source / query subjects",
+  "schema": "NITDB",
+  "tables": [
+    "Numerous master/transaction tables across all modules — see full object inventory in source"
+  ],
+  "key_columns": [
+    "学生分類CD",
+    "学科CD",
+    "学籍番号",
+    "ユーザーID"
+  ],
+  "description": "Cognos project/model design covering data source connection, Database View layer (query subjects), Business View layer, Presentation View layer, Parameter Map design, and Package design."
+}
+

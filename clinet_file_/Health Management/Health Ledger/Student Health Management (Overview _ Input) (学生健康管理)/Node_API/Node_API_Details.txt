@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_学生健康管理.xlsx",
+  "api_or_function_name": "/hpec/healthcheck/u (FN0012)",
+  "method_or_type": "POST",
+  "description": "Updates health checkup re-examination results (blood pressure, blood tests, urine tests, vision, hearing, X-ray, ECG, internal medicine findings, BMI, physical measurements, blood type, special notes, disability/accommodation flags) submitted from the R02 input confirmation screen."
+}
+

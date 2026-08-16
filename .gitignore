@@ -3,6 +3,11 @@
 /.pnp
 .pnp.js
 /student_information
+/scripts
+/Academic Support
+/Alumni & Communications
+/Clubs & Activities
+# /clinet_file_
 
 # Testing
 /coverage
@@ -33,3 +38,28 @@ pnpm-debug.log*
 *.njsproj
 *.sln
 *.swp
+src/Health & Clinic/DB/DB2_設計書_健診結果取込.xlsx
+src/Health & Clinic/Module/R02_Cognos_設計書_学生健康管理.xlsx
+src/Health & Clinic/Module/R02～R09_Cognos_設計書_学生健康管理ヘッダー共通.xlsx
+src/Health & Clinic/Module/R04_Cognos_設計書_健康診断履歴.xlsx
+src/Health & Clinic/Module/R07_Cognos_設計書_健康診断結果通知書.xlsx
+src/Health & Clinic/Module/R08_Cognos_設計書_再検査のお知らせ.xlsx
+src/Health & Clinic/Module/R09_Cognos_設計書_健康診断証明書.xlsx
+src/Health & Clinic/Module/R10_Cognos_設計書_健康診断CSV一括取込.xlsx
+src/Health & Clinic/Module/R11_Cognos_設計書_当日受診者リスト抽出.xlsx
+src/Health & Clinic/Module/R14_Cognos_設計書_検査別再検査者リスト抽出.xlsx
+src/Health & Clinic/Module/R15_Cognos_設計書_健診結果集計.xlsx
+src/Health & Clinic/Module/R16_Cognos_設計書_日誌一覧.xlsx
+src/Health & Clinic/Module/R17_Cognos_設計書_日誌（登録、編集画面）.xlsx
+src/Health & Clinic/Module/R18_Cognos_設計書_治療報告書一覧.xlsx
+src/Health & Clinic/Module/R19_Cognos_設計書_治療報告書（登録、編集画面）.xlsx
+src/Health & Clinic/Module/R20_Cognos_設計書_医務室利用状況一覧.xlsx
+src/Health & Clinic/Module/R21_Cognos_設計書_医務室利用（登録、編集画面）.xlsx
+src/Health & Clinic/Module/R22_Cognos_設計書_医務室利用状況集計.xlsx
+src/Health & Clinic/Module/R23_Cognos_設計書_健診判定条件修正.xlsx
+src/Health & Clinic/Node/Node_設計書_健康診断結果一括取込.xlsx
+src/Health & Clinic/Node/Node_設計書_健診判定基準.xlsx
+src/Health & Clinic/Node/Node_設計書_医務室利用.xlsx
+src/Health & Clinic/Node/Node_設計書_学生健康管理.xlsx
+src/Health & Clinic/Node/Node_設計書_日誌.xlsx
+src/Health & Clinic/Node/Node_設計書_治療報告書.xlsx

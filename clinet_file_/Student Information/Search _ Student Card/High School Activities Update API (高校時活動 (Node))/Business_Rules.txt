@@ -1,0 +1,5 @@
+Business Rules
+==============
+
+1. Updates two related tables (activities and homeroom teacher) in a single call, both keyed by the same student category/ID pair.
+

@@ -1,0 +1,77 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Db2/DB2_設計書_2_学籍番号登録_21_辞退者登録.xlsx",
+  "procedure_or_object_name": "bt_21_辞退者登録",
+  "schema": "CARATDATA",
+  "tables": [
+    "009_入学辞退者",
+    "010_T_合格者調査票"
+  ],
+  "key_columns": [
+    "受験番号",
+    "DB学生分類CD",
+    "DB学籍番号",
+    "学生分類CD",
+    "学籍番号"
+  ],
+  "description": "Batch procedure that updates 010_T_合格者調査票 (examinee/admission survey) for students who declined admission, referencing the 009_入学辞退者 (admission decliners) input table. Validates the caller's email against 000_NITAS_ユーザー and validates the FROM/TO date range before running. Logs start, end, and each SQL execution to a log table."
+}
+
+2. {
+  "file": "01_基本設計/Db2/DB2_設計書_2_学籍番号登録_23_学籍番号登録（学部生）１.xlsx",
+  "procedure_or_object_name": "bt_23_学籍番号登録（学部生）１",
+  "schema": "CARATDATA",
+  "tables": [
+    "009_学籍番号登録_1",
+    "010_T_学籍番号変換DAT",
+    "010_T_合格者調査票",
+    "010_TBL_合格者調査票_処理年度設定"
+  ],
+  "key_columns": [
+    "表示学籍番号",
+    "学生分類CD",
+    "学籍番号",
+    "受験番号"
+  ],
+  "description": "Inserts newly generated student ID numbers into 010_T_学籍番号変換DAT from the 009_学籍番号登録_1 input for undergraduate students (batch 1), deriving 学生分類CD from the leading digit of the displayed student ID and 学籍番号 as '20' plus the trailing 6 digits; then updates 010_T_合格者調査票 with the converted values. Skips insert if the student ID/category already exists in 010_T_学籍番号変換DAT."
+}
+
+3. {
+  "file": "01_基本設計/Db2/DB2_設計書_2_学籍番号登録_24_学籍番号登録（学部生）２.xlsx",
+  "procedure_or_object_name": "bt_24_学籍番号登録（学部生）２",
+  "schema": "CARATDATA",
+  "tables": [
+    "009_学籍番号登録_2",
+    "010_T_学籍番号変換DAT",
+    "010_T_合格者調査票",
+    "010_TBL_合格者調査票_処理年度設定"
+  ],
+  "key_columns": [
+    "表示学籍番号",
+    "学生分類CD",
+    "学籍番号"
+  ],
+  "description": "Same logic as batch 1 but sourced from 009_学籍番号登録_2, for a second undergraduate group. Inserts into 010_T_学籍番号変換DAT then updates 010_T_合格者調査票."
+}
+
+4. {
+  "file": "01_基本設計/Db2/DB2_設計書_2_学籍番号登録_25_学籍番号登録（大学院生）.xlsx",
+  "procedure_or_object_name": "bt_25_学籍番号登録（大学院生）",
+  "schema": "CARATDATA",
+  "tables": [
+    "010_T_大学院合格者調査票出身校",
+    "010_T_合格者調査票",
+    "010_TBL_合格者調査票_処理年度設定"
+  ],
+  "key_columns": [
+    "受験番号",
+    "DB学生分類CD",
+    "DB学籍番号",
+    "学生分類CD",
+    "学籍番号"
+  ],
+  "description": "Updates 010_T_合格者調査票 with generated student ID numbers for graduate students, sourced from 010_T_大学院合格者調査票出身校, filtered to the target admission year/term via 010_TBL_合格者調査票_処理年度設定. Requires the caller's email to exist in 000_NITAS_ユーザー; if not, logs start/end only and ends abnormally."
+}
+

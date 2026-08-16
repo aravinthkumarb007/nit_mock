@@ -1,0 +1,9 @@
+Validations & UI Fields
+=======================
+
+1. Email parameter required and must correspond to an existing user ID.
+
+2. 115: processing date parameter checked for valid date format.
+
+3. Enrollment status flag must equal active for 111/112/113.
+

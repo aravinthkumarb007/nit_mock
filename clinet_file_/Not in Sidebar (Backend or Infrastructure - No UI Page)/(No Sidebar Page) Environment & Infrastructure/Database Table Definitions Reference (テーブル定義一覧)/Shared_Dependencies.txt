@@ -1,0 +1,7 @@
+Shared Dependencies
+===================
+
+1. This table definition list underpins the db_details for nearly every other module's screens in the system, since it is the canonical schema/column source.
+
+2. Should be cross-checked against per-screen DB detail sections in other modules for consistency.
+

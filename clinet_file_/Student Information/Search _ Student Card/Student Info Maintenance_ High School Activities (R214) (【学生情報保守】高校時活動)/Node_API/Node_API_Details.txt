@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Cognos/R214_Cognos_設計書_【学生情報保守】高校時活動.xlsx",
+  "api_or_function_name": "R214 【学生情報保守】高校時活動 (Cognos report → Node API: /sss/beforeentranceinformation/u)",
+  "method_or_type": "Cognos update-flow report submitting to Node POST endpoint",
+  "description": "Update-only screen (navigated from the Student Card) for editing up to 3 high school club activities (club type, in/out-of-school classification, club/organization name, role/position), remarks, and homeroom teacher names for grades 1-3 plus 'closest teacher'."
+}
+

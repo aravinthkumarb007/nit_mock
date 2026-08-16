@@ -1,0 +1,31 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "Node_設計書_奨学金一覧.xlsx",
+  "api_or_function_name": "/sss/scholarshiplist/jsgrid_list (screen) and /sss/scholarshiplist (search/update/insert/delete API)",
+  "method_or_type": "POST",
+  "description": "Displays a jsGrid-based editable list of scholarship records; the underlying API performs search, update, insert, and delete against 002_T_奨学金情報 based on JSON sent from the screen."
+}
+
+2. {
+  "file": "Node_設計書_奨学金一覧.xlsx",
+  "api_or_function_name": "/sss/scholarshiplist/i",
+  "method_or_type": "POST (application/json)",
+  "description": "Registers (inserts) a new record into 002_T_奨学金情報 using bindingParams (student classification, student ID, scholarship fields, period, etc.)."
+}
+
+3. {
+  "file": "Node_設計書_奨学金一覧.xlsx",
+  "api_or_function_name": "/sss/scholarshiplist/u",
+  "method_or_type": "POST (application/json)",
+  "description": "Updates an existing 002_T_奨学金情報 record identified by keyParams (student classification, student ID, scholarship number); supports NULL updates for period start/end and last-issue date fields using special sentinel value 9999."
+}
+
+4. {
+  "file": "Node_設計書_奨学金一覧.xlsx",
+  "api_or_function_name": "/sss/scholarshiplist/d",
+  "method_or_type": "POST (application/json)",
+  "description": "Deletes a record from 002_T_奨学金情報 identified by keyParams (student classification, student ID, scholarship number)."
+}
+

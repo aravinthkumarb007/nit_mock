@@ -1,0 +1,9 @@
+Validations & UI Fields
+=======================
+
+1. Date format validation for 'YYYY-MM-DD' input parameters.
+
+2. Calendar validity check disallowing impossible dates.
+
+3. Range validity check requiring FROM date <= TO date.
+

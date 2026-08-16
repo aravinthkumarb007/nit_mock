@@ -1,0 +1,9 @@
+Validations & UI Fields
+=======================
+
+1. Health exam date must be yyyy/mm/dd.
+
+2. Numeric/length constraints per column defined in the 'ファイル項目型チェック' table.
+
+3. Student ID (学籍番号) must exist in 学籍番号管理MST with active enrollment flag (在籍F='*').
+

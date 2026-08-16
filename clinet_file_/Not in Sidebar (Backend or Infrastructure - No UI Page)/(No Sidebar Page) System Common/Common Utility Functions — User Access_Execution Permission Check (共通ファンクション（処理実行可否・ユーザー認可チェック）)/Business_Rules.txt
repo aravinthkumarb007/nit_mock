@@ -1,0 +1,7 @@
+Business Rules
+==============
+
+1. Determines whether a caller may execute by checking if the email exists in the user master.
+
+2. Returns FALSE when the email is null or not found.
+

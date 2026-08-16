@@ -1,0 +1,16 @@
+Database Details
+================
+
+1. {
+  "file": "DB2_設計書_20_奨学金情報_201_奨学金情報登録.xlsx",
+  "procedure_or_object_name": "pr_201_奨学金情報登録",
+  "schema": "CARATDATA",
+  "tables": [
+    "511_WT_JASSO (source/work table)",
+    "002_T_奨学金情報 (target)",
+    "002_T_奨学金変更履歴 (target)"
+  ],
+  "key_columns": "PK1: 学生分類CD (derived from Left(奨学生学籍番号,1)); PK2: 学籍番号 (derived as '20' || Right(奨学生学籍番号,6)); PK3: 奨学金№",
+  "description": "Reads the JASSO work table (511_WT_JASSO) and registers JASSO scholarship student info into the scholarship info table and scholarship change-history table."
+}
+

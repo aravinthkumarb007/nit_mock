@@ -1,0 +1,16 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Cognos/R226_Cognos_設計書_【学内クラブ活動】加盟団体別人数.xlsx",
+  "procedure_or_object_name": "R_学内クラブMST (named query)",
+  "schema": "NITAS DATA MODEL",
+  "tables": [
+    "002_学内ｸﾗﾌﾞMST"
+  ],
+  "key_columns": [
+    "年度クラブコード"
+  ],
+  "description": "Read-only aggregate query summarizing total members, female members, and new-student counts per affiliated organization."
+}
+

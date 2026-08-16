@@ -1,0 +1,47 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Cognos/R24_Cognos_設計書_学修支援対応票.xlsx",
+  "procedure_or_object_name": "008_学生相談履歴 INSERT processing",
+  "schema": "学修支援センター (Academic Support Center)",
+  "tables": [
+    "008_学生相談履歴",
+    "008_学生相談基本情報",
+    "002_学籍番号管理MST",
+    "002_学籍基本情報MST",
+    "002_入学資格状況MST",
+    "002_趣味特技MST",
+    "003_T_ロッカー貸出DAT",
+    "024_学籍基本情報MST",
+    "002_TBL_学科",
+    "004_内定情報",
+    "007_TW_フラッシュマンゼミ",
+    "002_学生現住所MST",
+    "002_正保証人MST"
+  ],
+  "key_columns": [
+    "DB学生分類CD",
+    "DB学籍番号",
+    "AutoNo",
+    "表示学籍番号"
+  ],
+  "description": "Displays student profile/master data and inserts or updates counseling response history records tied to a student, including basic counseling info (GPA, credits, placement test result) and free-text response history entries."
+}
+
+2. {
+  "file": "01_基本設計/Node/Node_設計書_学修支援対応票.xlsx",
+  "procedure_or_object_name": "DB mapping for counseling basic info and history",
+  "schema": "CaratData (implied)",
+  "tables": [
+    "008_学生相談基本情報",
+    "008_学生相談履歴"
+  ],
+  "key_columns": [
+    "DB学生分類CD",
+    "DB学籍番号",
+    "AutoNo"
+  ],
+  "description": "Maps API request body fields to insert/update columns in the counseling basic info table and the counseling history table."
+}
+

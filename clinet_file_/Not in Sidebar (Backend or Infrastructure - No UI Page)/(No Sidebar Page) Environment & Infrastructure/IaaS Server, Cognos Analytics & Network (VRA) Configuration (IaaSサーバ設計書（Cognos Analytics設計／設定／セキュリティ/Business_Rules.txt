@@ -1,0 +1,19 @@
+Business Rules
+==============
+
+1. Web browser to CA12 (Cognos Analytics) access must use HTTPS.
+
+2. OS-level protocol policy: TLS 1.0/1.1, SSL 2.0/3.0 must not be permitted; TLS 1.2 is the only protocol permitted.
+
+3. SMB must always require digital signing.
+
+4. IIS-to-Cognos and user-to-IIS connections must use SSL certificates.
+
+5. Cognos user access controlled via LDAP-authenticated users mapped to roles with per-department report visibility.
+
+6. Firewall FROM-INTERNET rule: only allows traffic from IPsec peer devices, default deny.
+
+7. IPsec Phase 1 uses AES256/SHA2-256; Phase 2 uses tunnel mode with PFS.
+
+8. Cognos Analytics upgraded from CA11 to CA12 on 2024/2/17.
+

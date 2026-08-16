@@ -1,0 +1,9 @@
+Business Rules
+==============
+
+1. Search by display student ID auto-populates grade/department/name/sex fields before allowing update.
+
+2. Shows error if entered display student ID does not exist in 学籍番号管理MST.
+
+3. Print button navigates to a PDF print layout.
+

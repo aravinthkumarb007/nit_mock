@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Cognos/R211_Cognos_設計書_【学生情報保守】氏名緊急連絡先友人.xlsx",
+  "api_or_function_name": "R211 【学生情報保守】氏名緊急連絡先友人 (Cognos report → Node API: /cmn/studentinformation/iu)",
+  "method_or_type": "Cognos update-flow report submitting to Node POST endpoint",
+  "description": "Update-only screen (navigated from the Student Card) for editing one student's name (current and prior kana/kanji, public-display kanji name), birthdate, blood type, RH factor, relationship, nationality, hobbies/talents, emergency contact (kana/kanji name, relationships, phone/mobile), and up to 3 school friends (name/department/grade). Also serves as a hub linking to club activity, enrollment history, and qualification/license maintenance screens."
+}
+

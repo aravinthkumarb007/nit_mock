@@ -1,0 +1,16 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_マスター保守.xlsx",
+  "procedure_or_object_name": "N/A (direct table insert/update via Node API)",
+  "schema": "NITAS DATA MODEL",
+  "tables": [
+    "002_学内ｸﾗﾌﾞMST (Campus Club Master)"
+  ],
+  "key_columns": [
+    "年度クラブコード (Year-Club Code)"
+  ],
+  "description": "On registration, copies an existing club's data (source year) into a new year/club code, then updates other fields keyed by the year-club code."
+}
+

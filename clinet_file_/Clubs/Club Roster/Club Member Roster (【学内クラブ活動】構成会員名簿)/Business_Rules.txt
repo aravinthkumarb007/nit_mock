@@ -1,0 +1,13 @@
+Business Rules
+==============
+
+1. Prompt lets user select target fiscal year and club, plus an optional 4th-year exclusion date parameter.
+
+2. Output can be rendered as HTML or Excel.
+
+3. Department name displayed is determined by matching the student's admission date against department date range.
+
+4. HTML view includes an 'Add' button to register a new club member.
+
+5. Only members with 在籍フラグ of '*' (joined) or 'NA' (on-leave) are shown.
+

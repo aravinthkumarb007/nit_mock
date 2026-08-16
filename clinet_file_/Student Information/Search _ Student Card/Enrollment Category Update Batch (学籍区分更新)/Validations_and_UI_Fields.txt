@@ -1,0 +1,7 @@
+Validations & UI Fields
+=======================
+
+1. Caller email must exist in 000_NITAS_ユーザー.
+
+2. FROM/TO date parameters required to bound the update range.
+

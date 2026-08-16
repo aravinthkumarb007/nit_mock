@@ -684,51 +684,51 @@ export default function HealthLedger() {
       {view === 'list' ? (
         <div>
           <div style={{ marginBottom: 24 }}>
-            <Title level={3}>Student List (【健康管理センター】学生一覧)</Title>
+            <Title level={3}>{t('hl_title')}</Title>
             <Paragraph>
-              Register health checkup results, track measurement history, and issue health-related certificates and notices for regular school diagnostics.
+              {t('hl_subtitle')}
             </Paragraph>
           </div>
 
           <Row gutter={24}>
             <Col span={7}>
-              <Card title="Search Filters (検索条件設定)" bordered={false} className="premium-card">
+              <Card title={t('hl_searchFilters')} bordered={false} className="premium-card">
                 <Form form={searchForm} layout="vertical" onFinish={handleSearch} initialValues={{ enrolledOnly: true }}>
-                  <Form.Item name="studentId" label="Student ID (学籍番号)">
-                    <Input placeholder="例: 20261001" />
+                  <Form.Item name="studentId" label={t('studentIdRequired')}>
+                    <Input placeholder="20261001" />
                   </Form.Item>
-                  <Form.Item name="department" label="Department (学科)">
-                    <Select placeholder="All Departments (すべて)">
-                      <Option value="">All (すべて)</Option>
+                  <Form.Item name="department" label={t('ss_deptSelect')}>
+                    <Select placeholder={t('ss_all')}>
+                      <Option value="">{t('ss_all')}</Option>
                       {Object.entries(DEPARTMENTS).map(([code, name]) => <Option key={code} value={code}>{name}</Option>)}
                     </Select>
                   </Form.Item>
-                  <Form.Item name="grade" label="Grade (学年)">
-                    <Select placeholder="All Grades (すべて)">
-                      <Option value="">All (すべて)</Option>
-                      <Option value="1">1st Year (1年)</Option>
-                      <Option value="2">2nd Year (2年)</Option>
-                      <Option value="3">3rd Year (3年)</Option>
-                      <Option value="4">4th Year (4年)</Option>
+                  <Form.Item name="grade" label={t('ss_grade')}>
+                    <Select placeholder={t('ss_all')}>
+                      <Option value="">{t('ss_all')}</Option>
+                      <Option value="1">1</Option>
+                      <Option value="2">2</Option>
+                      <Option value="3">3</Option>
+                      <Option value="4">4</Option>
                     </Select>
                   </Form.Item>
                   <Row gutter={8}>
                     <Col span={12}>
-                      <Form.Item name="lastNameKana" label="Last Name Kana (姓カナ)">
-                        <Input placeholder="シバサキ" />
+                      <Form.Item name="lastNameKana" label={t('ss_nameKana')}>
+                        <Input />
                       </Form.Item>
                     </Col>
                     <Col span={12}>
-                      <Form.Item name="firstNameKana" label="First Name Kana (名カナ)">
-                        <Input placeholder="カスミ" />
+                      <Form.Item name="firstNameKana" label={t('ss_nameKana')}>
+                        <Input />
                       </Form.Item>
                     </Col>
                   </Row>
-                  <Form.Item name="freeWord" label="Free Word (フリーワード)">
-                    <Input placeholder="Name or Reading (名前やふりがな)" />
+                  <Form.Item name="freeWord" label={t('ss_keyword')}>
+                    <Input />
                   </Form.Item>
                   <Form.Item name="enrolledOnly" valuePropName="checked">
-                    <Checkbox>Show Enrolled Only (在籍者のみ表示)</Checkbox>
+                    <Checkbox>{t('ss_searchTypeEnrolled')}</Checkbox>
                   </Form.Item>
                   <Form.Item style={{ margin: 0, textAlign: 'right' }}>
                     <Space>
@@ -741,7 +741,7 @@ export default function HealthLedger() {
             </Col>
 
             <Col span={17}>
-              <Card title="Student Registry Ledger (学生台帳一覧)" bordered={false}>
+              <Card title={t('hl_registryLedger')} bordered={false}>
                 <Table bordered size="small" columns={listColumns} dataSource={filtered} rowKey="id" pagination={{ pageSize: 10 }} locale={{ emptyText: t('noResults') }} />
               </Card>
             </Col>
@@ -750,11 +750,11 @@ export default function HealthLedger() {
       ) : (
         <div>
           <div style={{ marginBottom: 16 }}>
-            <Button icon={<ArrowLeftOutlined />} onClick={() => setView('list')}>Back to Student List (学生一覧に戻る)</Button>
+            <Button icon={<ArrowLeftOutlined />} onClick={() => setView('list')}>{t('back')}</Button>
           </div>
 
           <div style={{ marginBottom: 16 }}>
-            <Title level={3}>Student Health Card Details (【健康管理センター】学生健康管理 R02)</Title>
+            <Title level={3}>{t('hl_cardDetails')}</Title>
           </div>
 
           {/* Shared header component (R02～R09ヘッダー共通) — used identically

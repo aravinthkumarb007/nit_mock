@@ -1,0 +1,13 @@
+Business Rules
+==============
+
+1. Shows historical checkup records list per student, ordered descending by exam year/month.
+
+2. Judgment results (LDLコレステ, 中性脂肪, GOT, GPT, γ-GTP, 尿判定, 血圧判定) shown in red text when marked 'D' (or D1/D2/E depending on field) in 064_TBL_検査判定結果.
+
+3. γ-GTP judgment column differs by sex: male uses γGTP_M, female uses γGTP_W.
+
+4. Rows with no exam data (never taken a checkup) are filtered out rather than displayed as blank rows.
+
+5. 2023+: some CSV items (e.g. LDLコレステロール) become blank as they are no longer populated by the new vendor process.
+

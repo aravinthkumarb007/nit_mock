@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_正保証人(更新).xlsx",
+  "api_or_function_name": "/sss/positiveguarantor/u",
+  "method_or_type": "POST",
+  "description": "Updates the guarantor record for a student; backs the Guarantor maintenance screen (R210)."
+}
+

@@ -398,9 +398,9 @@ export default function ClinicVisits() {
       {/* Page Header */}
       <div style={{ marginBottom: 24, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <div>
-          <Title level={2}>Medical Office Usage Ledger (R20/R21)</Title>
+          <Title level={2}>{t('hv_title')}</Title>
           <Paragraph>
-            Log daily infirmary visits, trace student check-in records, and run real-time symptom tallies.
+            {t('hv_subtitle')}
           </Paragraph>
         </div>
       </div>

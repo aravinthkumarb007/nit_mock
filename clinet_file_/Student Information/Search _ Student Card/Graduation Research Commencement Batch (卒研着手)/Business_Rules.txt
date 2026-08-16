@@ -1,0 +1,5 @@
+Business Rules
+==============
+
+1. Only records matching the current processing year/term (as defined by 010_TBL_合格者調査票_処理年度設定) are updated.
+

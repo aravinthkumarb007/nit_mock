@@ -1,0 +1,13 @@
+Business Rules
+==============
+
+1. Report ID R205, output format HTML, executed on demand.
+
+2. Year/term source table corrected from 010_T_学生現住所友人高校担任 to 010_T_合格者調査票 (fix noted for defect SG-00025).
+
+3. Print button outputs PDF of 【合格者登録】新入生現住所高校担任友人 for the filtered result set.
+
+4. 'Processing year setting change' toggle behaves the same as in R201/R204: 0 = use latest year/term master, 1 = allow user to pick.
+
+5. Only rows with 学生分類CD<>0 shown; department filter uses latest-flag=1.
+

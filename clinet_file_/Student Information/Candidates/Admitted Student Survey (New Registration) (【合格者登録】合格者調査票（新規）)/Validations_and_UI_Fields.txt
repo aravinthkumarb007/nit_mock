@@ -1,0 +1,9 @@
+Validations & UI Fields
+=======================
+
+1. 受験番号: required, max 10 chars.
+
+2. Node API validates argument count (registration requires >= 6 items), required fields, and per-field types/lengths (旧学籍番号: up to 7 alphanumeric chars, 学生分類CD: 1-digit positive integer, メールアドレス: up to 60 chars).
+
+3. DB existence check: registration errors if 学籍番号 already exists in 学籍番号管理MST's 表示学籍番号 column.
+

@@ -1,0 +1,21 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Db2/DB2_設計書_5_MST登録_54_学籍区分更新.xlsx",
+  "procedure_or_object_name": "bt_54_MST登録_学籍区分更新",
+  "schema": "CARATDATA",
+  "tables": [
+    "010_T_学期末学籍異動",
+    "002_学籍番号管理MST",
+    "001_TBL_学籍区分"
+  ],
+  "key_columns": [
+    "DB学生分類CD",
+    "DB学籍番号",
+    "学籍区分",
+    "異動年月日"
+  ],
+  "description": "Updates 002_学籍番号管理MST's enrollment category, grade, and enrollment change date fields from 010_T_学期末学籍異動 records whose change date falls within the specified FROM/TO date range."
+}
+

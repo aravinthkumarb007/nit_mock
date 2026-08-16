@@ -1,0 +1,13 @@
+Business Rules
+==============
+
+1. Judgment results use grades A/B/C/D1/D2/E depending on test type; visual acuity of 0.0 is displayed as '0.1以下'.
+
+2. Test year (検査年度) is derived by comparing the exam date to 006_年度切替日MST cutoff date logic (before cutoff = prior calendar year, after = current year).
+
+3. Data is scoped/filtered using both a display student ID (学籍番号) and a DB student ID/classification code (DB学籍番号, DB学生分類CD).
+
+4. Since 2023, several CSV-driven fields (e.g., LDLコレステロール, ZTT, some vision/hearing detail fields) are deprecated and blank for post-migration years.
+
+5. Height/weight-only re-examination updates are restricted: cannot submit only one of height/weight unless the other already has a stored DB value.
+

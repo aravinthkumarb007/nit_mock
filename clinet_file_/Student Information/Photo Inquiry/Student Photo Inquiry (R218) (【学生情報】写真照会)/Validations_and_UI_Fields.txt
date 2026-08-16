@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. Department filter restricted to departments valid on the given admission date range.
+

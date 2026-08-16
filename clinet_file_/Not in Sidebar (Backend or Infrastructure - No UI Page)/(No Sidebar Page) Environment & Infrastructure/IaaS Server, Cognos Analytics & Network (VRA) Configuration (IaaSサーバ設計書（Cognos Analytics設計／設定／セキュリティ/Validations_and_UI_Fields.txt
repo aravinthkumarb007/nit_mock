@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. OS-level registry validation of protocol enablement values must match documented security policy.
+

@@ -1,0 +1,9 @@
+Business Rules
+==============
+
+1. Prompt allows selecting target fiscal year and an optional 4th-year exclusion date parameter.
+
+2. 4th-year students excluded from grade breakdown counts based on comparison of current date against the exclusion date parameter.
+
+3. Only members with 在籍フラグ = '*' (joined) are counted.
+

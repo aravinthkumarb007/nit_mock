@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Cognos/R218_Cognos_設計書_【学生情報】写真照会.xlsx",
+  "api_or_function_name": "R218 【学生情報】写真照会 (Cognos report, report group: システム部/学生支援課/教務課)",
+  "method_or_type": "Cognos report (PDF output, on-demand)",
+  "description": "Screen for searching by student category, department, grade, student ID (single, list, or range), name, admission date, enrollment status, enrollment category, and prefecture, then printing a page-per-department listing of each matched student's photo, grade+ID, and name. Photo path is constructed from the displayed student ID (e.g., '../Reportimages/students/<ID>.jpg')."
+}
+

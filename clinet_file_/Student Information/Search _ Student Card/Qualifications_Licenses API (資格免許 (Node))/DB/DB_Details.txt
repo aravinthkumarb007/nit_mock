@@ -1,0 +1,18 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_資格免許.xlsx",
+  "procedure_or_object_name": "DB mapping for /cmn/qualificationmst/i, /cmn/qualificationmst/ud, /cmn/qualificationmst/d",
+  "schema": "N/A (Node/DB2 mapping)",
+  "tables": [
+    "002_資格免許MST"
+  ],
+  "key_columns": [
+    "学生分類CD",
+    "学籍番号",
+    "資格内容"
+  ],
+  "description": "Node-to-DB2 mapping registering, updating, and deleting a student's qualification/license records (year obtained, qualification content) in 002_資格免許MST, keyed by student category, student ID, and qualification content."
+}
+

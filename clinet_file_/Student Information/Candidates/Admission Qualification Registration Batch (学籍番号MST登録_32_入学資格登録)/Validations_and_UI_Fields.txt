@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. P_メールアドレス required and validated against 000_NITAS_ユーザー.
+

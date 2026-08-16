@@ -1,0 +1,15 @@
+Validations & UI Fields
+=======================
+
+1. 担当 (staff) limited to 20 characters.
+
+2. 記事 (article/notes) limited to 255 characters, supports line breaks.
+
+3. 特記事項 limited to 120 characters.
+
+4. All numeric patient-count fields must be non-negative integers up to 5 digits.
+
+5. 来訪者電話 limited to 120 characters.
+
+6. 証明書発行数 must be non-negative integer up to 5 digits.
+

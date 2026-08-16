@@ -1,0 +1,17 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_マスター保守.xlsx",
+  "api_or_function_name": "/sss/studentclub/i",
+  "method_or_type": "POST",
+  "description": "Registers a new club record in 002_学内ｸﾗﾌﾞMST, reusing values from an existing club code except for values explicitly passed from Cognos."
+}
+
+2. {
+  "file": "01_基本設計/Node/Node_設計書_マスター保守.xlsx",
+  "api_or_function_name": "/sss/studentclub/u",
+  "method_or_type": "POST",
+  "description": "Updates an existing club record for the given 年度クラブコード; fields set to code '9999' are converted to NULL on update."
+}
+

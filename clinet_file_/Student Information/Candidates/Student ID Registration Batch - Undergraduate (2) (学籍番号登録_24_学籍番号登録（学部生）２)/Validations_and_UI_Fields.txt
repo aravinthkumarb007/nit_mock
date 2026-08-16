@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. P_FROM日付/P_TO日付 style date-range filter applied on 処理日付.
+

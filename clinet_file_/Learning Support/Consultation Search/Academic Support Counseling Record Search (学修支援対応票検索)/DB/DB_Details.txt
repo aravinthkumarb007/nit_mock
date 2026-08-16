@@ -1,0 +1,23 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Cognos/R25_Cognos_設計書_学修支援対応票検索.xlsx",
+  "procedure_or_object_name": "R25 search query",
+  "schema": "学修支援センター",
+  "tables": [
+    "学籍番号管理MST",
+    "学籍基本情報MST",
+    "TBL_学科",
+    "008_学生相談履歴",
+    "入学資格状況MST"
+  ],
+  "key_columns": [
+    "表示学籍番号",
+    "学生分類CD",
+    "学籍番号",
+    "対応日付"
+  ],
+  "description": "Searches enrolled/non-enrolled students by student number, department, grade, name, enrollment status, and whether they have counseling history; drills through to R24."
+}
+

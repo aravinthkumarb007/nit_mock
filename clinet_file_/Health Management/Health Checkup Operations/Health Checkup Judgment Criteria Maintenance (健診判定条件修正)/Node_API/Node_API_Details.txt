@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_健診判定基準.xlsx",
+  "api_or_function_name": "/hpec/diagnosticcriteria/i (FN0031) and /hpec/diagnosticcriteria/u (FN0032)",
+  "method_or_type": "POST",
+  "description": "Registers (copy from source year) or updates the full set of health judgment threshold values for a target fiscal year."
+}
+

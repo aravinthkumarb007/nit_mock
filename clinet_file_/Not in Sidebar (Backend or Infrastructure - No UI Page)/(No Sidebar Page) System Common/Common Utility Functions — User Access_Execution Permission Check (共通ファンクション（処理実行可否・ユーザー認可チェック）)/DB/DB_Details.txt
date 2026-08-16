@@ -1,0 +1,21 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Db2/DB2_設計書_fnc_処理実行可否.xlsx",
+  "procedure_or_object_name": "fnc_処理実行可否",
+  "schema": "CARATDATA",
+  "tables": [
+    "000_NITAS_ユーザー"
+  ],
+  "key_columns": [
+    "p_メールアドレス",
+    "ユーザーID",
+    "ユーザー名",
+    "グループID",
+    "利用開始日",
+    "利用終了日"
+  ],
+  "description": "Checks whether the given email address is registered in the NITAS user master table."
+}
+

@@ -1,0 +1,7 @@
+Validations & UI Fields
+=======================
+
+1. Name-splitting returns an error code if no space separator found.
+
+2. Furigana length capped at 60 characters, with overflow logged.
+

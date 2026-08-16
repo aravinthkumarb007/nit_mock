@@ -279,12 +279,17 @@ export default function CorrespondenceSearch() {
       render: (_, r) => {
         const isSchool = ['1', '2', '22'].includes(r.classificationCd);
         const label = isSchool ? r.highSchoolName : r.companyName;
+        // R231 D05 (【卒業生教員管理】学校マスタ更新, added v1.1/H-C-00090):
+        // clicking a school name here drills through to the Alumni module's
+        // school-master EDIT screen (R236), carrying the school code —
+        // previously a stub message since that screen didn't exist as a
+        // real route; now navigates for real.
         return (
           <Button
             type="link"
             style={{ padding: 0 }}
-            disabled={!isSchool}
-            onClick={() => isSchool && message.info('学校マスタ更新へドリルスルー — see openQuestions (Alumni module dependency).')}
+            disabled={!isSchool || !r.highSchoolCd}
+            onClick={() => isSchool && r.highSchoolCd && navigate(`/alumni/schools/${r.highSchoolCd}`)}
           >
             {label || '—'}
           </Button>
@@ -315,17 +320,17 @@ export default function CorrespondenceSearch() {
   return (
     <div>
       <PageHeader
-        title="Correspondence Recipient Management (【日工大通信】発送先管理)"
-        subtitle="Manage the mailing-address book used to distribute the NIT Correspondence newsletter — not a student record."
+        title={t('cor_title')}
+        subtitle={t('cor_subtitle')}
         action={
           <Space>
             {canAddNewUnderCategory(category) && (
               <Button type="primary" icon={<PlusOutlined />} onClick={() => navigate('/correspondence/new', { state: { classificationCd: category || undefined } })}>
-                新規追加 (Add New)
+                {t('add')}
               </Button>
             )}
             <Button icon={<PrinterOutlined />} onClick={() => setTackOpen(true)}>
-              タックシール印刷 (Print Labels)
+              {t('print')}
             </Button>
           </Space>
         }

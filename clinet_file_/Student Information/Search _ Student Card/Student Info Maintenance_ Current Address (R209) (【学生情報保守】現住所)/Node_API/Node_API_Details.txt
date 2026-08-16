@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Cognos/R209_Cognos_設計書_【学生情報保守】現住所.xlsx",
+  "api_or_function_name": "R209 【学生情報保守】現住所 (Cognos report → Node API: /sss/studentsaddressmaintnance/u)",
+  "method_or_type": "Cognos update-flow report submitting to Node POST endpoint",
+  "description": "Update-only screen (navigated from the Student Card) for editing one student's current address: postal code, prefecture, city/ward, town, street number, building name, residence type, and phone numbers, with an option to copy the guarantor's address. Displays an input-confirmation page before saving."
+}
+

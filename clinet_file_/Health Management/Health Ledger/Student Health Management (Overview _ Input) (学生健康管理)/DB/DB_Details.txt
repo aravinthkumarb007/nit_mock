@@ -1,0 +1,72 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Db2/DB2_設計書_健診結果取込.xlsx",
+  "procedure_or_object_name": "pr健診結果取込作業処理, pr健康状態MST挿入, pr学籍番号管理取得, and judgment functions (fnBMI判定, fn尿蛋白判定, fn尿糖値判定, fn尿ｳﾛﾋﾞﾘ値判定, fn尿潜血値判定, fnLDLコレステロール値判定, fn中性脂肪値判定, fnGOT値判定, fnGPT値判定, fnγ-GPT値判定, fn血圧上判定, fn血圧下判定, fn内科検診所見判定, fn総コレステ値判定, fn中性脂肪値空腹判定, fn既往症取得, fn現症取得, fn診察所見取得, fn年度取得)",
+  "schema": "CARATDATA",
+  "tables": [
+    "WT_健診結果取込作業",
+    "006_T_健康状態MST",
+    "064_TBL_検査判定結果",
+    "064_TBL_検査判定基準",
+    "002_学籍基本情報MST",
+    "064_TBL_既往症",
+    "064_TBL_現症",
+    "064_TBL_診察所見",
+    "006_年度切替日MST"
+  ],
+  "key_columns": [
+    "学籍番号",
+    "学生分類CD",
+    "検査年月日",
+    "BMI",
+    "血圧上",
+    "血圧下",
+    "GOT",
+    "GPT",
+    "γ-GPT",
+    "尿蛋白",
+    "尿糖",
+    "尿潜血",
+    "尿ウロビリ"
+  ],
+  "description": "Batch import procedure that reads the CSV work table (WT_健診結果取込作業), applies judgment-criteria functions per test type (BMI, blood pressure, urine, liver enzymes, etc.), and inserts/updates 健康状態MST, 検査判定結果, and 学籍基本情報MST records that feed the Student Health Management screen and downstream health reports."
+}
+
+2. {
+  "file": "01_基本設計/Node/Node_設計書_学生健康管理.xlsx",
+  "procedure_or_object_name": "healthcheck update endpoint",
+  "schema": "CaratData (implied)",
+  "tables": [
+    "006_T_健康状態MST",
+    "064_TBL_検査判定結果"
+  ],
+  "key_columns": [
+    "既往症",
+    "現症",
+    "裸眼右",
+    "裸眼左",
+    "矯正右",
+    "矯正左",
+    "身長(再検1/2)",
+    "体重(再検1/2)",
+    "BMI(再検1/2)",
+    "尿蛋白値(再検1/2)",
+    "尿糖値(再検1/2)",
+    "血圧上/下(再検1/2)",
+    "LDLｺﾚｽﾃﾛｰﾙ値",
+    "中性脂肪値",
+    "GOT値",
+    "GPT値",
+    "γ-GPT",
+    "血液型",
+    "RH±",
+    "命に係わる特記事項",
+    "手帳有無",
+    "障害の有無",
+    "合理的配慮の有無"
+  ],
+  "description": "API to update re-examination (再検1/再検2) health checkup fields entered on the Student Health Management screen; includes trigger-like coalesce logic to roll re-exam values up into the base 006_T_健康状態MST columns used for display and downstream reports."
+}
+

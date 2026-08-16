@@ -1,0 +1,7 @@
+Shared Dependencies
+===================
+
+1. Academic Support Reception Slip List screen (R26) — drillthrough source
+
+2. Cognos_設計書_【別紙】NODE連携資料.xlsx (System Common)
+

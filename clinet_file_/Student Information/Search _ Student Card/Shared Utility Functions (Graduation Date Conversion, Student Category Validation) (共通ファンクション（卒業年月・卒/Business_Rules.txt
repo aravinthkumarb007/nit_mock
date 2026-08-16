@@ -1,0 +1,7 @@
+Business Rules
+==============
+
+1. Graduation year/month conversion treats values '3003' or higher as Heisei era and lower values as Reiwa era, which will require future maintenance as Reiwa years exceed 30.
+
+2. Multiple accepted input text formats for research-student graduation dates (e.g., 'R01年3月卒業', 'H31.3', '2019/03') are normalized to a single canonical date format.
+

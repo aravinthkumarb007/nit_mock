@@ -1,0 +1,9 @@
+Business Rules
+==============
+
+1. Student ID search supports three modes: a range (from/to), an exact single value, or a multi-value list, all combinable through fallback logic when parameters are left as their default ('empty@') sentinel.
+
+2. Photo filenames are derived deterministically from the displayed student ID with a fixed image directory prefix.
+
+3. Report pages break by department.
+

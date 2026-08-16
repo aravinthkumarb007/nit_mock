@@ -1,0 +1,11 @@
+Business Rules
+==============
+
+1. Excel download listing students requiring re-examination broken down by individual test (LDL, triglycerides, GOT, GPT, γ-GTP, urine protein/sugar/urobilinogen/occult blood), including both initial and re-exam 1 values plus judgments.
+
+2. γ-GTP judgment column varies by sex (M/W variant).
+
+3. Prompt filters: fiscal year, grade, student classification (auto-filters department dropdown), department, checkup date.
+
+4. Test year (検査年度) computed same way as other checkup reports via 006_年度切替日MST comparison.
+

@@ -1,0 +1,11 @@
+Business Rules
+==============
+
+1. Reached via navigation from R231 'New Add' button, receiving the selected mailing category as a parameter.
+
+2. Mailing category is carried over from the originating screen, not user-entered.
+
+3. School name search fields shown only when mailing category is 1, 2, or 22.
+
+4. ID field assigned via NODE.js sequence generation upon registration.
+

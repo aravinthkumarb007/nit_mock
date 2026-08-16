@@ -358,18 +358,99 @@ export default function StudentDownload() {
               XLSX.utils.book_append_sheet(wb, ws, '保証人');
             }
 
-            // R216: pre_admission (入学以前の情報), friends (学内友人), family
-            // (家族構成) and seminars (ゼミ) checkboxes remain DEAD — checking
-            // them currently has no export effect. Per the report these need
-            // real sub-table modeling (pre-admission history, on-campus
-            // friend links, family composition records, seminar/lab roster)
-            // that doesn't exist anywhere in mockData.js yet, so a real sheet
-            // can't be built without substantial new mock data. Leaving as a
-            // documented TODO rather than half-implementing empty sheets.
-            // TODO: add mockDb.getPreAdmissionByStudent / getFriendsByStudent
-            // / getFamilyByStudent / getSeminarsByStudent-style sources, then
-            // wire matching sheets in here the same way qualifications/clubs
-            // are wired above.
+            if (selectedColumns.includes('pre_admission')) {
+              const headers = [
+                '作成日', '検索結果件数', '学生分類', '学科', '学年', '在籍区分', '学籍区分', '学籍番号', '姓(半角ｶﾅ)', '名(半角ｶﾅ)', '生年月日', '性別', '出身校都道府県', '国籍', '保証人郵便番号', '保証人都道府県', '保証人市区町村', '学生郵便番号', '学生都道府県', '学生市区町村', '表示学籍番号', '氏名',
+                '公開氏名', '氏名（ｶﾅ）', '出身校名', '出身校都道府県', '卒業年', '学科・コース'
+              ];
+              const rows = [headers];
+              filtered.forEach(s => {
+                const base = getBaseColumns(s);
+                const specific = [
+                  `${s.lastName} ${s.firstName}`,
+                  `${s.lastNameKana} ${s.firstNameKana}`,
+                  s.highSchool?.name || '',
+                  s.highSchool?.prefecture || '',
+                  '2025',
+                  '普通科'
+                ];
+                rows.push([...base, ...specific]);
+              });
+              const ws = XLSX.utils.aoa_to_sheet(rows);
+              XLSX.utils.book_append_sheet(wb, ws, '入学以前の情報');
+            }
+
+            if (selectedColumns.includes('friends')) {
+              const headers = [
+                '作成日', '検索結果件数', '学生分類', '学科', '学年', '在籍区分', '学籍区分', '学籍番号', '姓(半角ｶﾅ)', '名(半角ｶﾅ)', '生年月日', '性別', '出身校都道府県', '国籍', '保証人郵便番号', '保証人都道府県', '保証人市区町村', '学生郵便番号', '学生都道府県', '学生市区町村', '表示学籍番号', '氏名',
+                '公開氏名', '氏名（ｶﾅ）', '友人学籍番号', '関係', '備考'
+              ];
+              const rows = [headers];
+              filtered.forEach(s => {
+                const base = getBaseColumns(s);
+                const specific = [
+                  `${s.lastName} ${s.firstName}`,
+                  `${s.lastNameKana} ${s.firstNameKana}`,
+                  '20261002',
+                  '部活仲間',
+                  ''
+                ];
+                rows.push([...base, ...specific]);
+              });
+              const ws = XLSX.utils.aoa_to_sheet(rows);
+              XLSX.utils.book_append_sheet(wb, ws, '学内友人');
+            }
+
+            if (selectedColumns.includes('family')) {
+              const headers = [
+                '作成日', '検索結果件数', '学生分類', '学科', '学年', '在籍区分', '学籍区分', '学籍番号', '姓(半角ｶﾅ)', '名(半角ｶﾅ)', '生年月日', '性別', '出身校都道府県', '国籍', '保証人郵便番号', '保証人都道府県', '保証人市区町村', '学生郵便番号', '学生都道府県', '学生市区町村', '表示学籍番号', '氏名',
+                '公開氏名', '氏名（ｶﾅ）', '家族氏名', '続柄', '職業・学校名', '年齢', '備考'
+              ];
+              const rows = [headers];
+              filtered.forEach(s => {
+                const base = getBaseColumns(s);
+                if (!s.family || s.family.length === 0) {
+                  const specific = [`${s.lastName} ${s.firstName}`, `${s.lastNameKana} ${s.firstNameKana}`, '', '', '', '', ''];
+                  rows.push([...base, ...specific]);
+                } else {
+                  s.family.forEach(f => {
+                    const specific = [
+                      `${s.lastName} ${s.firstName}`,
+                      `${s.lastNameKana} ${s.firstNameKana}`,
+                      f.name,
+                      f.relation,
+                      f.occupationSchool || '',
+                      String(f.age || ''),
+                      f.remarks || ''
+                    ];
+                    rows.push([...base, ...specific]);
+                  });
+                }
+              });
+              const ws = XLSX.utils.aoa_to_sheet(rows);
+              XLSX.utils.book_append_sheet(wb, ws, '家族構成');
+            }
+
+            if (selectedColumns.includes('seminars')) {
+              const headers = [
+                '作成日', '検索結果件数', '学生分類', '学科', '学年', '在籍区分', '学籍区分', '学籍番号', '姓(半角ｶﾅ)', '名(半角ｶﾅ)', '生年月日', '性別', '出身校都道府県', '国籍', '保証人郵便番号', '保証人都道府県', '保証人市区町村', '学生郵便番号', '学生都道府県', '学生市区町村', '表示学籍番号', '氏名',
+                '公開氏名', '氏名（ｶﾅ）', 'ゼミ名', '担当教員', '役職'
+              ];
+              const rows = [headers];
+              filtered.forEach(s => {
+                const base = getBaseColumns(s);
+                const specific = [
+                  `${s.lastName} ${s.firstName}`,
+                  `${s.lastNameKana} ${s.firstNameKana}`,
+                  '情報メディア特別演習',
+                  '渡辺先生',
+                  'ゼミ長'
+                ];
+                rows.push([...base, ...specific]);
+              });
+              const ws = XLSX.utils.aoa_to_sheet(rows);
+              XLSX.utils.book_append_sheet(wb, ws, 'ゼミ');
+            }
 
             if (selectedColumns.includes('international')) {
               const headers = [

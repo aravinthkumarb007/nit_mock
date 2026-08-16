@@ -4,6 +4,7 @@ import { RightOutlined, BookOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import { moduleNav } from '../../moduleNav';
 import { businessRulesByModule } from '../../businessRules';
+import { useLanguage } from '../../i18n';
 
 const { Title, Paragraph, Text } = Typography;
 
@@ -13,20 +14,16 @@ const { Title, Paragraph, Text } = Typography;
 // questions remain. Clicking a card drills into that module's full rule set.
 export default function BusinessRulesModuleList() {
   const navigate = useNavigate();
+  const { t, locale } = useLanguage();
 
   return (
     <div style={{ maxWidth: 1100, margin: '0 auto' }}>
       <Title level={2} style={{ marginBottom: 4 }}>
         <BookOutlined style={{ marginRight: 8 }} />
-        Business Rules
+        {t('br_title')}
       </Title>
       <Paragraph type="secondary" style={{ marginBottom: 24, maxWidth: 720 }}>
-        Select a module below to see exactly how and why its screens behave the way they do —
-        screen behavior, field rules, dropdown sourcing, import/export logic, validation rules,
-        error and confirmation messages, and related-data dependencies. Every rule here is sourced
-        directly from the project's Cognos design documents, database schema, and screen-verification
-        materials — nothing is generic or assumed, and unresolved gaps are labeled as open questions
-        rather than guessed at.
+        {t('br_subtitle')}
       </Paragraph>
       <Row gutter={[16, 16]}>
         {moduleNav.map((mod) => {

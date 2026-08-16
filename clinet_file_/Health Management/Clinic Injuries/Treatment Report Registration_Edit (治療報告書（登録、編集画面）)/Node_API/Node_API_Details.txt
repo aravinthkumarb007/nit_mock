@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_治療報告書.xlsx",
+  "api_or_function_name": "/hpec/treatmentreport/i (FN0031) and /hpec/treatmentreport/u",
+  "method_or_type": "POST",
+  "description": "Registers or updates a treatment report (occurrence date/time/place, disease name, symptom progression) tied to a student ID in 064_T_治療報告書."
+}
+

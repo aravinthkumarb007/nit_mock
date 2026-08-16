@@ -1,0 +1,5 @@
+Shared Dependencies
+===================
+
+1. Academic Support Reception Slip List screen (R26) — navigation source
+

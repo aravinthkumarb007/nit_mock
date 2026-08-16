@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. Kana name fields limited to 20 characters, relationship to 6 characters, sex to 2 characters, postal code to 8 characters, address components to their documented lengths, phone/mobile to 15 characters, employer name to 40 characters, role title to 18 characters.
+

@@ -221,9 +221,9 @@ export default function ClinicDiaries() {
       {/* Page Header */}
       <div className="no-print" style={{ marginBottom: 24, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <div>
-          <Title level={2}>Clinic Daily Diaries Ledger (R16)</Title>
+          <Title level={2}>{t('hd_title')}</Title>
           <Paragraph>
-            Log administrative clinic diaries, record daily staff-on-duty profiles, and summarize total visitor tallies.
+            {t('hd_subtitle')}
           </Paragraph>
         </div>
       </div>

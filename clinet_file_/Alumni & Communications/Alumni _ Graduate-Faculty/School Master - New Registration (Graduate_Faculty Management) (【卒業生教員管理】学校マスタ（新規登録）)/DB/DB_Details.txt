@@ -1,0 +1,17 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_学校マスタ（登録・更新）.xlsx",
+  "procedure_or_object_name": "N/A (Node insert)",
+  "schema": "NITAS DATA MODEL",
+  "tables": [
+    "001_TCD_学校住所"
+  ],
+  "key_columns": [
+    "kbn",
+    "cd"
+  ],
+  "description": "Inserts new record into school address master table; references prefecture master and postal code master for address lookups."
+}
+

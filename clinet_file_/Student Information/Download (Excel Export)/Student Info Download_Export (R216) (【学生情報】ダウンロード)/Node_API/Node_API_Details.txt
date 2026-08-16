@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Cognos/R216_Cognos_設計書_【学生情報】ダウンロード.xlsx",
+  "api_or_function_name": "R216 【学生情報】ダウンロード (Cognos report, report group: システム部/学生支援課)",
+  "method_or_type": "Cognos report (Excel output, on-demand)",
+  "description": "Bulk export screen where users select filter criteria (student category, department, grade, enrollment/registration status, origin prefecture, guarantor/student address, name, birthdate, sex, nationality) and check which data categories to include (address, qualifications, scholarships, club activities, guarantor, enrollment history, pre-admission info, school friends, family composition, seminar, international student info) before exporting to Excel."
+}
+

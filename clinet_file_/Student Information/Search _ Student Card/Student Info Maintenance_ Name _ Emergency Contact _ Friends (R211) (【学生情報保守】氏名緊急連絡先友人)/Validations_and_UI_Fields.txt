@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. No explicit character-length validations documented beyond field mapping; relies on underlying Node API length checks.
+

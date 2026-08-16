@@ -1,0 +1,7 @@
+Validations & UI Fields
+=======================
+
+1. Access control limits results to the logged-in user's group's students/departments/grades/enrollment statuses.
+
+2. Search-match-type parameter (1=prefix, 2=suffix) governs the student ID filter logic.
+

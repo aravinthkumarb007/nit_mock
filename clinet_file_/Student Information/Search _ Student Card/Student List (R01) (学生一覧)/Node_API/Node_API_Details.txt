@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Cognos/R01_Cognos_設計書_学生一覧.xlsx",
+  "api_or_function_name": "R01 学生一覧 (Cognos report, report group: 学生健康管理)",
+  "method_or_type": "Cognos report (HTML output, on-demand)",
+  "description": "Search/list screen for undergraduate students (学生分類CD=1) by student ID, department, grade, katakana surname/given name, and free-word search, with an 'enrolled only' checkbox default-checked. Drills through to the student card report passing student ID and DB student category/ID."
+}
+

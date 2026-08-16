@@ -1,0 +1,13 @@
+Business Rules
+==============
+
+1. Edit mode looks up student info via 学籍番号管理MST/学籍基本情報MST once a valid student ID is entered and 'search' is pressed.
+
+2. Shows error ('無効な学籍番号です') if entered student ID does not exist when 'update' is pressed.
+
+3. Department shown is determined by department code (5th digit of student ID) and student classification code, filtered by active date ranges.
+
+4. Update/created-date fields are set server-side.
+
+5. Print button navigates to a PDF print layout.
+

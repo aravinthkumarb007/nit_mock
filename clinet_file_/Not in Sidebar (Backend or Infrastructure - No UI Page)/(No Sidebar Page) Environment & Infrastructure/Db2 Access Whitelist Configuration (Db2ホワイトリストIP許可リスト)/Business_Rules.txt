@@ -1,0 +1,9 @@
+Business Rules
+==============
+
+1. Only whitelisted IP addresses/subnets may access the Db2 on Cloud instance.
+
+2. Cloud Foundry (Dallas) NODE.js endpoint was decommissioned as part of migration to Code Engine (Tokyo).
+
+3. Whitelist changes made via IBM Cloud console under Management > Access restrictions > Allowlist settings.
+

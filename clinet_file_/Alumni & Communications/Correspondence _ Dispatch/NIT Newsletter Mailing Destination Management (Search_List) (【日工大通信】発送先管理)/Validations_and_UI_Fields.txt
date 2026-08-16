@@ -1,0 +1,9 @@
+Validations & UI Fields
+=======================
+
+1. Filter required based on selected mailing category.
+
+2. Optional filters for prefecture, school name, mailing stop classification.
+
+3. 'Print-disallowed exclusion' checkbox filters postal code and mailing stop status.
+

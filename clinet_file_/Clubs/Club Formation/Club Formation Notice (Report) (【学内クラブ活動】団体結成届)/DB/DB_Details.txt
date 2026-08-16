@@ -1,0 +1,19 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Cognos/R224_Cognos_設計書_【学内クラブ活動】団体結成届.xlsx",
+  "procedure_or_object_name": "N/A (Cognos report query, read-only)",
+  "schema": "NITAS DATA MODEL",
+  "tables": [
+    "学内ｸﾗﾌﾞMST",
+    "学内ｸﾗﾌﾞ活動",
+    "学籍基本情報MST",
+    "学籍番号管理MST"
+  ],
+  "key_columns": [
+    "年度クラブコード"
+  ],
+  "description": "Read-only PDF report query outputting club formation declaration details plus a member listing."
+}
+

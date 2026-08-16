@@ -189,6 +189,86 @@ export const ADOPTION_TYPE_MASTER = [' ', '予約', '移行', '給付', '緊応'
 export const INTEREST_RATE_MASTER = [' ', '固', '見']; // ⚠ meanings not in the XL
 export const GUARANTEE_MASTER = [' ', '機', '人']; // ⚠ meanings not in the XL
 
+// ============================================================================
+// Learning Support / Academic Support Center (学修支援センター) — R24/R25/R26/R27/R28
+// ============================================================================
+// R24 (学修支援対応票, Consultation Card) and R27 (学修支援受付票, Reception Slip)
+// are two structurally DIFFERENT record types backed by two different tables
+// that never cross-reference each other in the source design docs:
+//   - 008_学生相談履歴 (R24 "counseling history"): free-text, insert-only,
+//     date + handler + note. Fed by Node endpoint /lsc/counselinghistory/i.
+//   - 008_学生相談基本情報 (R24 "academic performance"): one row per student,
+//     insert-or-update, holds spring/fall credits+GPA, placement test result,
+//     remarks. Fed by Node endpoint /lsc/counselingbasic/iu.
+//   - 008_学修支援受付票 (R26/R27/R28 "reception slip"): a fully separate,
+//     structured appointment/session log with composite PK (fiscal year +
+//     reception date + start time + student class + student no.), full
+//     create/edit/delete, Task(用件)/Item(項目) cascading categorization,
+//     Responder/SA-Responder, time-range tracking, and a file-required flag.
+//     Fed by Node endpoints /lsc/lscReceptionSlip/i and /lsc/lscReceptionSlip/ud.
+// This is a genuine, confirmed business-rule finding (not a mock artifact):
+// see businessRules/learningSupport.js screenBehavior for the full citation.
+
+// R24 dropdownRules ("Handler /担当者"): the real Cognos report hardcodes
+// this exact 8-name list directly in the report definition (I02 field note,
+// 02_1 sheet) — NOT sourced from the 008_TBL_対応者 responder master table
+// that R26/R27/R28 use (32 rows). Kept as a literal hardcoded list here to
+// match the source design faithfully; do not silently switch this to the
+// master-table-driven list without client confirmation (see open questions).
+export const R24_HANDLER_MASTER = ['岩﨑', '沖', '大島', '佐藤', '廣瀬', '浅野', '田村', '山田'];
+
+// R26/R27/R28 対応者 (Responder) master — 008_TBL_対応者, sorted by 表示順位
+// (display order). "SA" is a real selectable row whose selection unlocks the
+// free-text SA対応者 field (max 20 chars) elsewhere on R27. [ASSUMED] Real
+// row data (all 32 rows) was not supplied with the design workbook — this is
+// a plausible representative subset built to match the documented shape
+// (includes SA + a handful of named staff), not a confirmed complete list.
+export const RESPONDER_MASTER = [
+  { code: 'R01', label: '岩﨑', order: 1 },
+  { code: 'R02', label: '沖', order: 2 },
+  { code: 'R03', label: '大島', order: 3 },
+  { code: 'R04', label: '佐藤', order: 4 },
+  { code: 'R05', label: '廣瀬', order: 5 },
+  { code: 'R06', label: '浅野', order: 6 },
+  { code: 'R07', label: '田村', order: 7 },
+  { code: 'R08', label: '山田', order: 8 },
+  { code: 'SA', label: 'SA', order: 9 },
+];
+
+// R26/R27/R28 用件・項目 (Task / Item) master — 008_TBL_用件項目, a single
+// table with a composite key jointly encoding both the parent Task (用件)
+// list and, per task, the child Item (項目) cascading list. Sorted by
+// 用件表示順/項目表示順 (display-order columns added per H-C-00135).
+// [ASSUMED] Real row data was not supplied with the design workbook — this
+// is a plausible representative set (not a confirmed complete list) built to
+// exercise the documented cascading-dropdown behavior faithfully.
+export const TASK_ITEM_MASTER = [
+  { taskCode: 'T01', task: '履修指導', taskOrder: 1, itemCode: 'I01', item: '履修計画', itemOrder: 1 },
+  { taskCode: 'T01', task: '履修指導', taskOrder: 1, itemCode: 'I02', item: '単位不足対応', itemOrder: 2 },
+  { taskCode: 'T02', task: '学習支援', taskOrder: 2, itemCode: 'I03', item: '学習方法相談', itemOrder: 1 },
+  { taskCode: 'T02', task: '学習支援', taskOrder: 2, itemCode: 'I04', item: '試験対策', itemOrder: 2 },
+  { taskCode: 'T02', task: '学習支援', taskOrder: 2, itemCode: 'I05', item: 'レポート指導', itemOrder: 3 },
+  { taskCode: 'T03', task: '進路相談', taskOrder: 3, itemCode: 'I06', item: '就職相談', itemOrder: 1 },
+  { taskCode: 'T03', task: '進路相談', taskOrder: 3, itemCode: 'I07', item: '進学相談', itemOrder: 2 },
+  { taskCode: 'T04', task: '生活相談', taskOrder: 4, itemCode: 'I08', item: '対人関係', itemOrder: 1 },
+  { taskCode: 'T04', task: '生活相談', taskOrder: 4, itemCode: 'I09', item: '心身の健康', itemOrder: 2 },
+  { taskCode: 'T05', task: 'その他', taskOrder: 5, itemCode: 'I10', item: 'その他', itemOrder: 1 },
+];
+export const getTasksList = () => {
+  const seen = new Set();
+  return TASK_ITEM_MASTER.filter(r => {
+    if (seen.has(r.taskCode)) return false;
+    seen.add(r.taskCode);
+    return true;
+  }).sort((a, b) => a.taskOrder - b.taskOrder);
+};
+export const getItemsForTask = (taskCode) =>
+  TASK_ITEM_MASTER.filter(r => r.taskCode === taskCode).sort((a, b) => a.itemOrder - b.itemOrder);
+
+// R27 fieldRules ("File Required / ファイル作成要否"): fixed 2-value list
+// per the design doc's I16 field note ("固定値：要／否") — not DB-driven.
+export const FILE_REQUIRED_OPTIONS = ['要', '否'];
+
 // R228 §4.3: splits a typed 学籍No into the two composite-key parts the
 // design doc calls Gnocnv() — character 1 is 学生分類CD, characters 2-7 (six
 // digits) are 学籍番号. The doc flags the exact conversion as undocumented
@@ -206,6 +286,129 @@ export const splitScholarshipStudentNo = (raw) => {
   };
 };
 
+// R243 (【学生情報】アンケート): field list transcribed from sheet "03_1. レポート
+// 設計（表示画面）" rows R01-R58 (col C = display label, col W = source column
+// name on the single upstream table 入学時アンケート_学生支援課). This report has
+// NO input/prompt screen (02. プロンプト設計 = "なし") — it is a read-only
+// display of a one-time, paper-collected new-student admissions survey, keyed
+// to the student by 学籍番号 via drillthrough D01/D02 from the Student Card
+// (StudentDetail.jsx), matching PRM_学籍番号 + PRM_学生分類CD parameters.
+// [ASSUMED] Answer VALUE domains (free text vs. single/multi-choice vs. rating
+// scale) are not specified anywhere in the design doc, since it only
+// documents a report over pre-collected data, not an input form — the
+// `type` on each field below is inferred from the field's own label/context,
+// not sourced from the document. Confirm real answer-value domains against
+// the client before treating these types as authoritative.
+export const QUESTIONNAIRE_SECTIONS = [
+  {
+    key: 'basic',
+    labelKey: 'sd_questionnaireSectionBasic',
+    fields: [
+      { code: 'R01', label: '学籍番号 (Student ID)', type: 'text' },
+      { code: 'R02', label: '氏名 (Name)', type: 'text' },
+      { code: 'R03', label: '学科 (Department)', type: 'text' },
+      { code: 'R04', label: '学年 (Grade)', type: 'text' },
+      { code: 'R05', label: '性別 (Gender)', type: 'text' },
+      { code: 'R06', label: 'アンケート記入日 (Date Completed)', type: 'date' },
+    ],
+  },
+  {
+    key: 'choice',
+    labelKey: 'sd_questionnaireSectionChoice',
+    fields: [
+      { code: 'R08', label: '本学選択理由 (Reasons for Choosing This University)', type: 'multiChoice' },
+      { code: 'R09', label: '本学志望順位 (Preference Rank When Applying)', type: 'text' },
+      { code: 'R10', label: '入学学科は希望通りか (Was the Admitted Department Your First Choice?)', type: 'choice' },
+    ],
+  },
+  {
+    key: 'highSchool',
+    labelKey: 'sd_questionnaireSectionHighSchool',
+    fields: [
+      { code: 'R11', label: '【高校時状況】平日勉強時間 (Weekday Study Hours)', type: 'choice' },
+      { code: 'R12', label: '【高校時状況】授業の工夫 (Class Study Techniques)', type: 'text' },
+      { code: 'R13', label: '【高校時状況】グループ学習での発言 (Speaking Up in Group Study)', type: 'choice' },
+      { code: 'R14', label: '【高校時状況】質問状況 (Frequency of Asking Questions)', type: 'choice' },
+      { code: 'R15', label: '【高校時状況】授業時間外の調べもの (Out-of-Class Research)', type: 'choice' },
+      { code: 'R16', label: '【高校時状況】学習計画性 (Study Planning Habits)', type: 'choice' },
+      { code: 'R17', label: '【高校時状況】勉強以外の活動注力 (Focus on Non-Study Activities)', type: 'choice' },
+    ],
+  },
+  {
+    key: 'comprehension',
+    labelKey: 'sd_questionnaireSectionComprehension',
+    fields: [
+      { code: 'R18', label: '【理解度】数学Ⅰ (Math I)', type: 'rating' },
+      { code: 'R19', label: '【理解度】数学A (Math A)', type: 'rating' },
+      { code: 'R20', label: '【理解度】数学Ⅱ (Math II)', type: 'rating' },
+      { code: 'R21', label: '【理解度】数学B (Math B)', type: 'rating' },
+      { code: 'R22', label: '【理解度】数学Ⅲ (Math III)', type: 'rating' },
+      { code: 'R23', label: '【理解度】数学活用 (Applied Math)', type: 'rating' },
+      { code: 'R24', label: '【理解度】物理基礎 (Physics Basics)', type: 'rating' },
+      { code: 'R25', label: '【理解度】物理 (Physics)', type: 'rating' },
+      { code: 'R26', label: '【理解度】コミュニケーション英語Ⅰ (Communication English I)', type: 'rating' },
+      { code: 'R27', label: '【理解度】コミュニケーション英語Ⅱ (Communication English II)', type: 'rating' },
+      { code: 'R28', label: '【理解度】コミュニケーション英語Ⅲ (Communication English III)', type: 'rating' },
+      { code: 'R29', label: '【理解度】英語表現Ⅰ (English Expression I)', type: 'rating' },
+      { code: 'R30', label: '【理解度】英語表現Ⅱ (English Expression II)', type: 'rating' },
+      { code: 'R31', label: '【理解度】英語会話 (English Conversation)', type: 'rating' },
+      { code: 'R32', label: '【理解度】問題発見力 (Problem-Finding Ability)', type: 'rating' },
+      { code: 'R33', label: '【理解度】問題解決力 (Problem-Solving Ability)', type: 'rating' },
+      { code: 'R34', label: '【理解度】コミュニケーション能力 (Communication Ability)', type: 'rating' },
+    ],
+  },
+  {
+    key: 'assignment',
+    labelKey: 'sd_questionnaireSectionAssignment',
+    fields: [
+      { code: 'R35', label: '【課題の感想】数学 (Impression of Math Assignment)', type: 'text' },
+      { code: 'R36', label: '【課題の感想】物理 (Impression of Physics Assignment)', type: 'text' },
+      { code: 'R37', label: '【課題の感想】英語 (Impression of English Assignment)', type: 'text' },
+      { code: 'R38', label: '【課題の感想】質問先 (Who You Asked When Stuck)', type: 'multiChoice' },
+      { code: 'R39', label: '【課題の感想】役立度 (How Useful the Assignment Was)', type: 'rating' },
+    ],
+  },
+  {
+    key: 'universityLife',
+    labelKey: 'sd_questionnaireSectionUniversityLife',
+    fields: [
+      { code: 'R40', label: '【大学での取組】学部の専門的な勉強 (Departmental Specialized Study)', type: 'choice' },
+      { code: 'R41', label: '【大学での取組】クラブ・サークル活動 (Club/Circle Activities)', type: 'choice' },
+      { code: 'R42', label: '【大学での取組】資格試験・公務員試験 (Qualification/Civil-Service Exams)', type: 'choice' },
+      { code: 'R43', label: '【大学での取組】社会活動・ボランティア活動 (Social/Volunteer Activities)', type: 'choice' },
+      { code: 'R44', label: '【大学での取組】海外留学 (Study Abroad)', type: 'choice' },
+      { code: 'R45', label: '【大学での取組】インターンシップ (Internship)', type: 'choice' },
+    ],
+  },
+  {
+    key: 'dailyLife',
+    labelKey: 'sd_questionnaireSectionDailyLife',
+    fields: [
+      { code: 'R46', label: '【大学生活】心配事 (Worries About University Life)', type: 'multiChoice' },
+      { code: 'R47', label: '【大学生活】朝起き (Waking Up in the Morning)', type: 'choice' },
+      { code: 'R48', label: '【大学生活】通学先 (Commute / Living Situation)', type: 'choice' },
+      { code: 'R49', label: '【大学生活】友達 (Friends)', type: 'choice' },
+      { code: 'R50', label: '【大学生活】高校でのクラブ (High School Club Participation)', type: 'choice' },
+      { code: 'R51', label: '【大学生活】大学でのクラブ (Plans to Join a University Club)', type: 'choice' },
+      { code: 'R52', label: '【状況】親子関係状況 (Parent-Child Relationship)', type: 'choice' },
+      { code: 'R53', label: '【状況】アルバイト (Part-Time Job)', type: 'choice' },
+      { code: 'R54', label: '【状況】経済状況 (Financial Situation)', type: 'choice' },
+      { code: 'R55', label: '【状況】学費支弁者 (Who Pays Tuition)', type: 'multiChoice' },
+    ],
+  },
+  {
+    key: 'other',
+    labelKey: 'sd_questionnaireSectionOther',
+    fields: [
+      // v1.3 (2025-04-25, H-C-00203) addition
+      { code: 'R56', label: 'その他履修した科目 (Other Courses Taken)', type: 'text' },
+      // v1.4 (2026-05-28, H-C-00213) additions — the two most recently added fields
+      { code: 'R57', label: '出身高校での担任教員のお名前 (Homeroom Teacher at High School)', type: 'text' },
+      { code: 'R58', label: '進路や学校生活でお世話になった教員のお名前 (Teacher Who Helped with Career/School Life)', type: 'text' },
+    ],
+  },
+];
+
 const initialData = {
   students: [
     {
@@ -222,15 +425,56 @@ const initialData = {
       statusCd: 'active',
       lockerNo: 'L-102',
       avatarUrl: '/avatars/student_m1.jpg',
-      address: { postalCode: '3458501', prefecture: 'Saitama', city: 'Minamisaitama-gun Miyashiro-machi', street: 'Gakugendai 4-1', phone: '0480-34-4111' },
-      guarantor: { lastName: 'Nihon', firstName: 'Shigeru', postalCode: '3458501', prefecture: 'Saitama', city: 'Minamisaitama-gun Miyashiro-machi', street: 'Gakugendai 4-1', relation: 'Father' },
-      emergencyContact: { name: 'Hanako Nihon', phone: '090-1234-5678', relation: 'Mother' },
+      // R211 fields not covered by any other maintenance screen: hobbies live
+      // in their own 002_趣味特技MST table; blood type/RH/relation-to-guardian
+      // are columns on 002_学籍基本情報MST alongside name/birthdate; published
+      // name is a separate "public-facing" name variant independent of the
+      // legal name fields; nameChangeDate records when a name change (if any)
+      // took place. All optional per R211 I06-I49 (see businessRules).
+      hobbies: 'Reading, Soccer',
+      bloodType: 'A',
+      rhType: '+',
+      relationToGuardian: '長男',
+      publishedLastName: 'Nihon',
+      publishedFirstName: 'Taro',
+      nameChangeDate: '',
+      address: { postalCode: '3458501', prefecture: 'Saitama', city: 'Minamisaitama-gun Miyashiro-machi', street: 'Gakugendai 4-1', phone: '0480-34-4111', housingType: '自宅' },
+      // R210 正保証人MST — kana names, birthdate/gender, phone/mobile, and the
+      // employment block (occupation/self-employed-or-employed/employer/
+      // employer dept/job title/employer phone) are all real R210 fields with
+      // no prior home in the mock; postalCode/prefecture/city/street/relation
+      // already existed and are unchanged.
+      guarantor: {
+        lastName: 'Nihon', firstName: 'Shigeru', lastNameKana: 'ニホン', firstNameKana: 'シゲル',
+        birthDate: '1975-06-20', genderCd: '1',
+        postalCode: '3458501', prefecture: 'Saitama', city: 'Minamisaitama-gun Miyashiro-machi', street: 'Gakugendai 4-1',
+        relation: 'Father', phone: '0480-34-4111', mobilePhone: '090-1111-2222',
+        occupation: 'Engineer', employmentType: '勤務', employer: 'Saitama Manufacturing Co.', employerDept: 'Production', jobTitle: 'Section Chief', employerPhone: '048-000-1111'
+      },
+      // R211 緊急連絡先MST — kana/kanji split into separate fields, and the
+      // two distinct relationship fields (保証人との関係／学生との関係) plus a
+      // mobile number, none of which existed on the old single `name` field.
+      emergencyContact: {
+        lastName: 'Nihon', firstName: 'Hanako', lastNameKana: 'ニホン', firstNameKana: 'ハナコ',
+        relationToGuarantor: '配偶者', relationToStudent: 'Mother',
+        phone: '090-1234-5678', mobilePhone: '090-1234-5678'
+      },
       qualifications: [{ date: '2026-05-10', title: 'Fundamental IT Engineer', code: 'FE102' }],
       family: [
-        { relation: 'Mother', name: 'Hanako Nihon', age: 45, job: 'Homemaker' },
-        { relation: 'Sister', name: 'Misaki Nihon', age: 15, job: 'Student' }
+        { name: 'Hanako Nihon', relation: 'Mother', occupationSchool: 'Homemaker', age: 45, remarks: '' },
+        { name: 'Misaki Nihon', relation: 'Sister', occupationSchool: 'Student', age: 15, remarks: '' }
       ],
-      highSchool: { name: 'Miyashiro High School', teacher: 'Kenji Sato', activities: 'Soccer Club Captain' }
+      // R214 高校時活動状況MST/高校担任 — up to 3 club-activity slots
+      // (type/on-off-campus/org name/position) and up to 3 grade-level
+      // homeroom teachers + a "closest teacher" field; name/prefecture stay
+      // as the R208/R216 "origin school" fields (入学資格状況MST), teacher
+      // is kept as a legacy alias for homeroomTeacher1.
+      highSchool: {
+        name: 'Miyashiro High School', prefecture: 'Saitama', teacher: 'Kenji Sato', activities: 'Soccer Club Captain',
+        clubs: [{ type: '体育系', scope: '学内', orgName: 'Soccer Club', position: 'Captain' }],
+        homeroomTeacher1: 'Kenji Sato', homeroomTeacher2: 'Kenji Sato', homeroomTeacher3: 'Mika Endo',
+        closestTeacher: 'Kenji Sato', remarks: []
+      }
     },
     {
       id: '20261002',
@@ -251,7 +495,7 @@ const initialData = {
       emergencyContact: { name: 'Yoshiko Miyashiro', phone: '090-8765-4321', relation: 'Mother' },
       qualifications: [],
       family: [],
-      highSchool: { name: 'NIT Affiliated High School', teacher: 'Hiroshi Tanaka', activities: 'Brass Band Club' }
+      highSchool: { name: 'NIT Affiliated High School', prefecture: 'Saitama', teacher: 'Hiroshi Tanaka', activities: 'Brass Band Club' }
     },
     {
       id: '20242001',
@@ -272,7 +516,7 @@ const initialData = {
       emergencyContact: { name: 'Toshiko Sugito', phone: '090-4444-5555', relation: 'Mother' },
       qualifications: [{ date: '2025-10-15', title: 'Applied IT Engineer', code: 'AP203' }],
       family: [],
-      highSchool: { name: 'Hasuda High School', teacher: 'Eiji Yamazaki', activities: 'Science Club' },
+      highSchool: { name: 'Hasuda High School', prefecture: 'Saitama', teacher: 'Eiji Yamazaki', activities: 'Science Club' },
       bankAccount: { bankCode: '0005', bankName: 'Mitsubishi UFJ Bank', branchCode: '123', branchName: 'Omiya', accountType: '1', accountNo: '1234567' }
     },
     {
@@ -294,7 +538,7 @@ const initialData = {
       emergencyContact: { name: 'Hanako Joho', phone: '090-9999-8888', relation: 'Mother' },
       qualifications: [],
       family: [],
-      highSchool: { name: 'Miyashiro High School', teacher: 'Kenji Sato', activities: 'Computer Club' }
+      highSchool: { name: 'Miyashiro High School', prefecture: 'Saitama', teacher: 'Kenji Sato', activities: 'Computer Club' }
     },
     {
       id: '20261004',
@@ -315,7 +559,7 @@ const initialData = {
       emergencyContact: { name: 'Kumi Sato', phone: '090-7777-6666', relation: 'Mother' },
       qualifications: [],
       family: [],
-      highSchool: { name: 'Kasukabe High School', teacher: 'Taro Suzuki', activities: 'Track & Field' }
+      highSchool: { name: 'Kasukabe High School', prefecture: 'Saitama', teacher: 'Taro Suzuki', activities: 'Track & Field' }
     },
     {
       id: '20261005',
@@ -336,7 +580,7 @@ const initialData = {
       emergencyContact: { name: 'Aiko Kato', phone: '090-6666-5555', relation: 'Mother' },
       qualifications: [],
       family: [],
-      highSchool: { name: 'Omiya High School', teacher: 'Jiro Sato', activities: 'Basketball Club' }
+      highSchool: { name: 'Omiya High School', prefecture: 'Saitama', teacher: 'Jiro Sato', activities: 'Basketball Club' }
     },
     {
       id: '20261006',
@@ -357,7 +601,7 @@ const initialData = {
       emergencyContact: { name: 'Naoko Hayashi', phone: '090-5555-4444', relation: 'Mother' },
       qualifications: [],
       family: [],
-      highSchool: { name: 'Kuki Girls High School', teacher: 'Yuko Tanaka', activities: 'Tea Ceremony Club' }
+      highSchool: { name: 'Kuki Girls High School', prefecture: 'Saitama', teacher: 'Yuko Tanaka', activities: 'Tea Ceremony Club' }
     },
     {
       id: '20261007',
@@ -378,7 +622,7 @@ const initialData = {
       emergencyContact: { name: 'Mami Tanaka', phone: '090-4444-3333', relation: 'Mother' },
       qualifications: [],
       family: [],
-      highSchool: { name: 'Urawa High School', teacher: 'Saburo Watanabe', activities: 'Kendo Club' }
+      highSchool: { name: 'Urawa High School', prefecture: 'Saitama', teacher: 'Saburo Watanabe', activities: 'Kendo Club' }
     },
     {
       id: '20261008',
@@ -399,7 +643,7 @@ const initialData = {
       emergencyContact: { name: 'Chieko Ito', phone: '090-3333-2222', relation: 'Mother' },
       qualifications: [],
       family: [],
-      highSchool: { name: 'Kasukabe High School', teacher: 'Taro Suzuki', activities: 'Robotics Club' }
+      highSchool: { name: 'Kasukabe High School', prefecture: 'Saitama', teacher: 'Taro Suzuki', activities: 'Robotics Club' }
     },
     {
       id: '20261009',
@@ -420,7 +664,7 @@ const initialData = {
       emergencyContact: { name: 'Keiko Kobayashi', phone: '090-2222-1111', relation: 'Mother' },
       qualifications: [],
       family: [],
-      highSchool: { name: 'Sugito High School', teacher: 'Yuji Ito', activities: 'Tennis Club' }
+      highSchool: { name: 'Sugito High School', prefecture: 'Saitama', teacher: 'Yuji Ito', activities: 'Tennis Club' }
     },
     {
       id: '20261010',
@@ -441,7 +685,7 @@ const initialData = {
       emergencyContact: { name: 'Yoko Watanabe', phone: '090-1111-0000', relation: 'Mother' },
       qualifications: [],
       family: [],
-      highSchool: { name: 'Kawagoe High School', teacher: 'Noboru Kato', activities: 'Baseball Club' }
+      highSchool: { name: 'Kawagoe High School', prefecture: 'Saitama', teacher: 'Noboru Kato', activities: 'Baseball Club' }
     },
     {
       id: '20261011',
@@ -462,7 +706,7 @@ const initialData = {
       emergencyContact: { name: 'Sumiko Saito', phone: '090-1212-3434', relation: 'Mother' },
       qualifications: [],
       family: [],
-      highSchool: { name: 'Kumagaya High School', teacher: 'Takao Ito', activities: 'Judo Club' }
+      highSchool: { name: 'Kumagaya High School', prefecture: 'Saitama', teacher: 'Takao Ito', activities: 'Judo Club' }
     },
     {
       id: '20261012',
@@ -483,7 +727,7 @@ const initialData = {
       emergencyContact: { name: 'Hanako Sato', phone: '090-3434-5656', relation: 'Mother' },
       qualifications: [],
       family: [],
-      highSchool: { name: 'Miyashiro High School', teacher: 'Kenji Sato', activities: 'Art Club' }
+      highSchool: { name: 'Miyashiro High School', prefecture: 'Saitama', teacher: 'Kenji Sato', activities: 'Art Club' }
     },
     {
       id: '20261013',
@@ -504,7 +748,7 @@ const initialData = {
       emergencyContact: { name: 'Kumi Suzuki', phone: '090-5656-7878', relation: 'Mother' },
       qualifications: [],
       family: [],
-      highSchool: { name: 'Kasukabe Girls High School', teacher: 'Ruriko Sato', activities: 'Badminton Club' }
+      highSchool: { name: 'Kasukabe Girls High School', prefecture: 'Saitama', teacher: 'Ruriko Sato', activities: 'Badminton Club' }
     },
     {
       id: '20261014',
@@ -525,7 +769,7 @@ const initialData = {
       emergencyContact: { name: 'Etsuko Yoshida', phone: '090-7878-9090', relation: 'Mother' },
       qualifications: [],
       family: [],
-      highSchool: { name: 'Kawagoe Girls High School', teacher: 'Yuko Suzuki', activities: 'Drama Club' }
+      highSchool: { name: 'Kawagoe Girls High School', prefecture: 'Saitama', teacher: 'Yuko Suzuki', activities: 'Drama Club' }
     },
     {
       id: '20261015',
@@ -545,13 +789,21 @@ const initialData = {
       // R241: 在留資格 value updated to match the 4 documented values
       // (留学/定住/永住/家族滞在) used by StudentInternational.jsx.
       visaType: '留学',
+      nameRomaji: 'WONG SIEW LING',
+      residencePeriodText: '4年',
+      residenceStartDate: '2026-04-01',
       visaExpiry: '2028-09-30',
+      residenceCardNo: 'EF20261022992',
+      housingInsurance: '加入',
+      housingInsuranceExpiry: '2028-09-30',
+      activityOutsideStatus: '有',
+      specialNotes: '',
       address: { postalCode: '3458501', prefecture: 'Saitama', city: 'Minamisaitama-gun Miyashiro-machi', street: 'Gakugendai 4-1', phone: '0480-34-4111' },
       guarantor: { lastName: 'Wong', firstName: 'Peter', postalCode: '3458501', prefecture: 'Saitama', city: 'Minamisaitama-gun Miyashiro-machi', street: 'Gakugendai 4-1', relation: 'Father' },
       emergencyContact: { name: 'Peter Wong', phone: '090-8888-7777', relation: 'Father' },
       qualifications: [],
       family: [],
-      highSchool: { name: 'Singapore International School', teacher: 'Lee Kuan', activities: 'Robotics Club' }
+      highSchool: { name: 'Singapore International School', prefecture: 'Overseas', teacher: 'Lee Kuan', activities: 'Robotics Club' }
     }
   ],
   // R201 (【合格者登録】合格者検索・一覧): expanded to carry every documented
@@ -679,8 +931,17 @@ const initialData = {
       outsideInstructor2Name: '',
       outsideInstructor2Qual: '',
       outsideInstructor2Job: '',
-      affiliatedOrg: 'Kanto Football Association',
-      outsideAffiliation: 'Miyashiro Sports Club',
+      // R221 §fieldRules (I23/I24, confirmed via full reading of the actual
+      // Excel corpus this pass): 加盟団体 (affiliatedOrg) is a FIXED 6-value
+      // dropdown (体育会/自主サークル/文化団体連合会/委員会/県人会/その他) —
+      // R225/R226's own grouping logic depends on exactly these 6 category
+      // values. 学外加盟団体 (outsideAffiliation, 20-char free text) is where
+      // an external federation/league NAME belongs. These two fields were
+      // previously swapped throughout this seed data (affiliatedOrg held a
+      // free-text federation name, outsideAffiliation was blank) — fixed
+      // here and on all 7 other clubMasters rows below.
+      affiliatedOrg: '体育会',
+      outsideAffiliation: 'Kanto Football Association',
       feeMonthly: 1000,
       feeAnnual: 12000,
       feeUnion: 2000,
@@ -730,8 +991,8 @@ const initialData = {
       outsideInstructor2Name: '',
       outsideInstructor2Qual: '',
       outsideInstructor2Job: '',
-      affiliatedOrg: 'Saitama Basketball Federation',
-      outsideAffiliation: '',
+      affiliatedOrg: '体育会',
+      outsideAffiliation: 'Saitama Basketball Federation',
       feeMonthly: 500,
       feeAnnual: 6000,
       feeUnion: 1000,
@@ -781,8 +1042,8 @@ const initialData = {
       outsideInstructor2Name: '',
       outsideInstructor2Qual: '',
       outsideInstructor2Job: '',
-      affiliatedOrg: 'Kanto College Baseball Association',
-      outsideAffiliation: '',
+      affiliatedOrg: '体育会',
+      outsideAffiliation: 'Kanto College Baseball Association',
       feeMonthly: 2000,
       feeAnnual: 24000,
       feeUnion: 5000,
@@ -832,8 +1093,8 @@ const initialData = {
       outsideInstructor2Name: '',
       outsideInstructor2Qual: '',
       outsideInstructor2Job: '',
-      affiliatedOrg: 'Japan College Tennis Association',
-      outsideAffiliation: '',
+      affiliatedOrg: '体育会',
+      outsideAffiliation: 'Japan College Tennis Association',
       feeMonthly: 1000,
       feeAnnual: 12000,
       feeUnion: 2000,
@@ -883,8 +1144,8 @@ const initialData = {
       outsideInstructor2Name: '',
       outsideInstructor2Qual: '',
       outsideInstructor2Job: '',
-      affiliatedOrg: 'Japan Photo Federation',
-      outsideAffiliation: '',
+      affiliatedOrg: '自主サークル',
+      outsideAffiliation: 'Japan Photo Federation',
       feeMonthly: 200,
       feeAnnual: 2400,
       feeUnion: 0,
@@ -934,8 +1195,8 @@ const initialData = {
       outsideInstructor2Name: '',
       outsideInstructor2Qual: '',
       outsideInstructor2Job: '',
-      affiliatedOrg: 'Student Music League',
-      outsideAffiliation: '',
+      affiliatedOrg: '自主サークル',
+      outsideAffiliation: 'Student Music League',
       feeMonthly: 500,
       feeAnnual: 6000,
       feeUnion: 1000,
@@ -985,8 +1246,8 @@ const initialData = {
       outsideInstructor2Name: '',
       outsideInstructor2Qual: '',
       outsideInstructor2Job: '',
-      affiliatedOrg: 'Robot Contest Alliance',
-      outsideAffiliation: '',
+      affiliatedOrg: '文化団体連合会',
+      outsideAffiliation: 'Robot Contest Alliance',
       feeMonthly: 500,
       feeAnnual: 6000,
       feeUnion: 0,
@@ -1036,8 +1297,8 @@ const initialData = {
       outsideInstructor2Name: '',
       outsideInstructor2Qual: '',
       outsideInstructor2Job: '',
-      affiliatedOrg: 'Saitama Brass Band Association',
-      outsideAffiliation: '',
+      affiliatedOrg: '文化団体連合会',
+      outsideAffiliation: 'Saitama Brass Band Association',
       feeMonthly: 1000,
       feeAnnual: 12000,
       feeUnion: 2000,
@@ -1375,74 +1636,106 @@ const initialData = {
       remarks: '採用担当',
       stopStatus: '停止',
     },
-  ],
-  alumni: [
+    // D07-D11: category 2 (高校教員/high-school-teacher alumnus) and 22
+    // (中学校教員/junior-high-teacher alumnus) records — these are the rows
+    // the Alumni/Graduate-Faculty module's R235 search screen surfaces.
+    // R235 §1 and businessRules/alumni.js both confirm alumni-teacher
+    // "records" are NOT a separate entity: they are ordinary
+    // 001_T_日工大通信発送先 rows filtered to 発送分類CD IN (2,22), read/written
+    // through this SAME dispatches array (see getAlumniTeachers() /
+    // saveAlumniTeacher() below) rather than a separate store. The previous
+    // mock's standalone `alumni` array (AL001-AL006) duplicated this data
+    // under a fictional separate record type and has been removed.
     {
-      id: 'AL001', name: '山田 太郎', kanaName: 'ヤマダ タロウ',
-      graduationYm: '200203', graduationDeptCd: 'M',
-      highSchoolCd: '112101', highSchoolName: '埼玉工業高校',
-      highSchoolPref: '埼玉県', establishment: '私立', schedule: '全日制',
-      designatedSchoolA: true, designatedSchoolB: false,
-      jobTitleCd: '2', postalCode: '3458501',
-      prefecture: '埼玉県', city: '南埼玉郡宮代町', town: '学園台',
-      streetNo: '4-1', building: '', tel: '0480-33-1234',
-      remarks: '', stopStatus: '発送'
+      id: 'D07',
+      classificationCd: '2',
+      name: '田中 美咲',
+      graduationYm: '201903',
+      graduationDeptCd: 'A',
+      graduationDept: '建築学科',
+      highSchoolCd: '141201',
+      establishment: '公立',
+      companyName: '',
+      highSchoolName: '横浜翠嵐高校',
+      highSchoolPrefCd: '14',
+      highSchoolPref: '神奈川県',
+      jobTitleCd: '1',
+      jobTitle: '教諭',
+      postalCode: '2200032',
+      prefCd: '14',
+      prefecture: '神奈川県',
+      city: '横浜市西区',
+      town: '老松町',
+      streetNo: '36',
+      building: '',
+      tel: '045-311-7890',
+      designatedSchoolA: 1,
+      designatedSchoolB: 0,
+      scheduleType: '全日制',
+      scheduleTypeCheck: '全日制',
+      remarks: '建築科教員',
+      stopStatus: '発送',
     },
     {
-      id: 'AL002', name: '佐藤 花子', kanaName: 'サトウ ハナコ',
-      graduationYm: '201503', graduationDeptCd: 'E',
-      highSchoolCd: '112102', highSchoolName: '越ヶ谷高等学校',
-      highSchoolPref: '埼玉県', establishment: '公立', schedule: '全日制',
-      designatedSchoolA: false, designatedSchoolB: true,
-      jobTitleCd: '2', postalCode: '3430813',
-      prefecture: '埼玉県', city: '越谷市', town: '越ヶ谷東',
-      streetNo: '2-5-10', building: 'レジデンスB棟 302', tel: '048-965-5678',
-      remarks: '進路指導担当', stopStatus: '発送'
+      id: 'D08',
+      classificationCd: '22',
+      name: '伊藤 健太',
+      graduationYm: '200503',
+      graduationDeptCd: 'M',
+      graduationDept: '機械工学科',
+      highSchoolCd: '112103',
+      establishment: '公立',
+      companyName: '',
+      highSchoolName: '宮代高等学校',
+      highSchoolPrefCd: '11',
+      highSchoolPref: '埼玉県',
+      jobTitleCd: '1',
+      jobTitle: '教諭',
+      postalCode: '3450836',
+      prefCd: '11',
+      prefecture: '埼玉県',
+      city: '宮代町',
+      town: '須賀',
+      streetNo: '1-2-3',
+      building: '',
+      tel: '0480-34-5678',
+      designatedSchoolA: 0,
+      designatedSchoolB: 0,
+      scheduleType: '定時制',
+      scheduleTypeCheck: '定時制',
+      remarks: '定時制工業科',
+      stopStatus: '発送',
     },
     {
-      id: 'AL003', name: '鈴木 一郎', kanaName: 'スズキ イチロウ',
-      graduationYm: '200803', graduationDeptCd: 'I',
-      highSchoolCd: '130001', highSchoolName: '日比谷高等学校',
-      highSchoolPref: '東京都', establishment: '公立', schedule: '全日制',
-      designatedSchoolA: true, designatedSchoolB: true,
-      jobTitleCd: '1', postalCode: '1050011',
-      prefecture: '東京都', city: '港区', town: '芝公園',
-      streetNo: '3-5-8', building: '', tel: '03-3502-1234',
-      remarks: '校長就任 2024年4月', stopStatus: '発送'
+      id: 'D09',
+      classificationCd: '2',
+      name: '鈴木 一郎',
+      graduationYm: '200803',
+      graduationDeptCd: 'I',
+      graduationDept: '情報工学科',
+      highSchoolCd: '130001',
+      establishment: '公立',
+      companyName: '',
+      highSchoolName: '日比谷高等学校',
+      highSchoolPrefCd: '13',
+      highSchoolPref: '東京都',
+      jobTitleCd: '3',
+      jobTitle: '校長',
+      postalCode: '1050011',
+      prefCd: '13',
+      prefecture: '東京都',
+      city: '港区',
+      town: '芝公園',
+      streetNo: '3-5-8',
+      building: '',
+      tel: '03-3502-1234',
+      designatedSchoolA: 1,
+      designatedSchoolB: 1,
+      scheduleType: '全日制',
+      scheduleTypeCheck: '全日制',
+      remarks: '校長就任 2024年4月',
+      stopStatus: '発送',
     },
-    {
-      id: 'AL004', name: '高橋 二郎', kanaName: 'タカハシ ジロウ',
-      graduationYm: '201103', graduationDeptCd: 'C',
-      highSchoolCd: '011100', highSchoolName: '札幌工業高校',
-      highSchoolPref: '北海道', establishment: '公立', schedule: '全日制',
-      designatedSchoolA: false, designatedSchoolB: false,
-      jobTitleCd: '2', postalCode: '0600042',
-      prefecture: '北海道', city: '札幌市中央区', town: '大通西',
-      streetNo: '19-1-23', building: '', tel: '011-612-3456',
-      remarks: '', stopStatus: '停止'
-    },
-    {
-      id: 'AL005', name: '田中 美咲', kanaName: 'タナカ ミサキ',
-      graduationYm: '201903', graduationDeptCd: 'A',
-      highSchoolCd: '141201', highSchoolName: '横浜翠嵐高校',
-      highSchoolPref: '神奈川県', establishment: '公立', schedule: '全日制',
-      designatedSchoolA: true, designatedSchoolB: false,
-      jobTitleCd: '2', postalCode: '2200032',
-      prefecture: '神奈川県', city: '横浜市西区', town: '老松町',
-      streetNo: '36', building: '', tel: '045-311-7890',
-      remarks: '建築科教員', stopStatus: '発送'
-    },
-    {
-      id: 'AL006', name: '伊藤 健太', kanaName: 'イトウ ケンタ',
-      graduationYm: '200503', graduationDeptCd: 'M',
-      highSchoolCd: '112103', highSchoolName: '宮代高等学校',
-      highSchoolPref: '埼玉県', establishment: '公立', schedule: '定時制',
-      designatedSchoolA: false, designatedSchoolB: false,
-      jobTitleCd: '2', postalCode: '3450836',
-      prefecture: '埼玉県', city: '宮代町', town: '須賀',
-      streetNo: '1-2-3', building: '', tel: '0480-34-5678',
-      remarks: '定時制工業科', stopStatus: '発送'
-    }
   ],
   schoolMasters: [
     { cd: '011100', name: '札幌工業高校', pref: '北海道', establishment: '公立', schedule: '全日制', designatedA: false, designatedB: false },
@@ -1575,13 +1868,34 @@ const initialData = {
   ]
 };
 
+// StudentDetail.jsx's Personal tab (R208) marks 受験番号 (examinee number) as
+// required, but none of the seed student records ever carried one — every
+// existing student would fail validation the moment their Student Card was
+// saved. Backfilled here (derived from the student ID) rather than by hand-
+// editing all 16 seed records, and persisted so it's stable across reloads.
+const backfillExamineeNo = (data) => {
+  let changed = false;
+  (data.students || []).forEach(s => {
+    if (!s.examineeNo) {
+      s.examineeNo = `EX${String(s.id).slice(-8)}`;
+      changed = true;
+    }
+  });
+  return changed;
+};
+
 const loadData = () => {
   const data = localStorage.getItem(MOCK_STORAGE_KEY);
   if (!data) {
+    backfillExamineeNo(initialData);
     localStorage.setItem(MOCK_STORAGE_KEY, JSON.stringify(initialData));
     return initialData;
   }
-  return JSON.parse(data);
+  const parsed = JSON.parse(data);
+  if (backfillExamineeNo(parsed)) {
+    localStorage.setItem(MOCK_STORAGE_KEY, JSON.stringify(parsed));
+  }
+  return parsed;
 };
 
 const saveData = (data) => {
@@ -1603,6 +1917,27 @@ export const mockDb = {
     return student;
   },
 
+  // R212 (資格免許 - Qualifications/License). 資格免許MST's real key is
+  // 学生分類CD+学籍番号+資格内容 (a student can hold multiple distinct
+  // qualification rows, no documented max) — modeled here as a plain array
+  // on the student record since the mock has no separate MST-style store.
+  addQualification: (studentId, entry) => {
+    const db = loadData();
+    const student = db.students.find(s => s.id === studentId);
+    if (!student) return null;
+    if (!student.qualifications) student.qualifications = [];
+    student.qualifications.push(entry);
+    saveData(db);
+    return entry;
+  },
+  deleteQualification: (studentId, index) => {
+    const db = loadData();
+    const student = db.students.find(s => s.id === studentId);
+    if (!student || !student.qualifications) return;
+    student.qualifications.splice(index, 1);
+    saveData(db);
+  },
+
   // R215 (学籍履歴 - Enrollment History). Sorted 年月日 descending, matching
   // R06's sort spec ("①降順") on the Update-screen design sheet.
   getEnrollmentHistoryByStudent: (studentId) => {
@@ -1621,6 +1956,21 @@ export const mockDb = {
     db.enrollmentHistory.push(row);
     saveData(db);
     return row;
+  },
+
+  // R242 / Node_設計書_証明書番号管理: certificate numbers are issued from a
+  // counter keyed by (証明書CD, 証明書発行年度) — i.e. each certificate type
+  // has its own sequence, and that sequence is scoped per fiscal year, not
+  // shared globally. Every issuance (including a reissue) consumes the next
+  // number; there is no "look up the existing number" path per the Node doc.
+  getNextCertificateNumber: (certCd, fiscalYear) => {
+    const db = loadData();
+    if (!db.certificateCounters) db.certificateCounters = {};
+    const key = `${certCd}-${fiscalYear}`;
+    const next = (db.certificateCounters[key] || 0) + 1;
+    db.certificateCounters[key] = next;
+    saveData(db);
+    return next;
   },
 
   getCandidates: () => loadData().candidates,
@@ -1762,6 +2112,80 @@ export const mockDb = {
     saveData(db);
   },
 
+  // R225 (【学内クラブ活動】構成会員数, Member Count by Grade) — previously
+  // entirely unbuilt (no route, no screen, confirmed absent from this app
+  // by full-text search this pass). R225's own design filters live members
+  // (在籍フラグ IN ('*','NA') — i.e. currently enrolled OR on a leave-of-
+  // absence, but NOT withdrawn) for the target academic year, with an
+  // OPTIONAL "4th-year exclusion date" (PRM_4年生除外月日): before that
+  // date, all 4 grades count; on/after it, grade-1 students are excluded
+  // from the "現役" tally (matching the source's on-screen disclaimer that
+  // "構成人数は4年生除外月日によって総人数と異なる場合があります" — a
+  // year-rollover convention where 4th-years are dropped once they've
+  // effectively graduated). This mock approximates "在籍フラグ" as any
+  // clubMembers row without a leaveDate (an active/current membership).
+  // Groups by the club master's own 加盟団体 (affiliatedOrg) category, one
+  // row per club, matching the R225 output-sample sheet's exact column set
+  // (grade1/grade2/grade3 + total — 4th-years are the ones optionally
+  // excluded, so they are never their own column in this report, unlike
+  // R221/R226 which track all 4 grades).
+  getClubMemberCountReport: (academicYear, fourthYearExclusionDate) => {
+    const clubs = mockDb.getClubMasters().filter(c => c.academicYear === academicYear);
+    const members = mockDb.getClubMembers();
+    const excludeFourthYear = fourthYearExclusionDate
+      ? new Date() >= new Date(fourthYearExclusionDate)
+      : false;
+
+    const rows = clubs.map((club) => {
+      const active = members.filter(
+        m => m.clubCode === club.clubCode && m.academicYear === academicYear && !m.leaveDate
+      );
+      const counted = excludeFourthYear ? active.filter(m => Number(m.grade) !== 4) : active;
+      const g1 = counted.filter(m => Number(m.grade) === 1).length;
+      const g2 = counted.filter(m => Number(m.grade) === 2).length;
+      const g3 = counted.filter(m => Number(m.grade) === 3).length;
+      return {
+        clubCode: club.clubCode,
+        clubName: club.clubName,
+        affiliatedOrg: club.affiliatedOrg || 'その他',
+        grade1: g1, grade2: g2, grade3: g3,
+        total: counted.length,
+      };
+    });
+
+    // Group by 加盟団体 (affiliatedOrg), matching the sample sheet's
+    // per-organization sections + subtotal rows + grand total.
+    const groups = {};
+    rows.forEach(r => {
+      if (!groups[r.affiliatedOrg]) groups[r.affiliatedOrg] = [];
+      groups[r.affiliatedOrg].push(r);
+    });
+    return groups;
+  },
+
+  // R226 (【学内クラブ活動】加盟団体別人数, Headcount by Affiliated
+  // Organization) — previously entirely unbuilt (no route, no screen,
+  // confirmed absent from this app by full-text search this pass). Unlike
+  // R225, this report reads the club master's OWN stored total/female/
+  // new-student columns directly (R226 R02/R03/R04: 総人数, 1年女+2年女+
+  // 3年女+4年女人数, 新入生人数) rather than recomputing from the roster —
+  // so it reflects whatever ClubsMembers.jsx's adjustClubHeadcount() last
+  // wrote, consistent with R221's "not updated here" ownership rule.
+  getAffiliatedOrgHeadcountReport: (academicYear) => {
+    const clubs = mockDb.getClubMasters().filter(c => c.academicYear === academicYear);
+    const groups = {};
+    clubs.forEach((club) => {
+      const org = club.affiliatedOrg || 'その他';
+      if (!groups[org]) groups[org] = { total: 0, female: 0, newStudents: 0, clubCount: 0 };
+      const female = (club.f1 || 0) + (club.f2 || 0) + (club.f3 || 0) + (club.f4 || 0);
+      groups[org].total += club.total || 0;
+      groups[org].female += female;
+      groups[org].newStudents += club.newStudents || 0;
+      groups[org].clubCount += 1;
+    });
+    return groups;
+  },
+
   getHealthRecords: () => loadData().healthRecords,
   getHealthRecordByStudent: (sId) => loadData().healthRecords.find(hr => hr.studentId === sId),
   saveHealthRecord: (hr) => {
@@ -1824,21 +2248,37 @@ export const mockDb = {
     saveData(db);
   },
 
-  getAlumni: () => loadData().alumni,
-  saveAlumni: (alm) => {
+  // R235 (【卒業生教員管理】検索・一覧): alumni-teacher "records" are a FILTERED
+  // VIEW of the same dispatches table Correspondence/Dispatch (Module 6)
+  // manages — 発送分類CD IN (2,22) — not a separate entity. See the code
+  // comment on the D07-D09 seed rows above and businessRules/alumni.js's
+  // screenBehavior for the full evidence trail. saveAlumniTeacher and
+  // deleteDispatch (reused directly) both operate on the SAME dispatches
+  // array Correspondence's own screens read/write, so an edit made from
+  // either module's UI is immediately visible in the other's — matching the
+  // single-shared-table reality R235's own drill-through definitions
+  // confirm (D01/D07 -> Module 6's R231 update screen).
+  getAlumniTeachers: () => loadData().dispatches.filter(d => d.classificationCd === '2' || d.classificationCd === '22'),
+  saveAlumniTeacher: (rec) => {
     const db = loadData();
-    const idx = db.alumni.findIndex(a => a.id === alm.id);
-    if (idx >= 0) db.alumni[idx] = alm;
-    else db.alumni.push(alm);
+    const idx = db.dispatches.findIndex(d => d.id === rec.id);
+    if (idx >= 0) db.dispatches[idx] = rec;
+    else db.dispatches.push(rec);
     saveData(db);
-    return alm;
+    return rec;
   },
-  deleteAlumni: (id) => {
-    const db = loadData();
-    db.alumni = db.alumni.filter(a => a.id !== id);
-    saveData(db);
-  },
+  // Back-compat aliases for the previous (incorrect) separate-array API name
+  // — delegate to the unified dispatch-backed implementation above.
+  getAlumni: () => mockDb.getAlumniTeachers(),
+  saveAlumni: (rec) => mockDb.saveAlumniTeacher(rec),
+  deleteAlumni: (id) => mockDb.deleteDispatch(id),
 
+  // R236/R237 (【卒業生教員管理】学校マスタ): the school-address master
+  // (001_TCD_学校住所) is its OWN table, genuinely separate from dispatches —
+  // but it is SHARED between Correspondence (read-only school-search widget
+  // in CorrespondenceForm.jsx) and Alumni (the only write path, via
+  // AlumniSchoolMaster.jsx). Both modules read/write this SAME
+  // schoolMasters array; there is no per-module copy.
   getSchoolMasters: () => {
     const db = loadData();
     return db.schoolMasters || [];
@@ -1944,106 +2384,274 @@ export const mockDb = {
     return db.postalCodes[code] || null;
   },
 
-  // Learning Support (学修支援) - R24 / R27
-  getLearningSupport: () => {
+  // ==========================================================================
+  // Academic / Learning Support Center (学修支援センター) — R24/R25/R26/R27/R28
+  // ==========================================================================
+  // R24: 008_学生相談履歴 (counseling history) — free-text, insert-only log.
+  // Node endpoint: /lsc/counselinghistory/i (create), /u (update).
+  getCounselingHistory: () => {
     const db = loadData();
-    if (!db.learningSupport) {
-      db.learningSupport = [
-        {
-          id: 'LS001',
-          studentId: '20261001',
-          receiptDate: '2026/04/10',
-          startHour: '13',
-          startMin: '00',
-          endHour: '13',
-          endMin: '30',
-          subject: '単位履修相談 (Course Credit Consultation)',
-          item: '履修指導 (Course Guidance)',
-          handler: '田中 雄一 (Tanaka Yuichi)',
-          saHandler: '',
-          notes: '1年次の必修科目の履修計画について相談。',
-          fileRequired: 'No (不要)',
-          deleted: false
-        },
-        {
-          id: 'LS002',
-          studentId: '20261001',
-          receiptDate: '2026/05/08',
-          startHour: '14',
-          startMin: '00',
-          endHour: '14',
-          endMin: '45',
-          subject: '学習方法相談 (Study Method Consultation)',
-          item: '学習支援 (Academic Support)',
-          handler: '鈴木 花子 (Suzuki Hanako)',
-          saHandler: 'SA 山田 (SA Yamada)',
-          notes: '数学の試験対策について指導。',
-          fileRequired: 'Yes (要)',
-          deleted: false
-        },
-        {
-          id: 'LS003',
-          studentId: '20261002',
-          receiptDate: '2026/05/20',
-          startHour: '10',
-          startMin: '30',
-          endHour: '11',
-          endMin: '00',
-          subject: '進路相談 (Career Consultation)',
-          item: '就職・進学指導 (Career/Further Education)',
-          handler: '田中 雄一 (Tanaka Yuichi)',
-          saHandler: '',
-          notes: '大学院進学の可能性について面談。',
-          fileRequired: 'No (不要)',
-          deleted: false
-        },
-        {
-          id: 'LS004',
-          studentId: '20242001',
-          receiptDate: '2026/06/01',
-          startHour: '15',
-          startMin: '00',
-          endHour: '15',
-          endMin: '30',
-          subject: '単位不足相談 (Insufficient Credits)',
-          item: '単位補完支援 (Credit Recovery Support)',
-          handler: '鈴木 花子 (Suzuki Hanako)',
-          saHandler: 'SA 佐藤 (SA Sato)',
-          notes: '卒業要件を満たすための補完計画を作成。',
-          fileRequired: 'Yes (要)',
-          deleted: false
-        }
+    if (!db.counselingHistory) {
+      db.counselingHistory = [
+        { autoNo: 1, studentId: '20261001', receiptDate: '2026/04/10', handler: '田村', notes: '1年次の必修科目の履修計画について相談。' },
+        { autoNo: 2, studentId: '20261001', receiptDate: '2026/05/08', handler: '山田', notes: '数学の試験対策について指導。' },
+        { autoNo: 3, studentId: '20261002', receiptDate: '2026/05/20', handler: '田村', notes: '大学院進学の可能性について面談。' },
+        { autoNo: 4, studentId: '20242001', receiptDate: '2026/06/01', handler: '佐藤', notes: '卒業要件を満たすための補完計画を作成。' },
       ];
       saveData(db);
     }
-    return db.learningSupport;
+    return db.counselingHistory;
   },
-  getLearningRecordsByStudent: (studentId) => {
+  getCounselingHistoryByStudent: (studentId) => {
     const db = loadData();
-    if (!db.learningSupport) return [];
-    return db.learningSupport.filter(r => r.studentId === studentId && !r.deleted);
+    mockDb.getCounselingHistory();
+    return (db.counselingHistory || []).filter(r => r.studentId === studentId)
+      .sort((a, b) => (a.receiptDate < b.receiptDate ? 1 : -1)); // R24 R180: date descending
   },
-  saveLearningSupport: (record) => {
+  // R24 fieldRules ("Counseling note content (対応内容)"): the design doc
+  // states this limit THREE contradictory ways (2,400 UI-spec / 208 backend
+  // CHK_対応内容入力 formula / 7,200 raw DB column) — see businessRules
+  // openQuestions. 2,400 (the UI-facing spec) is enforced here as the most
+  // conservative usable choice pending client clarification.
+  saveCounselingHistory: (record) => {
     const db = loadData();
-    if (!db.learningSupport) db.learningSupport = [];
-    if (!record.id) {
-      record.id = 'LS' + String(Date.now()).slice(-6);
-      db.learningSupport.push(record);
+    mockDb.getCounselingHistory();
+    if (!record.autoNo) {
+      const nextNo = (db.counselingHistory.reduce((m, r) => Math.max(m, r.autoNo), 0)) + 1;
+      db.counselingHistory.push({ ...record, autoNo: nextNo });
     } else {
-      const idx = db.learningSupport.findIndex(r => r.id === record.id);
-      if (idx >= 0) db.learningSupport[idx] = record;
-      else db.learningSupport.push(record);
+      const idx = db.counselingHistory.findIndex(r => r.autoNo === record.autoNo);
+      if (idx >= 0) db.counselingHistory[idx] = record;
+      else db.counselingHistory.push(record);
     }
     saveData(db);
     return record;
   },
-  deleteLearningSupport: (id) => {
+  // R24: 008_学生相談基本情報 (academic performance) — one row per student,
+  // insert-or-update. Node endpoint: /lsc/counselingbasic/iu ("internally
+  // performs an update, and if 0 rows affected, performs an insert").
+  getAcademicPerformance: (studentId) => {
     const db = loadData();
-    if (!db.learningSupport) return;
-    const idx = db.learningSupport.findIndex(r => r.id === id);
-    if (idx >= 0) {
-      db.learningSupport[idx].deleted = true;
+    if (!db.academicPerformance) {
+      db.academicPerformance = [
+        { studentId: '20261001', springCredits: 20, springGpa: 2.5, fallCredits: 20, fallGpa: 3.0, placementResult: 'A', remarks: '' },
+        { studentId: '20261002', springCredits: 22, springGpa: 3.1, fallCredits: null, fallGpa: null, placementResult: 'B', remarks: '秋学期は履修計画見直し中' },
+      ];
       saveData(db);
     }
-  }
+    return (db.academicPerformance || []).find(r => r.studentId === studentId) || null;
+  },
+  saveAcademicPerformance: (studentId, fields) => {
+    const db = loadData();
+    mockDb.getAcademicPerformance(studentId);
+    const idx = db.academicPerformance.findIndex(r => r.studentId === studentId);
+    if (idx >= 0) db.academicPerformance[idx] = { ...db.academicPerformance[idx], ...fields };
+    else db.academicPerformance.push({ studentId, ...fields });
+    saveData(db);
+    return db.academicPerformance.find(r => r.studentId === studentId);
+  },
+
+  // R26/R27/R28: 008_学修支援受付票 (Reception Slip) — structured
+  // appointment/session log. Composite PK = fiscal year + reception date +
+  // start time + student class + student no. Node endpoints:
+  // /lsc/lscReceptionSlip/i (create), /ud (update/delete).
+  getReceptionSlips: () => {
+    const db = loadData();
+    if (!db.receptionSlips) {
+      db.receptionSlips = [
+        {
+          id: 'RS0001', fiscalYear: 2026, studentClassCd: 1, studentId: '20261001',
+          receiptDate: '2026/04/10', startHour: '13', startMin: '00', endHour: '13', endMin: '30',
+          durationMin: 30, grade: '1', taskCode: 'T01', itemCode: 'I01',
+          responderCode: 'R07', saResponder: '', notes: '1年次の必修科目の履修計画について相談。', fileRequired: '否',
+        },
+        {
+          id: 'RS0002', fiscalYear: 2026, studentClassCd: 1, studentId: '20261001',
+          receiptDate: '2026/05/08', startHour: '14', startMin: '00', endHour: '14', endMin: '45',
+          durationMin: 45, grade: '1', taskCode: 'T02', itemCode: 'I04',
+          responderCode: 'SA', saResponder: '山田', notes: '数学の試験対策について指導。', fileRequired: '要',
+        },
+        {
+          id: 'RS0003', fiscalYear: 2026, studentClassCd: 1, studentId: '20261002',
+          receiptDate: '2026/05/20', startHour: '10', startMin: '30', endHour: '11', endMin: '00',
+          durationMin: 30, grade: '2', taskCode: 'T03', itemCode: 'I07',
+          responderCode: 'R01', saResponder: '', notes: '大学院進学の可能性について面談。', fileRequired: '否',
+        },
+        {
+          id: 'RS0004', fiscalYear: 2026, studentClassCd: 1, studentId: '20242001',
+          receiptDate: '2026/06/01', startHour: '15', startMin: '00', endHour: '15', endMin: '30',
+          durationMin: 30, grade: '3', taskCode: 'T01', itemCode: 'I02',
+          responderCode: 'SA', saResponder: '佐藤', notes: '卒業要件を満たすための補完計画を作成。', fileRequired: '要',
+        },
+      ];
+      saveData(db);
+    }
+    return db.receptionSlips;
+  },
+  getReceptionSlipById: (id) => {
+    mockDb.getReceptionSlips();
+    return loadData().receptionSlips.find(r => r.id === id) || null;
+  },
+  // R27 validationRules: the design doc documents a "delete is silently
+  // voided if any other editable field also has input" rule that is
+  // genuinely ambiguous (see businessRules openQuestions) — this mock
+  // implements the more usable, unambiguous reading: an explicit delete
+  // action always deletes, independent of other field values.
+  saveReceptionSlip: (record) => {
+    const db = loadData();
+    mockDb.getReceptionSlips();
+    if (!record.id) {
+      record.id = 'RS' + String(db.receptionSlips.length + 1).padStart(4, '0') + '_' + Date.now().toString().slice(-4);
+      db.receptionSlips.push(record);
+    } else {
+      const idx = db.receptionSlips.findIndex(r => r.id === record.id);
+      if (idx >= 0) db.receptionSlips[idx] = record;
+      else db.receptionSlips.push(record);
+    }
+    saveData(db);
+    return record;
+  },
+  deleteReceptionSlip: (id) => {
+    const db = loadData();
+    mockDb.getReceptionSlips();
+    db.receptionSlips = db.receptionSlips.filter(r => r.id !== id);
+    saveData(db);
+  },
+  // R27 CHK_重複 ("duplicate check"): registering/updating to a
+  // (fiscal year, reception date, start time, student class, student no.)
+  // combination that already exists on a DIFFERENT record is an error.
+  isReceptionSlipDuplicate: (record) => {
+    mockDb.getReceptionSlips();
+    return loadData().receptionSlips.some(r =>
+      r.id !== record.id &&
+      r.fiscalYear === record.fiscalYear &&
+      r.receiptDate === record.receiptDate &&
+      r.startHour === record.startHour &&
+      r.startMin === record.startMin &&
+      r.studentClassCd === record.studentClassCd &&
+      r.studentId === record.studentId
+    );
+  },
+  // R28: fiscal-year tally by Task/Item (across all students) and
+  // separately by Grade and by Department — 3 pivot tables in one export,
+  // matching the source design's C01-C17 column layout exactly.
+  getReceptionSlipSummary: (fiscalYear) => {
+    const rows = mockDb.getReceptionSlips().filter(r => r.fiscalYear === fiscalYear);
+    const monthOf = (dateStr) => {
+      const m = (dateStr || '').split('/')[1];
+      return m ? parseInt(m, 10) : null;
+    };
+    const byTaskItem = getTasksList().flatMap(t =>
+      getItemsForTask(t.taskCode).map(i => {
+        const matches = rows.filter(r => r.taskCode === t.taskCode && r.itemCode === i.itemCode);
+        const monthCounts = {};
+        [4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2, 3].forEach(m => {
+          monthCounts[m] = matches.filter(r => monthOf(r.receiptDate) === m).length;
+        });
+        return { task: t.task, item: i.item, monthCounts, total: matches.length };
+      })
+    );
+    const byGrade = ['1', '2', '3', '4', '5', '6'].map(g => ({
+      grade: g, count: rows.filter(r => r.grade === g).length,
+    })).filter(r => r.count > 0 || ['1', '2', '3', '4'].includes(r.grade));
+    // R28 note: 建築学科 (Architecture) is split into 2 sub-courses by the
+    // last 3 digits of the student ID per the "★集計条件の追加" footnote —
+    // this mock's department model (M/E/I) has no Architecture department,
+    // so the split mechanism itself is not reproduced; flagged as an open
+    // question in businessRules rather than silently invented.
+    const byDept = ['M', 'E', 'I'].map(d => ({
+      departmentCd: d,
+      count: rows.filter(r => {
+        const s = mockDb.getStudentById(r.studentId);
+        return s && s.departmentCd === d;
+      }).length,
+    }));
+    return { fiscalYear, totalVisits: rows.length, byTaskItem, byGrade, byDept };
+  },
+
+  // ---- Back-compat aliases (previous mock's names, now mapped onto the
+  // corrected R24 counseling-history model) ----
+  getLearningSupport: () => mockDb.getCounselingHistory(),
+  getLearningRecordsByStudent: (studentId) => mockDb.getCounselingHistoryByStudent(studentId),
+  saveLearningSupport: (record) => mockDb.saveCounselingHistory(record),
+  deleteLearningSupport: () => {}, // R24 counseling history has no documented delete action
+
+  // R243 (【学生情報】アンケート) — 入学時アンケート_学生支援課, one row per
+  // student. READ-ONLY per the design doc (no input/prompt screen exists for
+  // this report at all). Only seeded for a small number of first-year,
+  // 2026-admission students, since the source design documents this as a
+  // ONE-TIME survey collected at the moment of a given student's own
+  // admission — students who enrolled before the survey existed, or who
+  // simply never submitted one, are expected to have no record here, and the
+  // Questionnaire tab must render that as a real, named "no record" state
+  // rather than a loading error.
+  getQuestionnaireByStudent: (studentId) => {
+    const db = loadData();
+    if (!db.questionnaires) {
+      db.questionnaires = [
+        {
+          studentId: '20261001',
+          answers: {
+            R06: '2026-04-01',
+            R08: '就職に強い；施設・設備が充実；自宅から通える',
+            R09: '第1志望',
+            R10: '希望通り',
+            R11: '2時間以上3時間未満',
+            R12: 'ノートを工夫してまとめた',
+            R13: '積極的に発言した',
+            R14: 'よく質問した',
+            R15: '自分で調べてから質問した',
+            R16: '計画的に取り組んだ',
+            R17: '部活動に注力した',
+            R18: 'よく理解できた', R19: 'よく理解できた', R20: 'ある程度理解できた', R21: 'ある程度理解できた',
+            R22: 'あまり理解できていない', R23: 'ある程度理解できた', R24: 'よく理解できた', R25: 'ある程度理解できた',
+            R26: 'よく理解できた', R27: 'ある程度理解できた', R28: 'ある程度理解できた', R29: 'よく理解できた',
+            R30: 'ある程度理解できた', R31: 'あまり理解できていない', R32: 'ある程度理解できた', R33: 'ある程度理解できた',
+            R34: 'よく理解できた',
+            R35: '難しかったが復習になった', R36: '基礎の確認になった', R37: '英作文が難しかった',
+            R38: '高校の先生；家族・友人', R39: 'とても役に立った',
+            R40: '積極的に取り組みたい', R41: '積極的に取り組みたい', R42: '検討中', R43: 'あまり関心がない',
+            R44: '検討中', R45: '積極的に取り組みたい',
+            R46: '友人関係；学業についていけるか', R47: '少し心配', R48: '自宅から通学', R49: '高校からの友人が同じ大学にいる',
+            R50: 'サッカー部', R51: '検討中', R52: '良好', R53: '検討中', R54: '普通', R55: '父母',
+            R56: '簿記３級講座（高校在学中に受講）',
+            R57: '佐藤　健二 (Sato Kenji)',
+            R58: '佐藤　健二 (Sato Kenji)',
+          },
+        },
+        {
+          studentId: '20261002',
+          answers: {
+            R06: '2026-04-01',
+            R08: '興味のある学科がある；就職に強い',
+            R09: '第1志望',
+            R10: '希望通り',
+            R11: '1時間以上2時間未満',
+            R12: '問題集を繰り返し解いた',
+            R13: 'あまり発言しなかった',
+            R14: 'あまり質問しなかった',
+            R15: '教科書を読み直した',
+            R16: 'あまり計画的ではなかった',
+            R17: '吹奏楽部に注力した',
+            R18: 'ある程度理解できた', R19: 'ある程度理解できた', R20: 'ある程度理解できた', R21: 'あまり理解できていない',
+            R22: '未履修', R23: 'ある程度理解できた', R24: 'よく理解できた', R25: 'ある程度理解できた',
+            R26: 'よく理解できた', R27: 'よく理解できた', R28: 'ある程度理解できた', R29: 'よく理解できた',
+            R30: 'よく理解できた', R31: 'ある程度理解できた', R32: 'ある程度理解できた', R33: 'あまり理解できていない',
+            R34: 'ある程度理解できた',
+            R35: '苦手意識があるが取り組めた', R36: '難しかった', R37: 'リーディングは得意だった',
+            R38: '家族・友人', R39: 'まあまあ役に立った',
+            R40: '積極的に取り組みたい', R41: '積極的に取り組みたい', R42: 'あまり関心がない', R43: '検討中',
+            R44: 'あまり関心がない', R45: '検討中',
+            R46: '一人暮らし；金銭管理', R47: '少し心配', R48: '一人暮らし', R49: 'まだできていない',
+            R50: '吹奏楽部', R51: '積極的に取り組みたい', R52: '良好', R53: '検討中', R54: 'やや厳しい', R55: '母',
+            R56: 'なし',
+            R57: '田中　弘 (Tanaka Hiroshi)',
+            R58: '田中　弘 (Tanaka Hiroshi)',
+          },
+        },
+      ];
+      saveData(db);
+    }
+    return db.questionnaires.find(q => q.studentId === studentId) || null;
+  },
 };

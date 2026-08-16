@@ -1,0 +1,7 @@
+Business Rules
+==============
+
+1. Enrolled count reflects current status regardless of the target year filter; leave-of-absence, withdrawal, disciplinary-withdrawal, and expulsion counts are restricted to changes recorded in the target fiscal year (defined as April-March, i.e., enrollment-change month > 3 counts toward that calendar year, else the prior year).
+
+2. Department 'latest flag' filter (最新フラグ=1) is applied to avoid double-counting due to duplicate department name records after a department renaming.
+

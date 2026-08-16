@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_合格者調査票（新規登録、更新）( Register Details).xlsx",
+  "api_or_function_name": "/mng/passsurveyreport/u",
+  "method_or_type": "POST",
+  "description": "Updates student-section or guarantor-section fields of 010_T_合格者調査票 for an existing applicant, identified by keyParams (年度/入学時期/学生分類CD/受験番号); performs item-count, required-field, and type checks before update."
+}
+

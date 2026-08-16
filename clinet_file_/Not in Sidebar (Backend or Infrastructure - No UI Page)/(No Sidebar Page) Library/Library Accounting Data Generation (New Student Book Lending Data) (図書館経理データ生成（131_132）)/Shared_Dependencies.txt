@@ -1,0 +1,7 @@
+Shared Dependencies
+===================
+
+1. 012_T_図書館新入生データ target table shared between 131 base-load and 132 incremental-load
+
+2. Common log table and shared derivation logic consistent with LC Center entry-card batches
+

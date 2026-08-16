@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. Print mode parameter is required and restricted to one of 4 fixed values (1-4).
+

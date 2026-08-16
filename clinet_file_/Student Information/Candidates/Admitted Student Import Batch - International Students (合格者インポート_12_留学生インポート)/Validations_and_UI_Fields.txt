@@ -1,0 +1,7 @@
+Validations & UI Fields
+=======================
+
+1. P_メールアドレス required and validated against 000_NITAS_ユーザー.
+
+2. P_FROM日付/P_TO日付 required; date validity and FROM<=TO relationship checked.
+

@@ -1,0 +1,11 @@
+Validations & UI Fields
+=======================
+
+1. Node API checks userid parameter presence before processing.
+
+2. Node API performs item-count check, required-field check, and type/length check per item table (e.g., 氏名姓(漢) max 20 chars, 生年月日 in YYYYMMDD 8-digit format, 学科CD numeric).
+
+3. Student personal email and guarantor personal email restricted to 254 chars, half-width alphanumerics and limited symbols (!#$%&'*+-/=?^_`{|}~@.).
+
+4. 取得年 (qualification-acquired year) fields: value '9999' is treated as a delete/clear sentinel and converted to NULL.
+

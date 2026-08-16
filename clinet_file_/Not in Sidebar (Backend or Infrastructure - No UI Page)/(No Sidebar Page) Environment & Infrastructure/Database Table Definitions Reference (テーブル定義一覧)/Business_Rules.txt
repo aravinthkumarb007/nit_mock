@@ -1,0 +1,11 @@
+Business Rules
+==============
+
+1. Extensive change history documents ongoing schema evolution across many modules.
+
+2. Filtering rule: records with 在籍F='*' extract only currently-enrolled students.
+
+3. Two join patterns exist for connecting student ID management master to other tables.
+
+4. Schema changes governed by a formal change control process (H-C-xxxxx tickets).
+

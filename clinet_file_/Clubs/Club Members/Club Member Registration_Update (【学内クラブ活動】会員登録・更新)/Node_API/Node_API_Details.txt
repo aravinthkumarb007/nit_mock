@@ -1,0 +1,17 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_会員更新.xlsx",
+  "api_or_function_name": "/sss/studentclubactivity/i",
+  "method_or_type": "POST",
+  "description": "Registers a new club membership record for a single student."
+}
+
+2. {
+  "file": "01_基本設計/Node/Node_設計書_会員更新.xlsx",
+  "api_or_function_name": "/sss/studentclubactivity/ud",
+  "method_or_type": "POST",
+  "description": "Updates or deletes an existing club membership record."
+}
+

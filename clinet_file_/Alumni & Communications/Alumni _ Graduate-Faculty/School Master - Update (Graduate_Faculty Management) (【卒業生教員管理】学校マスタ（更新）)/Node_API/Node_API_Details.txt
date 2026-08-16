@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "Node_設計書_学校マスタ（登録・更新）.xlsx",
+  "api_or_function_name": "/eer/schooladdressmst/u",
+  "method_or_type": "POST",
+  "description": "Updates school address master data; deletion represented by Cognos sending '9999' which the API translates into blanking the field."
+}
+

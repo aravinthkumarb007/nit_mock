@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_氏名緊急連絡先友人.xlsx",
+  "api_or_function_name": "/cmn/studentinformation/iu",
+  "method_or_type": "POST",
+  "description": "Updates a student's basic info, hobbies, emergency contact, and school-friends records in a single call; backs the Name/Emergency Contact/Friends maintenance screen (R211). Update-only; by design every student always has at least one row in each target table already, so there is never a 'not found' scenario on update."
+}
+

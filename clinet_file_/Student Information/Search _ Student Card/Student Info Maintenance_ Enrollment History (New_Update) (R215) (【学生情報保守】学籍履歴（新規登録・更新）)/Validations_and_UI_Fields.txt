@@ -1,0 +1,11 @@
+Validations & UI Fields
+=======================
+
+1. Date parameter must be entered in YYYYMMDD format.
+
+2. Grade parameter limited to a single positive-integer digit.
+
+3. Reason (理由) limited to 30 characters.
+
+4. New registration requires the enrollment change date and grade/enrollment-status to be provided when it represents the student's latest record.
+

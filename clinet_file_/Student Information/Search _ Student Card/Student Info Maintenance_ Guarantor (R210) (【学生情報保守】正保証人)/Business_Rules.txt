@@ -1,0 +1,11 @@
+Business Rules
+==============
+
+1. This screen only supports updating existing guarantor records; no new-record creation from this screen.
+
+2. 'Same as student address' checkbox defaults unchecked; when checked, copies the student's current address into the guarantor's address fields.
+
+3. Address field resolution priority: (1) direct entry, (2) postal code master lookup, (3) student's own address if 'same as student' checked.
+
+4. Prefecture code 98 causes the postal code display to be blank.
+

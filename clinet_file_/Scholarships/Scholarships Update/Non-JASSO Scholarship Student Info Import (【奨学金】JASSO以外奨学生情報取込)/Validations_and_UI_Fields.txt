@@ -1,0 +1,9 @@
+Validations & UI Fields
+=======================
+
+1. File checks, row item count = 20, required-field/type/length checks.
+
+2. Student ID must exist in 002_学籍番号管理MST.
+
+3. 奨学金名, 保証, 種別, 採用種別, 貸与区分, 金利, 異動FLG must each exist in their respective master/code tables.
+

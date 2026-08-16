@@ -1,28 +1,17 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import {
-  Button, Form, Select, Input, Space, Tag, Empty
+  Button, Form, Select, Input, Space, Tag, Empty, Card, Typography, Row, Col, Divider, Tooltip, Alert
 } from 'antd';
 import {
-  SearchOutlined, PrinterOutlined, ClearOutlined, FileTextOutlined
+  SearchOutlined, PrinterOutlined, ClearOutlined, FileTextOutlined, SafetyCertificateOutlined, TeamOutlined, UserOutlined
 } from '@ant-design/icons';
 import { mockDb } from '../../services/mockData';
 import { useLanguage } from '../../i18n';
 import { confirmPrint } from '../../utils/confirm';
 
 const { Option } = Select;
+const { Title, Text, Paragraph } = Typography;
 
-const cognosStyle = {
-  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Meiryo, "MS PGothic", sans-serif',
-  fontSize: 13,
-};
-
-// R224 — Club Formation Notice (団体結成届)
-// This is a read/print screen. Per the R224 legacy business spec, the
-// Representative/Responsible Officer (代表責任者) and Officer 1/2 (役員1/2)
-// are fields entered directly on the Club Master record (see
-// ClubsMaster.jsx: representativeId/officer1Id/officer2Id, etc.) — they are
-// NOT derived by scanning the member roster for a "Captain" position tag.
-// This screen renders those master-record fields directly.
 export default function ClubsFormation() {
   const { t } = useLanguage();
   const [clubOptions, setClubOptions] = useState([]);
@@ -38,11 +27,6 @@ export default function ClubsFormation() {
     loadOptions();
   }, [loadOptions]);
 
-  // Build display record for a club: the Representative-Responsible-Officer
-  // (代表責任者) and Officer 1/2 (役員1/2) come directly from the Club Master
-  // record fields per the R224 spec — NOT from scanning the member roster for
-  // a "Captain" position tag (that was a business-logic bug in an earlier
-  // version of this screen).
   const buildNotice = (club) => {
     const members = mockDb.getClubMembers().filter(m => m.clubCode === club.clubCode);
     const representative = club.representativeId
@@ -57,7 +41,6 @@ export default function ClubsFormation() {
     return { club, members, representative, officer1, officer2 };
   };
 
-  // ── Search / Display ───────────────────────────────────────────────────────
   const handleSearch = (values) => {
     let clubs = mockDb.getClubMasters();
     if (values.clubCode) {
@@ -90,12 +73,12 @@ export default function ClubsFormation() {
   const clubTypeOptions = [...new Set(clubOptions.map(c => c.clubType))];
 
   return (
-    <div style={cognosStyle}>
+    <div style={{ maxWidth: 1280, margin: '0 auto', paddingBottom: 40 }}>
       {/* ── Print stylesheet ── */}
       <style>{`
         @media print {
           .no-print { display: none !important; }
-          .notice-card { page-break-after: always; }
+          .notice-card { page-break-after: always; box-shadow: none !important; border: 1px solid #000 !important; }
           .notice-card:last-child { page-break-after: auto; }
           body { font-family: "MS PGothic", Meiryo, sans-serif; font-size: 11pt; }
         }
@@ -103,432 +86,324 @@ export default function ClubsFormation() {
 
       {/* ── Page Header ── */}
       <div
-        style={{
-          background: 'var(--color-primary)',
-          color: '#fff',
-          padding: '6px 12px',
-          marginBottom: 12,
-          fontWeight: 'bold',
-          fontSize: 14,
-        }}
-      >
-        【学内クラブ活動】Club Formation Notice (R224) — 団体結成届
-      </div>
-
-      {/* ── Search Panel ── */}
-      <div
         className="no-print"
         style={{
-          border: '1px solid var(--color-border)',
-          padding: '10px 14px',
-          marginBottom: 16,
-          background: 'var(--color-bg-container)',
+          background: 'linear-gradient(135deg, #092b00 0%, #270 50%, #389e0d 100%)',
+          color: '#fff',
+          padding: '20px 24px',
+          borderRadius: 12,
+          marginBottom: 24,
+          boxShadow: '0 8px 24px rgba(56, 158, 13, 0.25)',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: 16
         }}
       >
-        <Form form={searchForm} layout="inline" onFinish={handleSearch}>
-          <Form.Item name="clubCode" label={<span style={cognosStyle}>Club Code (クラブコード)</span>}>
-            <Select
-              allowClear
-              showSearch
-              placeholder="All clubs"
-              style={{ width: 230, ...cognosStyle }}
-              optionFilterProp="label"
-            >
-              {clubOptions.map(c => (
-                <Option key={c.clubCode} value={c.clubCode} label={`${c.clubCode} ${c.clubName}`}>
-                  {c.clubCode} — {c.clubName}
-                </Option>
-              ))}
-            </Select>
-          </Form.Item>
-          <Form.Item name="clubType" label={<span style={cognosStyle}>Type (区分)</span>}>
-            <Select allowClear style={{ width: 160, ...cognosStyle }} placeholder="All types">
-              {clubTypeOptions.map(t => (
-                <Option key={t} value={t}>{t}</Option>
-              ))}
-            </Select>
-          </Form.Item>
-          <Form.Item name="clubName" label={<span style={cognosStyle}>Club Name (クラブ名)</span>}>
-            <Input style={{ width: 160, ...cognosStyle }} placeholder="Keyword" />
-          </Form.Item>
-          <Form.Item>
-            <Space>
-              <Button
-                type="primary"
-                htmlType="submit"
-                icon={<SearchOutlined />}
-                style={{ background: '#1a50a1', borderColor: '#1a50a1', ...cognosStyle }}
-              >
-                {t('search')}
-              </Button>
-              <Button onClick={handleShowAll} style={cognosStyle}>
-                All Clubs (全クラブ)
-              </Button>
-              <Button icon={<ClearOutlined />} onClick={handleReset} style={cognosStyle}>
-                {t('reset')}
-              </Button>
-              <Button
-                icon={<PrinterOutlined />}
-                onClick={() => confirmPrint({ t, detail: t('printFormationDetail'), onOk: () => window.print() })}
-                disabled={selected.length === 0}
-                style={cognosStyle}
-              >
-                {t('print')}
-              </Button>
-            </Space>
-          </Form.Item>
-        </Form>
+        <div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
+            <Tag color="#ffffff22" style={{ color: '#fff', borderColor: 'transparent', fontWeight: 600 }}>R224</Tag>
+            <Text style={{ color: '#f6ffed', fontSize: 13 }}>{t('cf_subtitle')}</Text>
+          </div>
+          <Title level={3} style={{ color: '#fff', margin: 0, fontWeight: 700 }}>
+            <SafetyCertificateOutlined style={{ marginRight: 10 }} />
+            {t('cf_title')}
+          </Title>
+        </div>
+        <Button
+          icon={<PrinterOutlined />}
+          size="large"
+          onClick={() => confirmPrint({ t, detail: t('printFormationDetail'), onOk: () => window.print() })}
+          disabled={selected.length === 0}
+          style={{ borderRadius: 8, fontWeight: 600 }}
+        >
+          {t('print')} ({selected.length})
+        </Button>
       </div>
+
+      {/* ── Desktop Search Filter Card ── */}
+      <Card
+        className="no-print"
+        bordered={false}
+        style={{ borderRadius: 12, marginBottom: 24, boxShadow: '0 4px 16px rgba(0,0,0,0.04)' }}
+        title={<span style={{ fontWeight: 600 }}>{t('cf_filterNotices')}</span>}
+      >
+        <Form form={searchForm} layout="vertical" onFinish={handleSearch}>
+          <Row gutter={[16, 8]}>
+            <Col xs={24} sm={12} md={8}>
+              <Form.Item name="clubCode" label={t('sch_colScholarshipNo')}>
+                <Select
+                  allowClear
+                  showSearch
+                  placeholder={t('search')}
+                  optionFilterProp="label"
+                  size="large"
+                >
+                  {clubOptions.map(c => (
+                    <Option key={c.clubCode} value={c.clubCode} label={`${c.clubCode} ${c.clubName}`}>
+                      {c.clubCode} — {c.clubName}
+                    </Option>
+                  ))}
+                </Select>
+              </Form.Item>
+            </Col>
+            <Col xs={24} sm={12} md={8}>
+              <Form.Item name="clubType" label={t('sch_type')}>
+                <Select allowClear placeholder={t('search')} size="large">
+                  {clubTypeOptions.map(t => (
+                    <Option key={t} value={t}>{t}</Option>
+                  ))}
+                </Select>
+              </Form.Item>
+            </Col>
+            <Col xs={24} sm={12} md={8}>
+              <Form.Item name="clubName" label={t('sch_scholarshipName')}>
+                <Input placeholder={t('search')} size="large" allowClear />
+              </Form.Item>
+            </Col>
+          </Row>
+
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, marginTop: 8 }}>
+            <Button icon={<ClearOutlined />} onClick={handleReset} style={{ borderRadius: 6 }}>
+              {t('reset')}
+            </Button>
+            <Button onClick={handleShowAll} style={{ borderRadius: 6 }}>
+              {t('ss_all')}
+            </Button>
+            <Button
+              type="primary"
+              htmlType="submit"
+              icon={<SearchOutlined />}
+              style={{ borderRadius: 6, paddingInline: 24, fontWeight: 600, background: '#270', borderColor: '#270' }}
+            >
+              {t('search')}
+            </Button>
+          </div>
+        </Form>
+      </Card>
 
       {/* ── Notices Output ── */}
       {!searched ? (
-        <div
-          style={{
-            textAlign: 'center',
-            color: '#999',
-            padding: '48px 0',
-            border: '1px dashed #ccc',
-          }}
-        >
-          <FileTextOutlined style={{ fontSize: 32, marginBottom: 8, display: 'block' }} />
-          Select a club and click Display, or click All Clubs to view all formation notices.
-        </div>
+        <Card bordered={false} style={{ borderRadius: 12, textAlign: 'center', padding: '48px 0', background: '#fafafa' }}>
+          <FileTextOutlined style={{ fontSize: 48, color: '#b7eb8f', marginBottom: 12 }} />
+          <Title level={4} style={{ color: '#595959' }}>No Formation Notice Selected</Title>
+          <Paragraph type="secondary">
+            Select a club from the filter prompt above and click Display, or click <strong>All Clubs</strong> to render all formation certificates.
+          </Paragraph>
+        </Card>
       ) : selected.length === 0 ? (
-        <Empty description={t('noResults')} />
+        <Card bordered={false} style={{ borderRadius: 12, textAlign: 'center', padding: '48px 0' }}>
+          <Empty description={t('noResults')} />
+        </Card>
       ) : (
-        selected.map(({ club, members, representative, officer1, officer2 }) => (
-          <div
-            key={club.clubCode}
-            className="notice-card"
-            style={{
-              border: '2px solid #003580',
-              marginBottom: 24,
-              padding: 0,
-              maxWidth: 720,
-            }}
-          >
-            {/* Notice title bar */}
-            <div
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+          {selected.map(({ club, members, representative, officer1, officer2 }) => (
+            <Card
+              key={club.clubCode}
+              className="notice-card"
+              bordered={false}
               style={{
-                background: '#003580',
+                borderRadius: 12,
+                boxShadow: '0 8px 30px rgba(0,0,0,0.08)',
+                border: '2px solid #270',
+                overflow: 'hidden'
+              }}
+              bodyStyle={{ padding: 0 }}
+            >
+              {/* Notice Title Banner */}
+              <div style={{
+                background: 'linear-gradient(135deg, #092b00 0%, #270 100%)',
                 color: '#fff',
-                textAlign: 'center',
-                padding: '8px 0',
-                fontSize: 16,
-                fontWeight: 'bold',
-                letterSpacing: 2,
-              }}
-            >
-              団体結成届 — Club Formation Notice
-            </div>
-
-            {/* Issuing note */}
-            <div
-              style={{
-                textAlign: 'right',
-                padding: '6px 16px 0 16px',
-                color: '#555',
-                fontSize: 12,
-              }}
-            >
-              Established (設立日): {club.establishedDate || '—'}
-              {club.abolishedDate && (
-                <span style={{ marginLeft: 16, color: '#c00' }}>
-                  Abolished (廃部日): {club.abolishedDate}
-                </span>
-              )}
-            </div>
-
-            {/* Main notice body */}
-            <table
-              style={{
-                width: '100%',
-                borderCollapse: 'collapse',
-                fontSize: 13,
-                fontFamily: cognosStyle.fontFamily,
-                margin: '8px 0',
-              }}
-            >
-              <tbody>
-                <NoticeRow label="Club Code (クラブコード)" value={club.clubCode} />
-                <NoticeRow
-                  label="Club Name (クラブ名)"
-                  value={
-                    <span style={{ fontWeight: 'bold', fontSize: 14 }}>{club.clubName}</span>
-                  }
-                />
-                <NoticeRow
-                  label="Abbreviation (略称)"
-                  value={club.clubNameAbbr || '—'}
-                />
-                <NoticeRow
-                  label="Club Type (クラブ区分)"
-                  value={
-                    <Tag
-                      color={
-                        club.clubType?.startsWith('Sports') ? 'blue'
-                        : club.clubType?.startsWith('Culture') ? 'green'
-                        : 'default'
-                      }
-                    >
-                      {club.clubType}
-                    </Tag>
-                  }
-                />
-                <NoticeRow label="Activity Location (活動場所)" value={club.activityLocation || '—'} />
-                <NoticeRow
-                  label="Faculty Advisor (顧問)"
-                  value={
-                    <span>
-                      {club.advisorName || '—'}
-                      {club.advisorCode && (
-                        <span style={{ color: '#888', marginLeft: 8 }}>({club.advisorCode})</span>
-                      )}
-                    </span>
-                  }
-                />
-
-                {/* Divider row */}
-                <tr>
-                  <td
-                    colSpan={2}
-                    style={{
-                      background: '#d0ddf0',
-                      border: '1px solid #7f9db9',
-                      padding: '3px 10px',
-                      fontWeight: 'bold',
-                    }}
-                  >
-                    Officer Information (役員情報)
-                  </td>
-                </tr>
-
-                <NoticeRow
-                  label="Representative / Responsible Officer (代表責任者)"
-                  value={
-                    representative ? (
-                      <span>
-                        {representative.student
-                          ? `${representative.student.lastName} ${representative.student.firstName}`
-                          : 'Unknown Student'}
-                        <span style={{ color: '#888', marginLeft: 8 }}>
-                          (ID: {representative.studentId}
-                          {representative.student
-                            ? ` / ${representative.student.departmentCd} Year ${representative.student.grade}`
-                            : ''})
-                        </span>
-                      </span>
-                    ) : (
-                      <span style={{ color: '#aaa' }}>Not assigned (未登録)</span>
-                    )
-                  }
-                />
-                <NoticeRow
-                  label="Officer 1 (役員1)"
-                  value={
-                    officer1 ? (
-                      <span>
-                        {officer1.title ? `${officer1.title} — ` : ''}
-                        {officer1.student
-                          ? `${officer1.student.lastName} ${officer1.student.firstName}`
-                          : 'Unknown Student'}
-                        <span style={{ color: '#888', marginLeft: 8 }}>
-                          (ID: {officer1.studentId})
-                        </span>
-                      </span>
-                    ) : (
-                      <span style={{ color: '#aaa' }}>Not assigned (未登録)</span>
-                    )
-                  }
-                />
-                <NoticeRow
-                  label="Officer 2 (役員2)"
-                  value={
-                    officer2 ? (
-                      <span>
-                        {officer2.title ? `${officer2.title} — ` : ''}
-                        {officer2.student
-                          ? `${officer2.student.lastName} ${officer2.student.firstName}`
-                          : 'Unknown Student'}
-                        <span style={{ color: '#888', marginLeft: 8 }}>
-                          (ID: {officer2.studentId})
-                        </span>
-                      </span>
-                    ) : (
-                      <span style={{ color: '#aaa' }}>Not assigned (未登録)</span>
-                    )
-                  }
-                />
-
-                {/* Divider row */}
-                <tr>
-                  <td
-                    colSpan={2}
-                    style={{
-                      background: '#d0ddf0',
-                      border: '1px solid #7f9db9',
-                      padding: '3px 10px',
-                      fontWeight: 'bold',
-                    }}
-                  >
-                    Membership Summary (会員状況)
-                  </td>
-                </tr>
-
-                <NoticeRow
-                  label="Total Registered Members (登録会員数)"
-                  value={`${members.length} member${members.length !== 1 ? 's' : ''} (名)`}
-                />
-                <NoticeRow
-                  label="Remarks (備考)"
-                  value={club.remarks || '—'}
-                />
-              </tbody>
-            </table>
-
-            {/* Member list (compact) */}
-            {members.length > 0 && (
-              <div style={{ padding: '0 12px 12px 12px' }}>
-                <div
-                  style={{
-                    background: '#eaf0fb',
-                    border: '1px solid #b5b8c8',
-                    borderBottom: 'none',
-                    padding: '3px 8px',
-                    fontWeight: 'bold',
-                    fontSize: 12,
-                  }}
-                >
-                  Member List (会員名簿)
-                </div>
-                <table
-                  style={{
-                    width: '100%',
-                    borderCollapse: 'collapse',
-                    fontSize: 12,
-                    fontFamily: cognosStyle.fontFamily,
-                  }}
-                >
-                  <thead>
-                    <tr style={{ background: '#f0f4fc' }}>
-                      {['#', 'Student ID (学籍番号)', 'Name (氏名)', 'Dept.', 'Yr', 'Position (役職)', 'Join Date (加入日)'].map(h => (
-                        <th
-                          key={h}
-                          style={{
-                            border: '1px solid #b5b8c8',
-                            padding: '3px 7px',
-                            textAlign: 'left',
-                            fontWeight: 'bold',
-                            whiteSpace: 'nowrap',
-                          }}
-                        >
-                          {h}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {members.map((m, idx) => (
-                      <tr key={m.id} style={{ background: idx % 2 === 0 ? '#fff' : '#f8faff' }}>
-                        <td style={compactTd}>{idx + 1}</td>
-                        <td style={compactTd}>{m.studentId}</td>
-                        <td style={compactTd}>{m.studentName}</td>
-                        <td style={compactTd}>
-                          <Tag
-                            color={
-                              m.department === 'M' ? 'blue'
-                              : m.department === 'E' ? 'orange'
-                              : m.department === 'I' ? 'green'
-                              : 'default'
-                            }
-                            style={{ fontSize: 10 }}
-                          >
-                            {m.department}
-                          </Tag>
-                        </td>
-                        <td style={{ ...compactTd, textAlign: 'center' }}>{m.grade}</td>
-                        <td style={compactTd}>{m.position}</td>
-                        <td style={compactTd}>{m.joinDate || '—'}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-
-            {/* Signature block */}
-            <div
-              style={{
+                padding: '16px 24px',
                 display: 'flex',
-                justifyContent: 'flex-end',
-                gap: 32,
-                padding: '8px 24px 16px 24px',
-                borderTop: '1px solid #d0ddf0',
-                marginTop: 4,
-                color: '#555',
-                fontSize: 12,
-              }}
-            >
-              <SignBox label="Student Affairs Office (学生課)" />
-              <SignBox label="Faculty Advisor (顧問)" />
-              <SignBox label="Representative / Responsible Officer (代表責任者)" />
-            </div>
-          </div>
-        ))
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                flexWrap: 'wrap'
+              }}>
+                <div>
+                  <Title level={4} style={{ color: '#fff', margin: 0, letterSpacing: 1.5 }}>
+                    団体結成届 — Club Formation Notice
+                  </Title>
+                  <Text style={{ color: '#d9f7be', fontSize: 12 }}>
+                    Official NIT Academic Activity Registration Certificate
+                  </Text>
+                </div>
+                <div style={{ textAlign: 'right' }}>
+                  <Tag color="gold" style={{ fontSize: 13, padding: '4px 12px', borderRadius: 12, fontWeight: 600 }}>
+                    Code: {club.clubCode}
+                  </Tag>
+                </div>
+              </div>
+
+              {/* Notice Content Container */}
+              <div style={{ padding: 24 }}>
+                <Row gutter={24} style={{ marginBottom: 16 }}>
+                  <Col span={12}>
+                    <Text type="secondary" style={{ fontSize: 12 }}>Academic Year: </Text>
+                    <Text strong>{club.academicYear || '2026'}</Text>
+                  </Col>
+                  <Col span={12} style={{ textAlign: 'right' }}>
+                    <Text type="secondary" style={{ fontSize: 12 }}>Established Date (設立日): </Text>
+                    <Text strong>{club.establishedDate || '—'}</Text>
+                    {club.abolishedDate && (
+                      <Text type="danger" style={{ marginLeft: 16 }}>
+                        (Abolished: {club.abolishedDate})
+                      </Text>
+                    )}
+                  </Col>
+                </Row>
+
+                <Divider style={{ margin: '8px 0 20px 0' }} />
+
+                {/* Club Details Grid */}
+                <Row gutter={[24, 16]} style={{ marginBottom: 24 }}>
+                  <Col xs={24} sm={12}>
+                    <Card size="small" type="inner" title={<Text strong>Club Name & Type</Text>} style={{ background: '#f6ffed', borderRadius: 8, height: '100%' }}>
+                      <Title level={4} style={{ marginTop: 4, marginBottom: 8, color: '#135200' }}>{club.clubName}</Title>
+                      <Space>
+                        <Tag color="blue">{club.clubType}</Tag>
+                        {club.clubNameAbbr && <Tag color="default">Abbr: {club.clubNameAbbr}</Tag>}
+                      </Space>
+                    </Card>
+                  </Col>
+                  <Col xs={24} sm={12}>
+                    <Card size="small" type="inner" title={<Text strong>Location & Advisor</Text>} style={{ background: '#f8fafc', borderRadius: 8, height: '100%' }}>
+                      <div style={{ marginBottom: 8 }}>
+                        <Text type="secondary">Activity Location: </Text>
+                        <Text strong>{club.activityLocation || '—'}</Text>
+                      </div>
+                      <div>
+                        <Text type="secondary">Faculty Advisor (顧問): </Text>
+                        <Text strong>{club.advisorName || '—'} {club.advisorCode ? `(${club.advisorCode})` : ''}</Text>
+                      </div>
+                    </Card>
+                  </Col>
+                </Row>
+
+                {/* Officers Card */}
+                <Card size="small" type="inner" title={<Text strong><UserOutlined /> Executive Officers (役員情報)</Text>} style={{ marginBottom: 24, borderRadius: 8 }}>
+                  <Row gutter={[16, 12]}>
+                    <Col xs={24} sm={8}>
+                      <div style={{ padding: 12, background: '#e6f4ff', borderRadius: 8, border: '1px solid #91caff' }}>
+                        <Text type="secondary" style={{ fontSize: 12, display: 'block' }}>Representative Leader (代表責任者)</Text>
+                        {representative ? (
+                          <>
+                            <Text strong style={{ fontSize: 15, color: '#0958d9' }}>
+                              {representative.student ? `${representative.student.lastName} ${representative.student.firstName}` : 'Unknown Student'}
+                            </Text>
+                            <Text type="secondary" style={{ display: 'block', fontSize: 12, marginTop: 4 }}>
+                              ID: {representative.studentId}
+                            </Text>
+                          </>
+                        ) : (
+                          <Text type="secondary">Unassigned (未登録)</Text>
+                        )}
+                      </div>
+                    </Col>
+
+                    <Col xs={24} sm={8}>
+                      <div style={{ padding: 12, background: '#f8fafc', borderRadius: 8, border: '1px solid #e2e8f0' }}>
+                        <Text type="secondary" style={{ fontSize: 12, display: 'block' }}>
+                          Officer 1: {officer1?.title || '役員1'}
+                        </Text>
+                        {officer1 ? (
+                          <>
+                            <Text strong style={{ fontSize: 14 }}>
+                              {officer1.student ? `${officer1.student.lastName} ${officer1.student.firstName}` : 'Unknown Student'}
+                            </Text>
+                            <Text type="secondary" style={{ display: 'block', fontSize: 12, marginTop: 4 }}>
+                              ID: {officer1.studentId}
+                            </Text>
+                          </>
+                        ) : (
+                          <Text type="secondary">Unassigned (未登録)</Text>
+                        )}
+                      </div>
+                    </Col>
+
+                    <Col xs={24} sm={8}>
+                      <div style={{ padding: 12, background: '#f8fafc', borderRadius: 8, border: '1px solid #e2e8f0' }}>
+                        <Text type="secondary" style={{ fontSize: 12, display: 'block' }}>
+                          Officer 2: {officer2?.title || '役員2'}
+                        </Text>
+                        {officer2 ? (
+                          <>
+                            <Text strong style={{ fontSize: 14 }}>
+                              {officer2.student ? `${officer2.student.lastName} ${officer2.student.firstName}` : 'Unknown Student'}
+                            </Text>
+                            <Text type="secondary" style={{ display: 'block', fontSize: 12, marginTop: 4 }}>
+                              ID: {officer2.studentId}
+                            </Text>
+                          </>
+                        ) : (
+                          <Text type="secondary">Unassigned (未登録)</Text>
+                        )}
+                      </div>
+                    </Col>
+                  </Row>
+                </Card>
+
+                {/* Member Roster List */}
+                {members.length > 0 && (
+                  <Card size="small" type="inner" title={<Text strong><TeamOutlined /> Registered Roster ({members.length} Members)</Text>} style={{ marginBottom: 24, borderRadius: 8 }}>
+                    <div style={{ overflowX: 'auto' }}>
+                      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+                        <thead>
+                          <tr style={{ background: '#f6ffed', borderBottom: '2px solid #b7eb8f' }}>
+                            <th style={{ padding: '8px 12px', textAlign: 'left' }}>#</th>
+                            <th style={{ padding: '8px 12px', textAlign: 'left' }}>Student ID</th>
+                            <th style={{ padding: '8px 12px', textAlign: 'left' }}>Student Name</th>
+                            <th style={{ padding: '8px 12px', textAlign: 'left' }}>Dept</th>
+                            <th style={{ padding: '8px 12px', textAlign: 'center' }}>Grade</th>
+                            <th style={{ padding: '8px 12px', textAlign: 'left' }}>Position</th>
+                            <th style={{ padding: '8px 12px', textAlign: 'left' }}>Join Date</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {members.map((m, idx) => (
+                            <tr key={m.id} style={{ borderBottom: '1px solid #f0f0f0', background: idx % 2 === 0 ? '#fff' : '#fafafa' }}>
+                              <td style={{ padding: '8px 12px' }}>{idx + 1}</td>
+                              <td style={{ padding: '8px 12px', fontWeight: 600, color: '#1677ff' }}>{m.studentId}</td>
+                              <td style={{ padding: '8px 12px', fontWeight: 600 }}>{m.studentName}</td>
+                              <td style={{ padding: '8px 12px' }}><Tag color="blue">{m.department}</Tag></td>
+                              <td style={{ padding: '8px 12px', textAlign: 'center' }}>{m.grade}</td>
+                              <td style={{ padding: '8px 12px' }}>{m.position}</td>
+                              <td style={{ padding: '8px 12px' }}>{m.joinDate || '—'}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </Card>
+                )}
+
+                {/* Formal Approval Seals */}
+                <div style={{
+                  display: 'flex',
+                  justifyContent: 'flex-end',
+                  gap: 32,
+                  paddingTop: 16,
+                  borderTop: '1px solid #f0f0f0'
+                }}>
+                  <div style={{ textAlign: 'center' }}>
+                    <div style={{ width: 110, height: 50, border: '2px dashed #b7eb8f', borderRadius: 8, margin: '0 auto 6px auto' }} />
+                    <Text type="secondary" style={{ fontSize: 11 }}>Student Affairs Office</Text>
+                  </div>
+                  <div style={{ textAlign: 'center' }}>
+                    <div style={{ width: 110, height: 50, border: '2px dashed #b7eb8f', borderRadius: 8, margin: '0 auto 6px auto' }} />
+                    <Text type="secondary" style={{ fontSize: 11 }}>Faculty Advisor</Text>
+                  </div>
+                  <div style={{ textAlign: 'center' }}>
+                    <div style={{ width: 110, height: 50, border: '2px dashed #b7eb8f', borderRadius: 8, margin: '0 auto 6px auto' }} />
+                    <Text type="secondary" style={{ fontSize: 11 }}>Representative Leader</Text>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          ))}
+        </div>
       )}
     </div>
   );
 }
-
-// ── Helpers ────────────────────────────────────────────────────────────────
-
-function NoticeRow({ label, value }) {
-  return (
-    <tr>
-      <td
-        style={{
-          background: '#f0f4fc',
-          border: '1px solid #b5b8c8',
-          padding: '4px 10px',
-          fontWeight: 'bold',
-          width: '35%',
-          whiteSpace: 'nowrap',
-          verticalAlign: 'top',
-        }}
-      >
-        {label}
-      </td>
-      <td
-        style={{
-          border: '1px solid #b5b8c8',
-          padding: '4px 10px',
-          verticalAlign: 'top',
-        }}
-      >
-        {value}
-      </td>
-    </tr>
-  );
-}
-
-function SignBox({ label }) {
-  return (
-    <div style={{ textAlign: 'center' }}>
-      <div
-        style={{
-          width: 120,
-          height: 48,
-          border: '1px solid #aaa',
-          marginBottom: 4,
-        }}
-      />
-      <div style={{ fontSize: 11 }}>{label}</div>
-    </div>
-  );
-}
-
-const compactTd = {
-  border: '1px solid #b5b8c8',
-  padding: '3px 7px',
-  whiteSpace: 'nowrap',
-};

@@ -1,0 +1,15 @@
+Business Rules
+==============
+
+1. 入学区分 (admission type) derived from 学生分類CD: values 4 and 5 map to '開始' (start), others map to '入学' (admission).
+
+2. 出身校都道府県CD derived from the first 2 characters of high-school code (高校CD).
+
+3. For graduate-origin records, 卒業年月 reformatted from a 'yyyy'+'mm' concatenation into 'yyyy-mm-dd' with day '01'.
+
+4. Only non-withdrawn applicants (入学辞退F IS NOT NULL / filtered) matching P_学生分類CD are processed.
+
+5. Updater (更新者) set to the batch process name (w_処理名), changed from prior 'auto' logic per change history.
+
+6. Change history: added P_FROM日付/P_TO日付 args to the procedure overview; adjusted logic to match current spec per confirmation SG-00055.
+

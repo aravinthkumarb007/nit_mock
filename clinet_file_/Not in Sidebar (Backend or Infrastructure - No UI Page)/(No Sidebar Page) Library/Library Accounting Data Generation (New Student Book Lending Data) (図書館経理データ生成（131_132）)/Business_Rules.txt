@@ -1,0 +1,11 @@
+Business Rules
+==============
+
+1. 131 and 132 both populate the same target table and both begin by deleting existing rows.
+
+2. Both compute student number the same way and derive contact/address from guarantor data.
+
+3. 131 processes the full new-student population as the primary/base run.
+
+4. 132 is a supplementary/incremental run restricted to a specific classification and update-date window.
+

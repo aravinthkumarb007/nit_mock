@@ -1,0 +1,5 @@
+Shared Dependencies
+===================
+
+1. Cognos_設計書_【別紙】NODE連携資料.xlsx (System Common module — referenced for Node.js integration mechanism details)
+

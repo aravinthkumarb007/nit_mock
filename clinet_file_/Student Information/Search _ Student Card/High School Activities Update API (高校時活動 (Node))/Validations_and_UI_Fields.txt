@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. Club type limited to 10 characters, in/out-of-school classification to 4 characters, club/organization name to 20 characters, remarks to 36 characters, homeroom teacher name to 40 characters, update date in YYYYMMDD format.
+

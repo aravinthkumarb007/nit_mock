@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. Certificate type code limited to 1 character, issue fiscal year to 2 characters, issue number to a 9-digit integer, student category to a 4-digit integer, student ID to 10 characters.
+

@@ -1,0 +1,9 @@
+Business Rules
+==============
+
+1. 学籍番号 built as '20' + last 6 digits of 院学籍番号.
+
+2. 卒業(見込)年月日 formatted to 'yyyymm' for 卒業年月.
+
+3. Registration timestamp set via fnc_JST日時.
+

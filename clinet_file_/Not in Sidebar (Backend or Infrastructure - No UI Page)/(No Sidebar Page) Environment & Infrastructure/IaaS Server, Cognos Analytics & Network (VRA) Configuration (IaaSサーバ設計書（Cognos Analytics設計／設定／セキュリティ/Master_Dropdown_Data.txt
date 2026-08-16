@@ -1,0 +1,7 @@
+Master / Dropdown Data
+======================
+
+1. Cognos user/role assignments by department
+
+2. VRA firewall address groups: IBM-CLOUD-PRIVATE, DB2-ON-CLOUD, CLOUD-FOUNDRY
+

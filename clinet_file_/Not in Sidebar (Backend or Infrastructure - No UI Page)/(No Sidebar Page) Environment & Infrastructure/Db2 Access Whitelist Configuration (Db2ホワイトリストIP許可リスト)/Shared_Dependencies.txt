@@ -1,0 +1,7 @@
+Shared Dependencies
+===================
+
+1. Whitelists access to the same Db2 on Cloud instance used by the IaaS Server & Cognos Analytics configuration.
+
+2. Underpins connectivity for all application modules connecting to the shared Db2 database.
+

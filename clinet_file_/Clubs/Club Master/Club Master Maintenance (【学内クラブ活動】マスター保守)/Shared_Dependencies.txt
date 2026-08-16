@@ -1,0 +1,7 @@
+Shared Dependencies
+===================
+
+1. 002_学籍基本情報MST used for name resolution, shared with other club screens
+
+2. Feeds into / is a source for Club Member Roster screen navigation
+

@@ -1,0 +1,45 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Cognos/R27_Cognos_設計書_【学修支援】受付票（登録、編集画面）.xlsx",
+  "procedure_or_object_name": "R27 report queries",
+  "schema": "学修支援センター",
+  "tables": [
+    "008_学修支援受付票",
+    "002_学籍番号管理MST",
+    "002_学籍基本情報MST",
+    "024_学籍基本情報",
+    "TBL_学科",
+    "入学資格状況MST",
+    "008_TBL_用件項目",
+    "008_対応者"
+  ],
+  "key_columns": [
+    "表示学籍番号",
+    "年度",
+    "受付日",
+    "開始時間",
+    "学生分類CD",
+    "学籍番号"
+  ],
+  "description": "Supports registration of new reception slips and update/deletion of existing ones."
+}
+
+2. {
+  "file": "01_基本設計/Node/Node_設計書_学修支援センター受付票.xlsx",
+  "procedure_or_object_name": "DB mapping for reception slip insert/update",
+  "schema": "008 schema (implied)",
+  "tables": [
+    "008_学修支援受付票"
+  ],
+  "key_columns": [
+    "年度",
+    "受付日",
+    "開始時間",
+    "学生分類CD",
+    "学籍番号"
+  ],
+  "description": "Maps API request fields to insert/update columns of the reception slip table."
+}
+

@@ -1,0 +1,17 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_留学生.xlsx",
+  "api_or_function_name": "/internationalStudent/i",
+  "method_or_type": "POST",
+  "description": "Registers a new international student residence record; backs R240."
+}
+
+2. {
+  "file": "01_基本設計/Node/Node_設計書_留学生.xlsx",
+  "api_or_function_name": "/internationalStudent/u",
+  "method_or_type": "POST",
+  "description": "Updates an existing international student residence record, with student category/ID as the (non-updatable) key; backs R239."
+}
+

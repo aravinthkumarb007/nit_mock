@@ -1,0 +1,11 @@
+Validations & UI Fields
+=======================
+
+1. 郵便番号: optional, max 8 chars.
+
+2. 区群市: max 16 chars; 町村字: max 30 chars; 番地: max 20 chars; TEL/TEL2: max 15 chars.
+
+3. 住居区分 restricted to: blank/自宅(home)/ﾏﾝｼｮﾝ(condo)/ｱﾊﾟｰﾄ(apartment)/親戚(relative's)/貸家(rented house).
+
+4. Error/blank-input message displayed if validation errors exist or no fields were entered on save.
+

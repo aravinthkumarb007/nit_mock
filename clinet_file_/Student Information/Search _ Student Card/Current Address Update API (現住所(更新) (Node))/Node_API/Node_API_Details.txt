@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_現住所(更新).xlsx",
+  "api_or_function_name": "/sss/studentsaddressmaintnance/u",
+  "method_or_type": "POST",
+  "description": "Updates the enrolled student's own current address; backs the Current Address maintenance screen (R209)."
+}
+

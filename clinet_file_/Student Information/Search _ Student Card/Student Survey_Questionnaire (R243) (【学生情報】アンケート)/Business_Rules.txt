@@ -1,0 +1,7 @@
+Business Rules
+==============
+
+1. Multi-select answer fields containing ';' as a separator are rendered on separate lines.
+
+2. A print button and an embedded PDF viewer (via iframe pointing to a stored PDF) are provided in addition to the on-screen tabular display.
+

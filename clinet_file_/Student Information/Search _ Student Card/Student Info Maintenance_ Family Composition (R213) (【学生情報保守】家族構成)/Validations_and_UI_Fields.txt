@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. Family member name limited to 16 characters, relationship to 6 characters, occupation/school to 10 characters.
+

@@ -1,0 +1,13 @@
+Business Rules
+==============
+
+1. Qualification records are extracted by unpivoting the eight horizontally-stored 資格内容1~8 / 取得年1~8 columns in 010_T_合格者調査票 into vertical rows via UNION, one row per non-null qualification.
+
+2. Before inserting qualifications, the procedure checks for duplicate (学生分類CD, 学籍番号, 資格内容) combinations already in 002_資格免許MST and logs an error listing the duplicate keys and count, without failing the whole batch.
+
+3. Hobby/talent text (趣味特技) is appended to the existing value (comma-separated) rather than replaced, and truncated to a maximum of 150 characters.
+
+4. High school homeroom teacher (高校担任) registration explicitly excludes returning students (元在籍), unlike other MST② sub-processes.
+
+5. Family composition, high school activity, and qualification MST inserts distinguish between returning students (using DB学生分類CD/DB学籍番号 when 入学辞退F is not null) and newly admitted students (using 学生分類CD/学籍番号 when the DB columns are null).
+

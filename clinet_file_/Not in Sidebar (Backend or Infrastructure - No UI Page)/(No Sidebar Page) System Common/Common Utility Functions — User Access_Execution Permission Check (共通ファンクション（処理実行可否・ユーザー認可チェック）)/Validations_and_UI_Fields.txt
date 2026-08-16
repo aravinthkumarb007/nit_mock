@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. Presence/registration check of email address against the NITAS user master.
+

@@ -1,0 +1,9 @@
+Business Rules
+==============
+
+1. Lists clinic visit/usage records filterable by fiscal year, year-month, exact date, disease classification, disease name, and student ID.
+
+2. Sortable by date, student ID, name (kana), or disease name.
+
+3. 'Add' button drill-throughs to Clinic Usage registration screen (R21).
+

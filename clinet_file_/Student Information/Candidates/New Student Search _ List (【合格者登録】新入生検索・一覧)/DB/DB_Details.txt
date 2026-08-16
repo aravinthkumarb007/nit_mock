@@ -1,0 +1,26 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Cognos/R205_Cognos_設計書_【合格者登録】新入生検索・一覧.xlsx",
+  "procedure_or_object_name": "N/A (Cognos search/list report)",
+  "schema": "CARATDATA / NITAS DATA MODEL",
+  "tables": [
+    "010_T_合格者調査票",
+    "010_T_学生現住所友人高校担任",
+    "002_学籍番号管理MST",
+    "002_学籍基本情報MST",
+    "001_TBL_学科",
+    "001_学生分類CD"
+  ],
+  "key_columns": [
+    "学籍番号",
+    "表示学籍番号",
+    "学生分類CD",
+    "学科CD",
+    "年度",
+    "入学時期"
+  ],
+  "description": "Search/list report (R205) of new students (applicants who already have a student ID assigned), used as an entry point to the address/homeroom-teacher/friend maintenance screen (R206)."
+}
+

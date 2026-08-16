@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Cognos/R220_Cognos_設計書_【学生情報集計】都道府県別集計.xlsx",
+  "api_or_function_name": "R220 【学生情報集計】都道府県別集計 (Cognos report, report group: システム部/学生支援課)",
+  "method_or_type": "Cognos report (Excel output, on-demand)",
+  "description": "Cross-tabulation report counting enrolled undergraduate students (学生分類CD=1) by guarantor's home prefecture (rows) against department/grade (columns), broken out further by male/female counts."
+}
+

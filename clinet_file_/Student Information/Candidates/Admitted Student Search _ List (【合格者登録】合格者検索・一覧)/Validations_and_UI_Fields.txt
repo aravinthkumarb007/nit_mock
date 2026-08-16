@@ -1,0 +1,7 @@
+Validations & UI Fields
+=======================
+
+1. Free-text searches on 氏名姓(ｶﾅ)/氏名名(ｶﾅ) (kana surname/given name), 受験番号 (exam number), 処理区分, データ処理 use LIKE/contains matching.
+
+2. Department/major dropdown values are sourced conditionally: 010_TBL_受験番号受験学科 for undergraduate (学生分類CD=1), 001_TBL_学科 for others.
+

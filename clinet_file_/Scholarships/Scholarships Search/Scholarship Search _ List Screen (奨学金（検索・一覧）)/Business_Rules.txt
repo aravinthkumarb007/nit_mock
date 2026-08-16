@@ -1,0 +1,17 @@
+Business Rules
+==============
+
+1. Report ID R228, used by 学生支援課 (Student Support Section) to search for students receiving scholarships.
+
+2. Search results lead to List/Update screen, tack seal (address label) PDFs, or Excel export.
+
+3. Search prompts include: student classification, department (dependent on classification), grade (multi-select checkbox), student ID (multiple, comma-separated), scholarship name (fuzzy search), benefit support category, enrollment status (enrolled only / non-enrolled, default enrolled), remarks (show only international students / exclude international students), type, period (year-month range), international-student flag, and transfer/change flag display with exclusion option.
+
+4. Buttons: Search (shows result count, navigates to search-result page), Excel Export, 正保証人タックシール (guarantor address label), 学生現住所タックシール (student current address label), 学生氏名タックシール (student name label), 連名シール (joint-name label), 一覧・更新 (List/Update - opens Update screen in a new tab).
+
+5. 0-result case displays '0件' message.
+
+6. Params for downstream Node.js query are generated as a JSON string (params drillthrough) passed to the Update screen.
+
+7. Legacy Access equivalent (Carat_奨学金.accdb) main menu had buttons for: 奨学金情報保守 (scholarship info maintenance, restricted to 学生分類CD=1), JASSO奨学生情報取込, 奨学金重複貸与者FLG付 query execution, and unused 育英会用成績読込/一覧表印刷 buttons.
+

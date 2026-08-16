@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. 学籍番号 (student ID) filter uses 'contains' matching.
+

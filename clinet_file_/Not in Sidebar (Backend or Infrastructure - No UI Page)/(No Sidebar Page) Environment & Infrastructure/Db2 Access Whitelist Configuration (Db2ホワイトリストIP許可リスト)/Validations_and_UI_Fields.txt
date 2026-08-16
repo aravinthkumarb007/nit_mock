@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. Procedure requires explicit start declaration and start notification steps before whitelist changes.
+

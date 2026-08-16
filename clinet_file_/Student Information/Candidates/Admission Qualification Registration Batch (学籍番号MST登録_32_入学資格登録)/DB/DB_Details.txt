@@ -1,0 +1,24 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Db2/DB2_設計書_3_学籍番号MST登録_32_入学資格登録.xlsx",
+  "procedure_or_object_name": "bt_32 入学資格登録",
+  "schema": "CARATDATA",
+  "tables": [
+    "010_T_合格者調査票",
+    "010_T_手続台帳",
+    "010_T_大学院合格者調査票出身校",
+    "002_入学資格状況MST",
+    "010_TBL_受験番号入学区分",
+    "001_都道府県コード"
+  ],
+  "key_columns": [
+    "学生分類CD",
+    "学籍番号",
+    "入学年月日",
+    "出身校都道府県CD"
+  ],
+  "description": "Batch procedure that builds 002_入学資格状況MST (admission qualification status master) from 010_T_合格者調査票 and 010_T_手続台帳 for undergraduates, and from 010_T_合格者調査票 and 010_T_大学院合格者調査票出身校 for doctoral/masters/credit-auditing/research/international-preparatory students."
+}
+

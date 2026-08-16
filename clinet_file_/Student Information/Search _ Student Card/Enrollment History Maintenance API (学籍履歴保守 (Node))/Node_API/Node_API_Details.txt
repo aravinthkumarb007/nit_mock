@@ -1,0 +1,24 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_学籍履歴保守.xlsx",
+  "api_or_function_name": "/mng/academicbackground/i",
+  "method_or_type": "POST",
+  "description": "Registers a new enrollment history record into 002_学籍MST and 002_学籍番号管理MST for a student, given student category, student ID, date, enrollment category code, grade, enrollment flag, reason, and alive/deceased status."
+}
+
+2. {
+  "file": "01_基本設計/Node/Node_設計書_学籍履歴保守.xlsx",
+  "api_or_function_name": "/mng/academicbackground/ud",
+  "method_or_type": "POST",
+  "description": "Updates or deletes (via a 削除 flag: 0=update, 1=delete, delete flag itself not persisted) an existing enrollment history record, keyed by student category, student ID, date, and enrollment category code."
+}
+
+3. {
+  "file": "01_基本設計/Node/Node_設計書_学籍履歴保守.xlsx",
+  "api_or_function_name": "/mng/academicbackground/d",
+  "method_or_type": "POST",
+  "description": "Deletes an enrollment history record (grade and reason supplied for logging/reference) keyed by student category, student ID, date, and enrollment category, used from the system-admin enrollment history maintenance list screen."
+}
+

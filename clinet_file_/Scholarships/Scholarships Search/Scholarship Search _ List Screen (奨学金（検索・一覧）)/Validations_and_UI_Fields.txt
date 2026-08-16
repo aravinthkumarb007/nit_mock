@@ -1,0 +1,19 @@
+Validations & UI Fields
+=======================
+
+1. Filter requires 最新フラグ = 1.
+
+2. 奨学金№ (scholarship number) IS NOT NULL required.
+
+3. Department search matches selected code; grade matches selected value(s).
+
+4. Scholarship name exact match on selected value.
+
+5. International student flag: shows if PRM_留学F=1 and 留学生F=1, OR PRM_留学F=0 and 留学生F is NULL.
+
+6. Transfer flag (異動FLG) filter: shows if 1 is in the selected multi-value param and 異動FLG is null, OR 0 is in the param.
+
+7. Enrollment status (学籍区分) filter must equal selected parameter.
+
+8. Admission date must be within department's start/end date range (入学年月日 >= 学科開始日 and <= 学科終了日).
+

@@ -1,0 +1,7 @@
+Shared Dependencies
+===================
+
+1. 001_TCD_学校住所 table shared with New Registration variant and referenced by R231, R232/233, R235
+
+2. Shares source Excel file and Node API definitions with the New Registration screen
+

@@ -1,0 +1,23 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Db2/DB2_設計書_12_GAKUENデータ抽出_122_大学院等入学者情報出力.xlsx",
+  "procedure_or_object_name": "bt_122_大学院等入学者情報出力",
+  "schema": "CARATDATA",
+  "tables": [
+    "002_学籍番号管理MST",
+    "002_学籍基本情報MST",
+    "002_入学資格状況MST",
+    "011_GAKUENエクスポート_大学院生等"
+  ],
+  "key_columns": [
+    "学生分類CD",
+    "学籍番号",
+    "在籍F",
+    "学年",
+    "入学年月日"
+  ],
+  "description": "Batch procedure that deletes prior GAKUEN export data for graduate/other student classifications and regenerates the '011_GAKUENエクスポート_大学院生等' export data by joining student ID and basic enrollment master tables, filtered by classification codes passed as parameters."
+}
+

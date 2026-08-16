@@ -1,0 +1,7 @@
+Shared Dependencies
+===================
+
+1. 011_WT_LCSecID work table shared/truncated by each of the four sub-batches
+
+2. Common log table capturing start/end/SQL-execution events across all sub-batches
+

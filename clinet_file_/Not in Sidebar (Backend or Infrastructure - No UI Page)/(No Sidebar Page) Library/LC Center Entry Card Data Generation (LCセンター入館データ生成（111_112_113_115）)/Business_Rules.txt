@@ -1,0 +1,13 @@
+Business Rules
+==============
+
+1. All four sub-batches share the pattern: truncate work table 011_WT_LCSecID, then INSERT the applicable population's records for the library entry-gate card system.
+
+2. Each batch requires a valid email parameter matching a NITAS user.
+
+3. Person ID always built as 2-digit zero-padded student classification concatenated with student ID.
+
+4. 112 computes a dynamic card validity end date based on classification-specific month offsets and excludes declined admissions.
+
+5. 115 filters by card reissue reason rather than by student classification.
+

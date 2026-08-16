@@ -1,0 +1,9 @@
+Validations & UI Fields
+=======================
+
+1. Caller email address (part before '@') must exist in 000_NITAS_ユーザー; otherwise processing terminates.
+
+2. FROM date and TO date parameters must be valid dates with FROM <= TO; invalid values abort the batch.
+
+3. For graduate registration, if the email check fails, only start/end log entries are written and the batch ends abnormally.
+

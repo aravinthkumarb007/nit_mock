@@ -1,0 +1,7 @@
+Master / Dropdown Data
+======================
+
+1. 002_学内ｸﾗﾌﾞMST (Campus Club Master)
+
+2. 002_学籍基本情報MST (Student Basic Information Master)
+

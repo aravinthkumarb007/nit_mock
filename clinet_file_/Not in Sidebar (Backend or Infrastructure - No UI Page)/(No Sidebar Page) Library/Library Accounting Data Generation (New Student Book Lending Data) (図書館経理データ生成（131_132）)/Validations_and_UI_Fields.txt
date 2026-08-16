@@ -1,0 +1,9 @@
+Validations & UI Fields
+=======================
+
+1. Email parameter required and validated.
+
+2. 132: classification parameter required, value 0 treated as error.
+
+3. 132: update-date parameter validated as proper date format.
+

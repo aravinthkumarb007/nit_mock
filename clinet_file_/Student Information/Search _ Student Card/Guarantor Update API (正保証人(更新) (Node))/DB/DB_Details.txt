@@ -1,0 +1,17 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_正保証人(更新).xlsx",
+  "procedure_or_object_name": "DB mapping for /sss/positiveguarantor/u",
+  "schema": "N/A (Node/DB2 mapping)",
+  "tables": [
+    "002_正保証人MST"
+  ],
+  "key_columns": [
+    "学生分類CD",
+    "学籍番号"
+  ],
+  "description": "Node-to-DB2 mapping updating a student's guarantor record (name, birthdate, relationship, sex, address, phone numbers, occupation, employer info) in 002_正保証人MST, keyed by student category and student ID."
+}
+

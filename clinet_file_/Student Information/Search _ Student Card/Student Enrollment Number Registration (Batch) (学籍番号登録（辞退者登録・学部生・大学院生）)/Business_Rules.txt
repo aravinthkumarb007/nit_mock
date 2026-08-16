@@ -1,0 +1,13 @@
+Business Rules
+==============
+
+1. Withdrawing applicants (009_入学辞退者) are marked/updated in the admission survey table rather than deleted.
+
+2. Student ID (学籍番号) is derived from the displayed student ID by prefixing '20' and taking the trailing 6 digits; student category code (学生分類CD) comes from its leading character.
+
+3. Undergraduate registration is split across two batches (23/24) each fed by a distinct input table, but sharing identical transformation logic.
+
+4. Graduate student registration sources the origin school data from a dedicated graduate admission survey/origin-school table and restricts processing to the configured admission year and term.
+
+5. Duplicate student ID/category combinations already present in 010_T_学籍番号変換DAT are not re-inserted.
+

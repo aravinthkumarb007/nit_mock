@@ -1,0 +1,19 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Db2/DB2_設計書_bt_009_合格者登録バッチログ出力.xlsx",
+  "procedure_or_object_name": "bt_009_合格者登録バッチログ",
+  "schema": "CARATDATA",
+  "tables": [
+    "009_合格者調査票バッチログ"
+  ],
+  "key_columns": [
+    "処理日時分秒",
+    "処理名",
+    "タスク番号",
+    "対象テーブル名"
+  ],
+  "description": "Shared logging procedure invoked by all Admissions batch procedures (start/end/SQL-execution events) to insert log rows into the batch log table 009_合格者調査票バッチログ; the caller controls which fields are populated depending on log type (① start, ② end, ③ SQL execution)."
+}
+

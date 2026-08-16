@@ -1,0 +1,11 @@
+Business Rules
+==============
+
+1. Default checkbox '在籍者以外' is OFF, showing only currently enrolled students.
+
+2. Default checkbox '対応歴有り' is OFF; when ON, joins to 008_学生相談履歴 and shows only students with history.
+
+3. Response date shows the maximum (latest) date per student when multiple history records exist.
+
+4. A drillthrough passes student number and classification to navigate to the R24 screen.
+

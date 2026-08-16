@@ -1,0 +1,7 @@
+Validations & UI Fields
+=======================
+
+1. Caller email must exist in 000_NITAS_ユーザー.
+
+2. FROM/TO date parameters accepted (validation details not further specified beyond standard usage).
+

@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Cognos/R215_Cognos_設計書_【学生情報保守】学籍履歴（新規登録・更新）.xlsx",
+  "api_or_function_name": "R215 【学生情報保守】学籍履歴（新規登録・更新） (Cognos report → Node API: /mng/academicbackground/i, /mng/academicbackground/ud, /mng/academicbackground/d)",
+  "method_or_type": "Cognos register/update/delete-flow report submitting to Node POST endpoints",
+  "description": "Screen (navigated from the Name/Emergency Contact/Friends screen) for viewing, adding, updating, and deleting a student's enrollment history (year/month/day, enrollment category, grade, reason), with a delete checkbox on the confirmation screen. Also provides an enrollment-history print view accessible from the Student Card via a dedicated button, and allows updating the 生死区分 (alive/deceased) flag on the underlying basic info master."
+}
+

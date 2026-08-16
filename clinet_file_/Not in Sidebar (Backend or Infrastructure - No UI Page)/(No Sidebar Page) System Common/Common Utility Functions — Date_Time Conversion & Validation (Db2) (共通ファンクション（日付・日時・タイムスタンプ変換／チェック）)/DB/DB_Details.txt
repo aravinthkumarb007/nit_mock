@@ -1,0 +1,59 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Db2/DB2_設計書_fnc_JST_TIMESTAMP.xlsx",
+  "procedure_or_object_name": "fnc_JST_TIMESTAMP",
+  "schema": "CARATDATA",
+  "tables": [
+    "SYSIBM.SYSDUMMY1"
+  ],
+  "key_columns": [],
+  "description": "No input arguments; returns JST timestamp string by adding 9 hours to UTC now()."
+}
+
+2. {
+  "file": "01_基本設計/Db2/DB2_設計書_fnc_JST日付.xlsx",
+  "procedure_or_object_name": "fnc_JST日付",
+  "schema": "CARATDATA",
+  "tables": [
+    "SYSIBM.SYSDUMMY1"
+  ],
+  "key_columns": [],
+  "description": "No input arguments; returns JST date string using FROM_UTC_TIMESTAMP conversion."
+}
+
+3. {
+  "file": "01_基本設計/Db2/DB2_設計書_fnc_JST日時.xlsx",
+  "procedure_or_object_name": "fnc_JST日時",
+  "schema": "CARATDATA",
+  "tables": [
+    "SYSIBM.SYSDUMMY1"
+  ],
+  "key_columns": [],
+  "description": "No input arguments; returns JST datetime string using FROM_UTC_TIMESTAMP conversion."
+}
+
+4. {
+  "file": "01_基本設計/Db2/DB2_設計書_fnc_パラメータ処理日チェック.xlsx",
+  "procedure_or_object_name": "fnc_パラメータ処理日チェック",
+  "schema": "CARATDATA",
+  "tables": [],
+  "key_columns": [
+    "p_処理日"
+  ],
+  "description": "Validates that the input date is not NULL and is a valid calendar date; returns boolean."
+}
+
+5. {
+  "file": "01_基本設計/Db2/DB2_設計書_fnc_パラメータ日付チェック.xlsx",
+  "procedure_or_object_name": "fnc_パラメータ日付チェック",
+  "schema": "CARATDATA",
+  "tables": [],
+  "key_columns": [
+    "p_FROM日付",
+    "p_TO日付"
+  ],
+  "description": "Validates both dates are not NULL, valid calendar dates, and FROM <= TO; returns boolean."
+}
+

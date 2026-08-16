@@ -1,0 +1,14 @@
+Database Details
+================
+
+1. {
+  "file": "02_詳細設計/Node/Node_設計書_アプリ詳細設計.xlsx",
+  "procedure_or_object_name": "config/*.json per-table interface definition files",
+  "schema": "CARATDATA (implied)",
+  "tables": [
+    "One JSON config file per updatable table across all modules"
+  ],
+  "key_columns": [],
+  "description": "Each config JSON specifies table name, schema, input/update columns, key columns, DB2 data type, and validation spec; consumed by routes/*.js to validate and build update SQL."
+}
+

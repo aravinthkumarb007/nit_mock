@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_新入生学生現住所友人保守.xlsx",
+  "api_or_function_name": "/mng/newstudentadressfriendmanagment/u",
+  "method_or_type": "POST",
+  "description": "Updates new-student current address, school friends, and homeroom teacher info in the pre-registration staging table 010_T_学生現住所友人高校担任, keyed by student category and student ID."
+}
+

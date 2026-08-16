@@ -1,0 +1,78 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Db2/DB2_設計書_4_学籍異動_41_学期末学籍異動１.xlsx",
+  "procedure_or_object_name": "bt_41_学期末学籍異動１ / bt_41_学籍異動_１",
+  "schema": "CARATDATA",
+  "tables": [
+    "009_学籍異動_大学院",
+    "010_T_学期末学籍異動",
+    "002_学籍基本情報MST",
+    "010_TBL_合格者調査票_処理年度設定"
+  ],
+  "key_columns": [
+    "学生分類CD",
+    "学籍番号",
+    "異動年月日",
+    "異動CD",
+    "異動種別"
+  ],
+  "description": "Inserts end-of-term enrollment change records into 010_T_学期末学籍異動 from the 009_学籍異動_大学院 input, restricted to a specified change type (異動種別: one of 開始/休学/再入学/修了/終了/除籍/進級/早期修了/早期進学/卒業/退学/退学処分/中断/入学/入学辞退/半期修了/半期進学/復学/編入学/満期退学/留年), date range, and up to 3 target student category codes."
+}
+
+2. {
+  "file": "01_基本設計/Db2/DB2_設計書_4_学籍異動_42_在籍者科目等履修生研究生特別聴講生異動.xlsx",
+  "procedure_or_object_name": "bt_42_在籍者科目等履修生研究生特別聴講生異動",
+  "schema": "CARATDATA",
+  "tables": [
+    "002_学籍番号管理MST",
+    "010_T_学期末学籍異動",
+    "002_学籍基本情報MST",
+    "010_TBL_合格者調査票_処理年度設定"
+  ],
+  "key_columns": [
+    "学生分類CD",
+    "学籍番号",
+    "学生証有効期限",
+    "在籍F"
+  ],
+  "description": "Registers automatic '終了' (end) enrollment-change records in 010_T_学期末学籍異動 for enrolled auditing/research/special-auditing students (category codes 4, 5, 7) whose student ID card expiry date has passed the fiscal year end date."
+}
+
+3. {
+  "file": "01_基本設計/Db2/DB2_設計書_4_学籍異動_43_大学院学籍異動.xlsx",
+  "procedure_or_object_name": "bt_43_大学院学籍異動",
+  "schema": "CARATDATA",
+  "tables": [
+    "009_学籍異動_大学院",
+    "002_学籍番号管理MST",
+    "002_学籍基本情報MST",
+    "010_T_学期末学籍異動",
+    "010_TBL_合格者調査票_処理年度設定"
+  ],
+  "key_columns": [
+    "学生分類CD",
+    "学籍番号",
+    "異動年月日",
+    "異動種別"
+  ],
+  "description": "Registers either graduate student '進級' (grade advancement) from 009_学籍異動_大学院 or '修了' (completion) for expired international students, depending on the 異動種別 parameter ('修了' or '進級'); writes into 010_T_学期末学籍異動."
+}
+
+4. {
+  "file": "01_基本設計/Db2/DB2_設計書_4_学籍異動_44_学籍異動_留年.xlsx",
+  "procedure_or_object_name": "bt_44_学期末学籍異動_留年",
+  "schema": "CARATDATA",
+  "tables": [
+    "010_T_学期末学籍異動",
+    "002_学籍番号管理MST"
+  ],
+  "key_columns": [
+    "学生分類CD",
+    "学籍番号",
+    "異動種別"
+  ],
+  "description": "Updates existing 010_T_学期末学籍異動 records whose 異動種別 is '進級' (advancement) to '留年' (grade repetition) for the specified student category codes, for students who did not actually advance."
+}
+

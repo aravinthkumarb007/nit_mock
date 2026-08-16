@@ -1,0 +1,8 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Cognos/Cognos_設計書_モデル設計書.xlsx",
+  "description": "Parameter map NODEjs_URL supplies environment-specific Node.js base URLs for production (CARATDATA) and test (TEST_CARAT) schemas."
+}
+

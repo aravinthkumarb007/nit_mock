@@ -1,0 +1,9 @@
+Business Rules
+==============
+
+1. When print mode = student current address, only students whose current-address prefecture code is below 98 are shown; when print mode = guarantor or joint address, the same restriction applies to guarantor prefecture code; when print mode = student name only, no prefecture restriction applies.
+
+2. Sort order can be by displayed student ID, by student-category/department/grade/student-ID, or by postal code (using guarantor postal code when print mode is guarantor/joint).
+
+3. When entering from the scholarship flow, additional scholarship-specific filters (scholarship name, benefit category, remarks, type, period, international-student flag, transfer flag) become active.
+

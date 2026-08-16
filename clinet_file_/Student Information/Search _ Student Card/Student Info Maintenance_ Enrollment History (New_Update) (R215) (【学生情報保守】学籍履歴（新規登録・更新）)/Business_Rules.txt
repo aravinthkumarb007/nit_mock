@@ -1,0 +1,13 @@
+Business Rules
+==============
+
+1. Update/delete access to this screen is restricted to users flagged as 学生支援課 (student support) or システム管理室 (system admin), and only when rendered as HTML (not when reached via the print flow).
+
+2. Only the enrollment history record with the maximum date (最新の情報, i.e., the student's latest status) propagates its enrollment category/grade/enrolled-flag changes to 002_学籍番号管理MST when updating; new registrations always propagate.
+
+3. 生死区分 value of '*' or blank is written back to 002_学籍基本情報MST from this screen.
+
+4. 在籍F value 9999 is converted to NULL by the Node layer when persisted.
+
+5. A fixed mapping table (【別紙】学籍区分・学年・在籍Fの更新) defines, per enrollment category (開始/入学/編入学/進級/留年/卒業保留/卒業/修了/etc.), how 学籍MST vs 学籍番号管理MST grade and enrolled-flag values should be set (e.g., '進級' sets grade to MAX+1, most terminal statuses clear the enrolled flag).
+

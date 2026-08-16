@@ -239,9 +239,9 @@ export default function ClinicInjuries() {
       {/* Page Header */}
       <div className="no-print" style={{ marginBottom: 24, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <div>
-          <Title level={2}>Treatment Reports (治療報告書一覧, R18)</Title>
+          <Title level={2}>{t('hi_title')}</Title>
           <Paragraph>
-            Log treatment and incident reports for both illness and injury cases, and print a report for a single record.
+            {t('hi_subtitle')}
           </Paragraph>
         </div>
       </div>

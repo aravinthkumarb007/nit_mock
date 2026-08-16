@@ -1,0 +1,21 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Db2/DB2_設計書_2_学籍番号登録_23_学籍番号登録（学部生）１.xlsx",
+  "procedure_or_object_name": "bt_23_学籍番号登録（学部生）１",
+  "schema": "CARATDATA",
+  "tables": [
+    "009_学籍番号登録_1",
+    "010_T_学籍番号変換DAT",
+    "010_T_合格者調査票",
+    "010_TBL_合格者調査票_処理年度設定"
+  ],
+  "key_columns": [
+    "表示学籍番号",
+    "学生分類CD",
+    "学籍番号"
+  ],
+  "description": "Batch procedure that inserts newly assigned undergraduate student IDs from 009_学籍番号登録_1 into 010_T_学籍番号変換DAT (student ID conversion staging table), then updates 010_T_合格者調査票 using the converted student IDs."
+}
+

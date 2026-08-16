@@ -1,0 +1,13 @@
+Business Rules
+==============
+
+1. Splits combined furigana/name fields (フリガナ, 氏名) into surname/given-name using fnc_姓name/fnc_名name functions; sets '分離エラー' (split error) if the split fails.
+
+2. Converts furigana to half-width kana via fnc_半角フリガナ, truncated to first 60 bytes with trim.
+
+3. Fixed value 学生分類='学部生' (undergraduate) applied to imported rows.
+
+4. Only rows in 009_合格者インポート_学部 whose 処理日付 is between P_FROM日付 and P_TO日付 are processed.
+
+5. Logs start, end, and SQL execution events.
+

@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. Alphabet name limited to 50 characters, residence period text to 10 characters, residence card number to 15 characters, remarks to 80 characters.
+

@@ -1,0 +1,7 @@
+Shared Dependencies
+===================
+
+1. Drill-through target/source with Club Member Registration/Update screen (R222)
+
+2. Reachable from Club Master Maintenance screen (R221)
+

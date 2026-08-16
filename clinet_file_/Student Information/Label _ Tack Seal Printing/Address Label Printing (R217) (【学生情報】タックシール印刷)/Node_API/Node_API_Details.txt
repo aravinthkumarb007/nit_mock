@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Cognos/R217_Cognos_設計書_【学生情報】タックシール印刷.xlsx",
+  "api_or_function_name": "R217 【学生情報】タックシール印刷 (Cognos report, report group: システム部/学生支援課/総務課/学修支援センター/健康管理センター)",
+  "method_or_type": "Cognos report (HTML search + PDF print output, on-demand)",
+  "description": "Screen for searching students and printing mailing address labels in one of four modes: guarantor address, student current address, student name only, or joint (student + guarantor) name/address, with configurable paper size, sort order, and optional department/abbreviation display. Also supports label printing entry points from scholarship and 'Nikodai Tsushin' (alumni newsletter) mailing flows."
+}
+

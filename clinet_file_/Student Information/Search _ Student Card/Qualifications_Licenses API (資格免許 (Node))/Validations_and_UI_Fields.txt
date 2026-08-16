@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. Year obtained limited to a 4-digit numeric value, student category to 1 character, student ID to 8 characters, qualification content to 28 characters.
+

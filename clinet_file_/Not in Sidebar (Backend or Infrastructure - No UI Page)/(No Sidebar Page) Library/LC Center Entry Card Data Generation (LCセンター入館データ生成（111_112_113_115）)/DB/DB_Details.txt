@@ -1,0 +1,92 @@
+Database Details
+================
+
+1. {
+  "file": "DB2_設計書_11_LCセンター入館データ生成_111_研究生データ生成.xlsx",
+  "procedure_or_object_name": "bt_111_研究生データ生成",
+  "schema": "CARATDATA",
+  "tables": [
+    "011_WT_LCSecID",
+    "002_学籍番号管理MST",
+    "002_学籍基本情報MST",
+    "010_T_合格者調査票",
+    "010_TBL_合格者調査票_処理年度設定"
+  ],
+  "key_columns": [
+    "個人ID",
+    "氏名",
+    "開始年月日",
+    "有効年月日",
+    "在籍F",
+    "学生分類CD=5"
+  ],
+  "description": "Deletes all existing rows in the work table, then generates LC Center export data for research students (学生分類CD=5)."
+}
+
+2. {
+  "file": "DB2_設計書_11_LCセンター入館データ生成_112_新入生データ生成.xlsx",
+  "procedure_or_object_name": "bt_112_新入生データ生成",
+  "schema": "CARATDATA",
+  "tables": [
+    "011_WT_LCSecID",
+    "002_学籍番号管理MST",
+    "002_学籍基本情報MST",
+    "002_入学資格状況MST",
+    "010_T_合格者調査票",
+    "010_TBL_合格者調査票_処理年度設定"
+  ],
+  "key_columns": [
+    "個人ID",
+    "氏名",
+    "開始年月日",
+    "QBS_有効期限",
+    "在籍F",
+    "入学辞退F=false"
+  ],
+  "description": "Deletes rows, computes card validity end-date from admission date with classification-dependent month offsets, generates LC Center export data for new students."
+}
+
+3. {
+  "file": "DB2_設計書_11_LCセンター入館データ生成_113_MOTデータ生成.xlsx",
+  "procedure_or_object_name": "bt_113_MOTデータ生成",
+  "schema": "CARATDATA",
+  "tables": [
+    "011_WT_LCSecID",
+    "002_学籍番号管理MST",
+    "002_学籍基本情報MST",
+    "010_T_合格者調査票",
+    "010_TBL_合格者調査票_処理年度設定"
+  ],
+  "key_columns": [
+    "個人ID",
+    "氏名",
+    "開始年月日",
+    "有効年月日",
+    "在籍F",
+    "学生分類CD=8"
+  ],
+  "description": "Deletes rows, generates LC Center export data for MOT program students (学生分類CD=8)."
+}
+
+4. {
+  "file": "DB2_設計書_11_LCセンター入館データ生成_115_有効期限延長者データ生成.xlsx",
+  "procedure_or_object_name": "bt_115_有効期限延長者データ生成",
+  "schema": "CARATDATA",
+  "tables": [
+    "011_WT_LCSecID",
+    "002_T_学生証再発行履歴",
+    "002_学籍番号管理MST",
+    "002_学籍基本情報MST",
+    "002_入学資格状況MST"
+  ],
+  "key_columns": [
+    "個人ID",
+    "氏名",
+    "開始年月日",
+    "有効年月日",
+    "在籍F",
+    "発行理由=有効期限延長"
+  ],
+  "description": "Deletes rows, generates LC Center export data for students whose ID card was reissued for validity extension reason."
+}
+

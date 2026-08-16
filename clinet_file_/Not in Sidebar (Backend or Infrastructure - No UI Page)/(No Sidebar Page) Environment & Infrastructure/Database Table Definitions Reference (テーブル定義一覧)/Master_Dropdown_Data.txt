@@ -1,0 +1,5 @@
+Master / Dropdown Data
+======================
+
+1. Functions as the master reference of all database table/column definitions across the NITAS system.
+

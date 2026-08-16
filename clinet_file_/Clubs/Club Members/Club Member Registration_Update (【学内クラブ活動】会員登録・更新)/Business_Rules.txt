@@ -1,0 +1,11 @@
+Business Rules
+==============
+
+1. Reached by navigation from the Club Member Roster screen for a single student's club membership management.
+
+2. Registration screen searches for a student by display student ID; if that student already has a record, registration is not allowed (duplicate membership prevention).
+
+3. New registrations default 在籍区分 to '入部'; only student type codes 1/2/3 can be registered.
+
+4. Membership count fields on the club master are incremented/decremented based on the transition between old and new 在籍区分.
+

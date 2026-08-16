@@ -1,0 +1,7 @@
+Business Rules
+==============
+
+1. P02 radio button chooses whether to '流用' (copy from selected source year) or '編集' (edit the selected year directly).
+
+2. These threshold values are the master criteria consumed by the DB2 judgment functions used in the health checkup import process.
+

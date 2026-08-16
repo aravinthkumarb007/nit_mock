@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Cognos/R210_Cognos_設計書_【学生情報保守】正保証人.xlsx",
+  "api_or_function_name": "R210 【学生情報保守】正保証人 (Cognos report → Node API: /sss/positiveguarantor/u)",
+  "method_or_type": "Cognos update-flow report submitting to Node POST endpoint",
+  "description": "Update-only screen (navigated from the Student Card) for editing one student's guarantor's name (kana/kanji), birthdate, sex, relationship to student, phone/mobile numbers, occupation, self-employed/employed classification, employer info, and address, with an option to copy the student's own current address. Displays an input-confirmation page before saving."
+}
+

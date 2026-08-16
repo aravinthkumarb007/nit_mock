@@ -1,0 +1,17 @@
+Business Rules
+==============
+
+1. Accessed via transition from R135 (Student Card screen) or run directly.
+
+2. Searches for a specific student and prints the scholarship foundation (Ikueikai) donation remittance form as a PDF.
+
+3. Default output format is PDF.
+
+4. Report filters only display 在籍者 (currently enrolled) or all students depending on the enrollment-status prompt (default: enrolled only).
+
+5. Only shows students with 学生分類CD < 4 and 学年 (grade) < 5.
+
+6. Prints guarantor postal code/address, guarantor name (Kanji, with '様' honorific), student name, student classification, department, grade, and registration number.
+
+7. Legacy Access-based equivalent (Carat_育英寄付金.accdb) had a similar 'Fs_在籍者印刷' print form with the same filter fields (student classification, department, grade, student ID, enrollment flag), printing form 'I02納付書（在校生用）'.
+

@@ -1,7 +1,8 @@
 // Business rules for Module 6: Correspondence / Dispatch (日工大通信発送先管理).
 // Source: R231 (Cognos design workbook — 【日工大通信】発送先管理 search/list),
 // R232/R233 (combined design workbook — 【日工大通信】発送先（新規登録・更新）),
-// and src/pages/Correspondence/{CorrespondenceSearch,CorrespondenceForm}.jsx.
+// Node_設計書_日工大通信発送先管理保守.xlsx (REST interface), and
+// src/pages/Correspondence/{CorrespondenceSearch,CorrespondenceForm}.jsx.
 //
 // This entry replaces a prior version that was built without R231/R232/R233
 // having been supplied yet — that version's category list and job-title
@@ -15,6 +16,25 @@
 // any file in the current app tree before this rebuild — it has been split
 // into 3 real routes (search/list, new registration, update), mirroring the
 // Candidates/Scholarships split pattern.
+//
+// UPDATED (this pass, alongside the Alumni/Graduate-Faculty module rebuild):
+// this pass's fresh reading of the Node.js interface workbook resolved the
+// previously-open "no HTTP endpoint documented" gap (see the old
+// importExportRules entry below, now updated) — POST /cmn/nitcommunication
+// destination/i (create) and /cmn/nitcommunicationdestination/ud
+// (update/delete, folded into one endpoint via a 削除 flag parameter that is
+// received but never written to the DB) are both fully specified. This pass
+// also closed the cross-module gaps flagged as "important" open questions
+// against the Alumni/Graduate-Faculty module: the school-search widget in
+// CorrespondenceForm.jsx now reads mockDb.getSchoolMasters() (the SAME
+// shared store Alumni's school-master screen writes) instead of its own
+// disconnected 7-row sample list, the 学校マスタ追加 action now navigates to
+// Alumni's real /alumni/schools/new route instead of showing nothing, the
+// R231-search-result school-name drillthrough now navigates to
+// /alumni/schools/:cd instead of a stub info message, and the job-title
+// dropdown now imports JOB_TITLE_OPTIONS from correspondenceLogic.js (the
+// same list Alumni's own search screen uses) instead of a second,
+// differently-valued local list.
 
 const correspondence = {
   key: 'correspondence',
@@ -99,15 +119,15 @@ const correspondence = {
         },
         {
           field: 'Job-title dropdown (職名CD/職名) for alumni-teacher recipients',
-          rule: 'R232/R233 document this dropdown as sourced from master table 001_TBL_卒業生教員_職種 — a table that conceptually belongs to the separate Alumni/Graduate-Faculty module, not this one. This is a genuine, confirmed cross-module data dependency: this module\'s New Registration/Update screens cannot fully function (for category 2/22 recipients) without that master being available. The rebuilt form uses a small hardcoded placeholder job-title list (校長/教頭/非常勤講師/その他, NOT the real master) pending that dependency being resolved.',
+          rule: "R232/R233 document this dropdown as sourced from master table 001_TBL_卒業生教員_職種 — a table that conceptually belongs to the separate Alumni/Graduate-Faculty module, not this one. This IS a genuine, confirmed cross-module data dependency, but it is now RESOLVED at the data-sharing level: the rebuilt form imports JOB_TITLE_OPTIONS from correspondenceLogic.js, the exact same list Alumni's own AlumniSearch.jsx screen uses, so the two modules can no longer disagree about what a given 職名CD value displays as. The list's actual VALUES are still a placeholder (only code \"1 教諭\" is confirmed by R232/R233's own example annotation; the master table's real full row set was never supplied in any workbook) — that part of the gap remains open, see openQuestions.",
           confidence: 'confirmed',
-          evidence: 'R232/R233 §1 I30 field definition',
+          evidence: 'R232/R233 §1 I30 field definition; correspondenceLogic.js JOB_TITLE_OPTIONS (shared with Alumni)',
         },
         {
           field: '学校名検索 school-search widget → school-master maintenance',
-          rule: 'Both R231 (drill-through D05, added v1.1/H-C-00090) and R232/R233 (button B02 学校マスタ追加, drill-through D01) confirm this module should be able to drill INTO the school master (001_TCD_学校住所) to add/edit a school. That school master is owned/written only by the separate Alumni/Graduate-Faculty module\'s screens — which do not exist as a real routable page in this app tree either (Alumni.jsx / /alumni route is currently broken, same underlying issue this module had). The rebuilt form therefore shows a small hardcoded sample school list (SCHOOL_MASTER, 7 rows) for search/select only, with no add/edit-school entry point at all — carrying forward the same documented gap the prior mock flagged, rather than inventing a fake link to a page that doesn\'t exist.',
+          rule: 'Both R231 (drill-through D05, added v1.1/H-C-00090) and R232/R233 (button B02 学校マスタ追加, drill-through D01) confirm this module should be able to drill INTO the school master (001_TCD_学校住所) to add/edit a school. That school master is owned/written only by the separate Alumni/Graduate-Faculty module\'s screens. RESOLVED this pass: the Alumni module\'s R236/R237 school-master screens are now real routes (/alumni/schools/:cd, /alumni/schools/new), so this module\'s school-search widget reads mockDb.getSchoolMasters() (the SAME shared array Alumni writes) instead of a disconnected local sample list, the 学校マスタ追加 button navigates to /alumni/schools/new for real, and R231\'s own search-result school-name cell now drills through to /alumni/schools/:cd (previously a stub info message) — matching D05\'s and B02/D01\'s documented behavior exactly.',
           confidence: 'confirmed',
-          evidence: 'R231 D05; R232/R233 B02/D01; prior Correspondence.jsx lines 1084-1105',
+          evidence: 'R231 D05; R232/R233 B02/D01; mockData.js getSchoolMasters()/saveSchoolMaster(); pages/Alumni/AlumniSchoolMaster.jsx',
         },
       ],
       validationRules: [
@@ -155,14 +175,19 @@ const correspondence = {
       ],
       importExportRules: [
         {
-          text: 'PK generation: on create, the record\'s ID is assigned server-side by a Node.js layer via a sequence — the client never sends an ID. On update, the existing ID is passed back as the target-record primary key for the update WHERE-linkage. No HTTP endpoint URL, method, or JSON payload schema is documented anywhere in either workbook beyond this one annotation and the DB-column mapping table (R232/R233 §5) — a genuine, confirmed gap for anyone wiring this up against a real backend.',
+          text: 'RESOLVED this pass (previously an open question — see the superseded text below, kept for history): the Node.js REST interface IS fully documented in Node_設計書_日工大通信発送先管理保守.xlsx, which was not read in the prior pass. Create: POST /cmn/nitcommunicationdestination/i, full bindingParams field list (氏名/卒業年月/卒業学科CD/卒業学科/高校CD/設立/会社名/高校名/高校都道府県CD/高校都道府県/architecture/指定校（Ａ推薦）/指定校（Ｂ）/定時/定時ﾁｪｯｸ/職名CD/職名/〒/都道府県CD/都道府県/区郡市/町村字/丁･地番･番地/ｱﾊﾟｰﾄ･ﾏﾝｼｮﾝ等/備考), PK (ID) assigned server-side via "NEXT VALUE FOR CaratData.001_AutoNo_日工大通信". Update/Delete: POST /cmn/nitcommunicationdestination/ud, same bindingParams plus a 削除 flag (0=update, 1=delete) and keyParams.ID; the DB-mapping sheet explicitly notes 削除 is "処理判断のため画面から受け取るパラメータではあるがDBには送らない" (received for branching logic, never written to the DB) — confirming there is genuinely only ONE update/delete endpoint, not two.',
           confidence: 'confirmed',
-          evidence: 'R232/R233 §5, sheet 02_3 cell AZ55',
+          evidence: 'Node_設計書_日工大通信発送先管理保守.xlsx 01-1/01-2/02.DBマッピング',
         },
         {
-          text: 'Delete is implemented as a checkbox (削除, I02) on the Update screen only — it does not exist on the New-Registration screen at all, and there is no separate delete button or delete screen. No separate DELETE endpoint is documented; the same save/update call presumably carries the delete intent, consistent with there being only one 保存 (Save) button feeding one confirmation screen for both create/update/delete.',
+          text: 'SUPERSEDED — kept for history only, see the resolved entry above: a prior pass, working only from the Cognos workbooks (R232/R233), found no HTTP endpoint URL, method, or JSON payload schema documented — only a one-line "PK assigned server-side via sequence" annotation and a DB-column mapping table. That was accurate for what R232/R233 alone document; the missing piece was simply in a separate Node.js workbook not yet read at the time.',
           confidence: 'confirmed',
-          evidence: 'R232/R233 §4',
+          evidence: 'R232/R233 §5, sheet 02_3 cell AZ55 (Cognos side only — see Node workbook for the endpoint spec)',
+        },
+        {
+          text: 'Delete is implemented as a checkbox (削除, I02) on the Update screen only — it does not exist on the New-Registration screen at all, and there is no separate delete button or delete screen. CONFIRMED this pass via the Node interface doc: the same /cmn/nitcommunicationdestination/ud endpoint carries the delete intent via its 削除 parameter, exactly as previously inferred — there is no separate DELETE endpoint.',
+          confidence: 'confirmed',
+          evidence: 'R232/R233 §4; Node_設計書_日工大通信発送先管理保守.xlsx 01-2 (削除 parameter, 必須, "更新時は0、削除時は1であること")',
         },
       ],
       relatedData: [
@@ -179,8 +204,7 @@ const correspondence = {
         { priority: 'important', text: 'Confirm the true aggregation/visibility scope of category 99 (総務部) and 98 (総合企画室) — R231 itself states this 3 different, not-fully-consistent ways (filter expansion vs. dropdown visibility vs. overview summary).', evidence: 'R231 sheet 03 filter #1 vs. drawing2.xml vs. sheet 01 footnote' },
         { priority: 'clarification', text: 'Confirm whether 後援会 (Alumni Association) users share 総務部FLG under the hood, or carry an undocumented separate flag — v1.5\'s revision-history note isn\'t reflected in v1.6\'s own department-flag formula.', evidence: 'R231 revision history v1.5 vs. current drawing2.xml' },
         { priority: 'important', text: 'Confirm the intended UI treatment for designated_school_a/b — the prior mock\'s "Recommendation A/B" checkboxes were an unverified guess with no documentation backing; this rebuild removed them rather than carry the guess forward. If the client confirms these columns are still needed, real requirements are needed before re-adding UI for them.', evidence: 'Live DB columns absent from both design docs' },
-        { priority: 'important', text: 'Get the real HTTP endpoint URL, method, and JSON payload field names for save/update/delete — only a DB-column mapping and a one-line Node.js sequence-assignment note exist in R232/R233; no endpoint is documented at all.', evidence: 'R232/R233 §5 gap' },
-        { priority: 'important', text: 'Get the real 001_TBL_卒業生教員_職種 (job-title master) and 001_TCD_学校住所 (school master) data, or confirm the routing/ownership plan for the Alumni/Graduate-Faculty module those tables belong to — both are hard cross-module dependencies for this screen\'s category-2/22 fields, and the Alumni module itself is not currently a working route in this app.', evidence: 'R232/R233 I18/I30; /alumni route currently broken' },
+        { priority: 'clarification', text: 'Get the real 001_TBL_卒業生教員_職種 (job-title master) row data — RESOLVED at the cross-module data-sharing level this pass (Correspondence and Alumni now share one JOB_TITLE_OPTIONS list, so they can no longer disagree), but the list\'s actual VALUES are still a placeholder; only code "1 教諭" is confirmed by R232/R233\'s own example annotation.', evidence: 'R232/R233 I30; correspondenceLogic.js JOB_TITLE_OPTIONS' },
         { priority: 'clarification', text: 'Can the stale 001_TCD_学校住所_CARAT table be dropped from migration scope?', evidence: 'No design-doc reference; LAST_USED over a year stale' },
         { priority: 'clarification', text: 'Confirm the real verbatim confirmation-screen header text for the Update flow, and for the error/no-input states — only the Add-flow no-error text was captured in either workbook\'s embedded screenshots.', evidence: 'R232/R233 §3/§8 gap #9' },
       ],

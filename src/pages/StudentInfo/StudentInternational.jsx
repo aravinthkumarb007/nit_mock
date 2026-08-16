@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Table, Form, Input, Select, Button, Space, Tag, Row, Col, Modal, message } from 'antd';
+import { Table, Form, Input, Select, Button, Space, Tag, Row, Col, Modal, message, Divider, Typography } from 'antd';
 import { SearchOutlined, UserAddOutlined, EditOutlined, ClearOutlined } from '@ant-design/icons';
 import { mockDb } from '../../services/mockData';
 import { useLanguage } from '../../i18n';
 import { confirmSave } from '../../utils/confirm';
 import SectionCard from './components/SectionCard';
 import PageHeader from './components/PageHeader';
+
+const { Text } = Typography;
 
 export default function StudentInternational() {
   const { t } = useLanguage();
@@ -84,9 +86,22 @@ export default function StudentInternational() {
       id: record.id,
       lastName: record.lastName,
       firstName: record.firstName,
+      lastNameKana: record.lastNameKana,
+      firstNameKana: record.firstNameKana,
+      grade: record.grade,
+      departmentCd: record.departmentCd,
+      genderCd: record.genderCd,
       nationality: record.nationality,
+      nameRomaji: record.nameRomaji || '',
       visaType: record.visaType || '留学',
-      visaExpiry: record.visaExpiry || '2027-09-30'
+      residencePeriodText: record.residencePeriodText || '',
+      residenceStartDate: record.residenceStartDate || '',
+      visaExpiry: record.visaExpiry || '2027-09-30',
+      residenceCardNo: record.residenceCardNo || '',
+      housingInsurance: record.housingInsurance || '',
+      housingInsuranceExpiry: record.housingInsuranceExpiry || '',
+      activityOutsideStatus: record.activityOutsideStatus || '',
+      specialNotes: record.specialNotes || ''
     });
     setIsModalOpen(true);
   };
@@ -99,17 +114,33 @@ export default function StudentInternational() {
     });
   };
 
+  // R239/R240: 学生分類CD and 学籍番号 are the composite key and are marked
+  // "更新不可" (immutable once set) — 国籍 (nationality) is likewise owned by
+  // 002_学籍基本情報MST, not editable from this screen, so it is never
+  // written here even though it is still shown for context.
+  const internationalFields = (values) => ({
+    nameRomaji: values.nameRomaji,
+    visaType: values.visaType,
+    residencePeriodText: values.residencePeriodText,
+    residenceStartDate: values.residenceStartDate,
+    visaExpiry: values.visaExpiry,
+    residenceCardNo: values.residenceCardNo,
+    housingInsurance: values.housingInsurance,
+    housingInsuranceExpiry: values.housingInsuranceExpiry,
+    activityOutsideStatus: values.activityOutsideStatus,
+    specialNotes: values.specialNotes,
+    // Node DBマッピング rows 10/37: 更新日時/更新者 are always server-computed
+    // from "now" + the logged-in user, never taken from client input.
+    internationalUpdatedAt: new Date().toISOString(),
+    internationalUpdatedBy: 'current_user'
+  });
+
   const doSaveRecord = (values) => {
     if (editingRecord) {
       // Find and update the existing student object in mockDb
       const studentToUpdate = students.find(s => s.id === editingRecord.id);
       if (studentToUpdate) {
-        const updatedStudent = {
-          ...studentToUpdate,
-          nationality: values.nationality,
-          visaType: values.visaType,
-          visaExpiry: values.visaExpiry
-        };
+        const updatedStudent = { ...studentToUpdate, ...internationalFields(values) };
         mockDb.saveStudent(updatedStudent);
 
         // Refresh local state from mockDb
@@ -119,7 +150,10 @@ export default function StudentInternational() {
         message.success(t('si_updateSuccess'));
       }
     } else {
-      // Register new student visa record in mockDb
+      // R240 New Registration: per the design doc this creates the FIRST
+      // 留学生 row for an existing student — 学籍番号/学生分類CD/氏名/nationality
+      // here stand in for that "resolve an existing student" step, since the
+      // mock has no separate student-lookup-then-attach flow.
       const newStudent = {
         id: values.id,
         lastName: values.lastName,
@@ -131,12 +165,11 @@ export default function StudentInternational() {
         statusCd: 'active',
         studentClassCd: 1,
         nationality: values.nationality,
-        visaType: values.visaType,
-        visaExpiry: values.visaExpiry,
+        ...internationalFields(values),
         address: { postalCode: '', prefecture: '', city: '', street: '', phone: '' },
         guarantor: { lastName: '', firstName: '', postalCode: '', prefecture: '', city: '', street: '', relation: '' },
-        emergencyContact: { name: '', phone: '', relation: '' },
-        highSchool: { name: '', teacher: '', activities: '' }
+        emergencyContact: { lastName: '', firstName: '', lastNameKana: '', firstNameKana: '', relationToGuarantor: '', relationToStudent: '', phone: '', mobilePhone: '' },
+        highSchool: { name: '', prefecture: '', teacher: '', activities: '' }
       };
       mockDb.saveStudent(newStudent);
 
@@ -289,11 +322,12 @@ export default function StudentInternational() {
         />
       </SectionCard>
 
-      {/* MAINTENANCE EDIT/ADD MODAL (留学生情報 登録・更新) */}
+      {/* MAINTENANCE EDIT/ADD MODAL (留学生情報 登録・更新, R239/R240) */}
       <Modal
         title={editingRecord ? t('si_modalTitleUpdate') : t('si_modalTitleNew')}
         open={isModalOpen}
         onCancel={() => setIsModalOpen(false)}
+        width={700}
         footer={[
           <Button key="cancel" onClick={() => setIsModalOpen(false)}>{t('cancel')}</Button>,
           <Button key="submit" type="primary" onClick={() => editForm.submit()}>{t('save')}</Button>
@@ -320,22 +354,95 @@ export default function StudentInternational() {
             </>
           )}
 
+          {/* R239/R240 R03-R08: read-only student context (department/grade/
+              gender/kana-name) — display only, no input, matching the spec's
+              header block. Only rendered once a student record exists. */}
+          {editingRecord && (
+            <SectionCard noMargin style={{ marginBottom: 16 }} bodyStyle={{ padding: 12 }}>
+              <Row gutter={16}>
+                <Col span={6}><Text type="secondary">{t('si_gradeContext')}</Text><div>{editingRecord.grade}</div></Col>
+                <Col span={6}><Text type="secondary">{t('si_deptContext')}</Text><div>{editingRecord.departmentCd}</div></Col>
+                <Col span={6}><Text type="secondary">{t('si_genderContext')}</Text><div>{editingRecord.genderCd === '1' ? t('si_maleShort') : t('si_femaleShort')}</div></Col>
+                <Col span={6}><Text type="secondary">{t('si_kanaContext')}</Text><div>{editingRecord.lastNameKana} {editingRecord.firstNameKana}</div></Col>
+              </Row>
+            </SectionCard>
+          )}
+
+          {/* R239/R240 Business Rule: 国籍 (nationality) belongs to
+              002_学籍基本情報MST, not to this screen — shown read-only here,
+              never submitted from this form. */}
           <Form.Item name="nationality" label={t('si_nationality')} rules={[{ required: true, message: 'Nationality is required.' }]}>
-            <Input placeholder={t('si_nationalityPlaceholder')} />
+            <Input placeholder={t('si_nationalityPlaceholder')} disabled={!!editingRecord} />
           </Form.Item>
 
-          {/* R241: exact 4 documented 在留資格 values. */}
-          <Form.Item name="visaType" label={t('si_visaStatus')} rules={[{ required: true, message: 'Please select a visa / residence status.' }]}>
-            <Select>
-              <Select.Option value="留学">{t('si_visaStudent')}</Select.Option>
-              <Select.Option value="定住">{t('si_visaLongTerm')}</Select.Option>
-              <Select.Option value="永住">{t('si_visaPermanent')}</Select.Option>
-              <Select.Option value="家族滞在">{t('si_visaFamily')}</Select.Option>
+          <Form.Item name="nameRomaji" label={t('si_nameRomaji')} rules={[{ max: 50, message: '50文字以内で入力してください。' }]}>
+            <Input placeholder="e.g. ZHANG MIN" maxLength={50} />
+          </Form.Item>
+
+          <Divider style={{ margin: '12px 0' }} />
+
+          <Row gutter={16}>
+            <Col span={12}>
+              {/* R239/R240 I10: 6 documented values including blank/その他. */}
+              <Form.Item name="visaType" label={t('si_visaStatus')}>
+                <Select allowClear>
+                  <Select.Option value="留学">{t('si_visaStudent')}</Select.Option>
+                  <Select.Option value="定住">{t('si_visaLongTerm')}</Select.Option>
+                  <Select.Option value="永住">{t('si_visaPermanent')}</Select.Option>
+                  <Select.Option value="家族滞在">{t('si_visaFamily')}</Select.Option>
+                  <Select.Option value="その他">{t('si_visaOther')}</Select.Option>
+                </Select>
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              <Form.Item name="residencePeriodText" label={t('si_residencePeriod')} rules={[{ max: 10, message: '10文字以内で入力してください。' }]}>
+                <Input placeholder="e.g. 4年3か月" maxLength={10} />
+              </Form.Item>
+            </Col>
+          </Row>
+
+          <Row gutter={16}>
+            <Col span={12}>
+              <Form.Item name="residenceStartDate" label={t('si_residenceStart')} rules={[{ pattern: /^\d{4}-\d{2}-\d{2}$/, message: 'YYYY-MM-DD形式で入力してください。' }]}>
+                <Input placeholder="YYYY-MM-DD" />
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              <Form.Item name="visaExpiry" label={t('si_residenceEnd')} rules={[{ pattern: /^\d{4}-\d{2}-\d{2}$/, message: 'YYYY-MM-DD形式で入力してください。' }]}>
+                <Input placeholder="YYYY-MM-DD" />
+              </Form.Item>
+            </Col>
+          </Row>
+
+          <Form.Item name="residenceCardNo" label={t('si_residenceCardNo')} rules={[{ max: 15, message: '15文字以内で入力してください。' }]}>
+            <Input placeholder="e.g. EF20261016992" maxLength={15} />
+          </Form.Item>
+
+          <Row gutter={16}>
+            <Col span={12}>
+              <Form.Item name="housingInsurance" label={t('si_housingInsurance')} rules={[{ max: 10, message: '10文字以内で入力してください。' }]}>
+                <Select allowClear placeholder={t('si_selectPlaceholder')}>
+                  <Select.Option value="加入">{t('si_insuranceEnrolled')}</Select.Option>
+                  <Select.Option value="未加入">{t('si_insuranceNotEnrolled')}</Select.Option>
+                </Select>
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              <Form.Item name="housingInsuranceExpiry" label={t('si_housingInsuranceExpiry')} rules={[{ pattern: /^\d{4}-\d{2}-\d{2}$/, message: 'YYYY-MM-DD形式で入力してください。' }]}>
+                <Input placeholder="YYYY-MM-DD" />
+              </Form.Item>
+            </Col>
+          </Row>
+
+          <Form.Item name="activityOutsideStatus" label={t('si_activityOutside')}>
+            <Select allowClear placeholder={t('si_selectPlaceholder')}>
+              <Select.Option value="有">{t('si_activityYes')}</Select.Option>
+              <Select.Option value="無">{t('si_activityNo')}</Select.Option>
             </Select>
           </Form.Item>
 
-          <Form.Item name="visaExpiry" label={t('si_visaExpiryDate')} rules={[{ required: true, message: 'Visa expiry date is required (format YYYY-MM-DD).' }, { pattern: /^\d{4}-\d{2}-\d{2}$/, message: 'Date must be in YYYY-MM-DD format.' }]}>
-            <Input placeholder="YYYY-MM-DD" />
+          <Form.Item name="specialNotes" label={t('si_specialNotes')} rules={[{ max: 80, message: '80文字以内で入力してください。' }]}>
+            <Input.TextArea rows={2} maxLength={80} placeholder={t('si_specialNotesPlaceholder')} />
           </Form.Item>
         </Form>
       </Modal>

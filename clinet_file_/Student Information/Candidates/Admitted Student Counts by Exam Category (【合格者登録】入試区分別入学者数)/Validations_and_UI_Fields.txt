@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. Year (PRM_年度) required when 'free input' mode is selected.
+

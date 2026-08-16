@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. Primary key and NOT NULL constraint changes explicitly tracked per table in change history.
+

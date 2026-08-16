@@ -1,0 +1,15 @@
+Business Rules
+==============
+
+1. Report ID R202; reached by navigation from R201 (合格者検索・一覧); update disabled and content shown as PDF when the user arrived via a print button.
+
+2. Exam category code and department code derivation logic mirrors R201 (based on first digits of 受験番号, varies by 学生分類CD).
+
+3. Student-section update, guarantor-section update, and confirmation page are separate report pages within the same screen.
+
+4. The 受験番号 (exam number) is the primary key and is never updated by this screen.
+
+5. History shows updates for extra fields: 学生個人メールアドレス (student personal email) and 保証人個人メールアドレス (guarantor personal email) added per change request H-C-00206.
+
+6. The confirmation/update page maps each displayed field 1:1 to a Node parameter name and update target table/column, then calls Cognos -> Node.js -> Db2 procedure chain.
+

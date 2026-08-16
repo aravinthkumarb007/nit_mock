@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_健康診断結果一括取込.xlsx",
+  "api_or_function_name": "/hpec/csvimport (page) and /hpec/csvimport/fileupload (FN0062)",
+  "method_or_type": "GET (page) / POST (upload)",
+  "description": "Displays the CSV upload screen and processes the uploaded health-checkup CSV: validates file attributes, per-row field types/required/length, checks student ID exists in 学籍番号管理MST, loads to a work table, and (on success) triggers the pr健診結果取込作業処理 DB2 procedure. Supports forced overwrite (forceexecute) when leftover work-table data exists."
+}
+

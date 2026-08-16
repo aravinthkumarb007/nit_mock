@@ -1,0 +1,9 @@
+Business Rules
+==============
+
+1. 学籍番号 built as '20' + last 6 digits of 研究生学籍番号.
+
+2. 卒業年月 derived using a two-step conversion: fnc_卒業年月変換_研究生 then fnc_卒業年月.
+
+3. Registration timestamp set via fnc_JST日時.
+

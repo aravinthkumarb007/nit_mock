@@ -1,0 +1,7 @@
+Validations & UI Fields
+=======================
+
+1. Guarantor surname/given name (kana) limited to 20 characters each.
+
+2. Guarantor birthdate must be entered in YYYY/MM/DD format.
+

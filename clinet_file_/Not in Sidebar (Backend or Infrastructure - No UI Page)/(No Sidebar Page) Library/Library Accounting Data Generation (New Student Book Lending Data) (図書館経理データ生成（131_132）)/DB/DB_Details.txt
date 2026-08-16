@@ -1,0 +1,53 @@
+Database Details
+================
+
+1. {
+  "file": "DB2_設計書_13_図書館経理データ生成_131_LCセンター新入生図書貸出データ作成.xlsx",
+  "procedure_or_object_name": "bt_131_LCセンター新入生図書貸出データ作成",
+  "schema": "CARATDATA",
+  "tables": [
+    "012_T_図書館新入生データ",
+    "002_学籍番号管理MST",
+    "002_学籍基本情報MST",
+    "002_正保証人MST",
+    "010_T_合格者調査票",
+    "010_TBL_合格者調査票_処理年度設定"
+  ],
+  "key_columns": [
+    "学番",
+    "氏名姓(ｶﾅ)/氏名名(ｶﾅ)",
+    "電話番号e",
+    "郵便番号",
+    "住所",
+    "学生分類CD",
+    "有効期限",
+    "在籍F",
+    "入学辞退F=false"
+  ],
+  "description": "Deletes existing rows, generates new library book-lending eligibility data for enrolled non-declined students, sourcing guarantor contact/address."
+}
+
+2. {
+  "file": "DB2_設計書_13_図書館経理データ生成_132_LCセンター追加新入生データ作成.xlsx",
+  "procedure_or_object_name": "bt_132_LCセンター追加新入生データ作成",
+  "schema": "CARATDATA",
+  "tables": [
+    "012_T_図書館新入生データ",
+    "002_学籍番号管理MST",
+    "002_学籍基本情報MST",
+    "002_正保証人MST",
+    "010_T_合格者調査票",
+    "010_TBL_合格者調査票_処理年度設定"
+  ],
+  "key_columns": [
+    "学番",
+    "氏名姓(ｶﾅ)/氏名名(ｶﾅ)",
+    "電話番号e",
+    "学生分類CD=parameter",
+    "更新日>=parameter",
+    "有効期限",
+    "在籍F"
+  ],
+  "description": "Deletes existing rows, generates additional library new-student data restricted to a specific classification and update-date window (incremental run)."
+}
+

@@ -1,0 +1,11 @@
+Business Rules
+==============
+
+1. Purpose: search for specific students who became teachers after graduation.
+
+2. '卒業生在籍校のみ' checkbox defaults to checked.
+
+3. Supports HTML, Excel, and PDF output formats.
+
+4. '学校マスタ追加' button navigates to School Master registration screen.
+

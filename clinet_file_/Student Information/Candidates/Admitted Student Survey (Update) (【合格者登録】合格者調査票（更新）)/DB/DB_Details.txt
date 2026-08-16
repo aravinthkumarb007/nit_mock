@@ -1,0 +1,46 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Cognos/R202_Cognos_設計書_【合格者登録】合格者調査票（更新）.xlsx",
+  "procedure_or_object_name": "N/A (Cognos update report; underlying DB update executed via Node -> Db2 procedure, see Node file below)",
+  "schema": "CARATDATA / NITAS DATA MODEL",
+  "tables": [
+    "010_T_合格者調査票",
+    "010_TBL_受験番号入試区分",
+    "010_TBL_大学院受験番号入試区分",
+    "010_TBL_受験番号受験学科",
+    "001_TBL_学科",
+    "010_TBL_クラブ種別",
+    "TBL_資格内容"
+  ],
+  "key_columns": [
+    "受験番号",
+    "DB学生分類CD",
+    "DB学籍番号",
+    "学生分類CD",
+    "学科CD",
+    "年度",
+    "入学時期"
+  ],
+  "description": "Report/edit screen (R202) reached from the search screen (R201) that displays one applicant's student and guarantor (正保証人) details for editing; opens in PDF/read-only mode when reached via print buttons."
+}
+
+2. {
+  "file": "01_基本設計/Node/Node_設計書_合格者調査票（新規登録、更新）( Register Details).xlsx",
+  "procedure_or_object_name": "pr_合格者調査票登録 (invoked by Node API for student/guarantor update)",
+  "schema": "CARATDATA",
+  "tables": [
+    "010_T_合格者調査票",
+    "002_学籍番号管理MST"
+  ],
+  "key_columns": [
+    "受験番号",
+    "年度",
+    "入学時期",
+    "学生分類CD",
+    "学籍番号"
+  ],
+  "description": "Node-triggered DB2 procedure that updates 010_T_合格者調査票 student-section or guarantor-section fields using keyParams (年度, 入学時期, 学生分類CD, 受験番号) to identify the target record."
+}
+

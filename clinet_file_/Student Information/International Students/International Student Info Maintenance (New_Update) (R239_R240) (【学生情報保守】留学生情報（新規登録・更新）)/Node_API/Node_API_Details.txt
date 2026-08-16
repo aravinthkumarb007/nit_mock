@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Cognos/R239,240_Cognos_設計書_【学生情報保守】留学生情報（新規登録・更新）.xlsx",
+  "api_or_function_name": "R239 (update) / R240 (new registration) 【学生情報保守】留学生情報 (Cognos report → Node APIs: /internationalStudent/i, /internationalStudent/u)",
+  "method_or_type": "Cognos register/update-flow report submitting to Node POST endpoints",
+  "description": "Screen (navigated from International Student Search/List) for viewing/editing/registering an international student's name (alphabet), residence status, residence period (start/end), residence card number, comprehensive housing insurance status and expiry, permission for extracurricular activity, and special remarks."
+}
+

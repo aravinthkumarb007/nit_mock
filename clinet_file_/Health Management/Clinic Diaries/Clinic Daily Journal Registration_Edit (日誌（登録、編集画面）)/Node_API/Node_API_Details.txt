@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_日誌.xlsx",
+  "api_or_function_name": "/hpec/journal/i (FN0041) and /hpec/journal/u (FN0042)",
+  "method_or_type": "POST",
+  "description": "Registers or updates a daily clinic journal entry (date, weather, staff, working hours, article/notes, per-department student and staff/faculty patient counts, visitor phone calls, certificate issuances) in 064_T_日誌."
+}
+

@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Cognos/R241_Cognos_設計書_【学生情報】留学生検索・一覧.xlsx",
+  "api_or_function_name": "R241 【学生情報】留学生検索・一覧 (Cognos report, report group: システム部/学生支援課/総務課)",
+  "method_or_type": "Cognos report (HTML output, on-demand)",
+  "description": "Search/list screen for international students by student ID, nationality, residence status, name (kana/kanji, with prefix/suffix/partial match), admission date, residence expiry date range, and enrollment status. Drills through to the International Student Info (update) screen with student ID/category, or to the (new registration) screen via an 'Add' button."
+}
+

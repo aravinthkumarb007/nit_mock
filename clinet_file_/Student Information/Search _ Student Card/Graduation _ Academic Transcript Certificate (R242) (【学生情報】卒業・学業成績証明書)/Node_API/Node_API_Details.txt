@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Cognos/R242_Cognos_設計書_【学生情報】卒業・学業成績証明書.xlsx",
+  "api_or_function_name": "R242 【学生情報】卒業・学業成績証明書 (Cognos report, report group: 教務課)",
+  "method_or_type": "Cognos report (PDF output, on-demand)",
+  "description": "Generates official graduation certificates and academic transcripts in Japanese and English, for undergraduate and graduate students, in graduated and not-yet-graduated variants, including certificate number, degree, department (with historical department name logic), admission/graduation dates in Japanese-era and Western formats, and institution details."
+}
+

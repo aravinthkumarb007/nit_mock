@@ -1,0 +1,24 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_学修支援対応票.xlsx",
+  "api_or_function_name": "/lsc/counselingbasic/iu (FN0073)",
+  "method_or_type": "POST",
+  "description": "Registers or updates a student's basic counseling info (spring/fall credits, spring/fall GPA, placement result, remarks up to 208 chars); performs update internally and falls back to insert if 0 rows affected."
+}
+
+2. {
+  "file": "01_基本設計/Node/Node_設計書_学修支援対応票.xlsx",
+  "api_or_function_name": "/lsc/counselinghistory/i (FN0081)",
+  "method_or_type": "POST",
+  "description": "Inserts a new counseling response history record (response date, response content up to 208 chars, staff up to 10 chars)."
+}
+
+3. {
+  "file": "01_基本設計/Node/Node_設計書_学修支援対応票.xlsx",
+  "api_or_function_name": "/lsc/counselinghistory/u (FN0082)",
+  "method_or_type": "POST",
+  "description": "Updates an existing counseling response history record identified by AutoNo."
+}
+

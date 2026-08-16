@@ -1,0 +1,17 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_合格者調査票CSV一括取込.xlsx",
+  "api_or_function_name": "/mng/passsurveyreportcsvimport",
+  "method_or_type": "POST (screen, application/x-www-form-urlencoded)",
+  "description": "Displays the CSV upload screen for bulk-importing admitted-student survey data exported from the web application system."
+}
+
+2. {
+  "file": "01_基本設計/Node/Node_設計書_合格者調査票CSV一括取込.xlsx",
+  "api_or_function_name": "/mng/passsurveyreportcsvimport/fileupload (FN0002)",
+  "method_or_type": "POST (multipart/form-data)",
+  "description": "Reads the uploaded CSV, validates it, loads rows into work table 010_WT_合格者調査票取込, verifies each exam number exists in 010_T_合格者調査票, then calls pr合格者調査票取込作業処理 to update 010_T_合格者調査票. Supports a forceexecute flag to clear leftover work-table rows from a previous failed run."
+}
+

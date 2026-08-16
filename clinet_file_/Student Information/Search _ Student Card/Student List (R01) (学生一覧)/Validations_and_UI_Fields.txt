@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. Grade and department prompt filters implicitly restrict results to 学生分類CD=1 students.
+

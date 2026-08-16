@@ -1,0 +1,11 @@
+Business Rules
+==============
+
+1. If no data-category checkboxes are checked, an empty Excel file is produced rather than exporting all categories by default; users must explicitly check all boxes to export everything.
+
+2. Address/qualification/scholarship info sections are visible only to users in the 学生支援課 or システム管理室 groups (with scholarships also visible to 就職支援課 users).
+
+3. Scholarship 併用FLG displays as '*' when TRUE and blank otherwise.
+
+4. Department name resolution follows the same admission-date-based department name switch used elsewhere.
+

@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Cognos/R219_Cognos_設計書_【学生情報集計】在籍者集計.xlsx",
+  "api_or_function_name": "R219 【学生情報集計】在籍者集計 (Cognos report, report group: システム部/学生支援課)",
+  "method_or_type": "Cognos report (Excel output, on-demand)",
+  "description": "Aggregation report that, given a student category and target fiscal year, counts enrolled students, leaves of absence, withdrawals, disciplinary withdrawals, and expulsions, broken down by department/faculty division and grade."
+}
+

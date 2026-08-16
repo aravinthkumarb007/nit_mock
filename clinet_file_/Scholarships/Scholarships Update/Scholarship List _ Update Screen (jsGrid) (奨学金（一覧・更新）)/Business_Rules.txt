@@ -1,0 +1,21 @@
+Business Rules
+==============
+
+1. Reached via drillthrough 'List/Update' button from the Scholarship Search/List screen; opens in a new browser tab.
+
+2. Implemented as HTML with jsGrid; all fields implemented as HTML items with dropdown lists populated from master-data queries embedded as singletons (masters for: 異動F transfer flag, 種別 type, 貸与区分 loan category, 支援区分内訳 support category breakdown, 採用種別 adoption type, 金利 interest rate, 奨学金名 scholarship name, 保証 guarantee type).
+
+3. Search on this screen executes SELECT against 002_T_奨学金情報, joined with 002_学籍基本情報MST, 002_学籍番号管理MST, 001_TBL_学科, 002_入学資格状況MST.
+
+4. Insert operation writes to 002_T_奨学金情報 and derives 学生分類CD/学籍番号 from combined student ID (学籍No), sets 期間開始年月/期間終了年月 by appending '01'.
+
+5. Update operation also inserts a corresponding history record into 002_T_奨学金変更履歴 within the same transaction.
+
+6. Delete operation also inserts an audit record into 002_T_奨学金変更履歴 within the same transaction (per Node design's delete process).
+
+7. All write operations wrapped in a DB transaction; commit only on success, rollback on error.
+
+8. Origin header of the HTTP request must match the configured server origin; mismatch returns HTTP 403.
+
+9. userid parameter is required in the request body for all operations.
+

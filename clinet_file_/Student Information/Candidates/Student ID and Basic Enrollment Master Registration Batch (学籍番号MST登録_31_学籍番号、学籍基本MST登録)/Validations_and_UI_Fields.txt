@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. P_メールアドレス, P_学生分類CD accepted as parameters (specific required/format checks not itemized beyond standard email-existence pattern used across this batch family).
+

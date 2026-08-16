@@ -1,0 +1,7 @@
+Shared Dependencies
+===================
+
+1. Navigated to/from Club Member Roster screen (R223) for both member update and registration
+
+2. Shares 002_学内ｸﾗﾌﾞMST membership count fields with Club Master Maintenance screen
+

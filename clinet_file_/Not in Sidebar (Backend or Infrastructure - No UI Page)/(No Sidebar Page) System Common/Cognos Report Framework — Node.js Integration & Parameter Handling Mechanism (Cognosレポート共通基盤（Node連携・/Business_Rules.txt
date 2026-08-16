@@ -1,0 +1,15 @@
+Business Rules
+==============
+
+1. HTML Items in Cognos reports allow embedding raw HTML/JS to build custom UI beyond standard prompts.
+
+2. A parameter-check query computes error counts and flags per parameter, checking numeric overflow and text length overflow.
+
+3. Date parameters reformatted from Cognos's 'YYYY-MM-DD' to 'YYYYMMDD' before sending to Node.js.
+
+4. On successful Node.js response, shows a Japanese success popup and closes the prompt.
+
+5. Newline characters in multi-line prompts are converted to a placeholder code to survive Cognos processing, then converted back for display/storage.
+
+6. A hidden footer shows execution server IP, DB schema, and report path to distinguish dev/test/prod environments.
+

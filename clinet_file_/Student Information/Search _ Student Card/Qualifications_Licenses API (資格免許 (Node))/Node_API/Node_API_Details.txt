@@ -1,0 +1,24 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_資格免許.xlsx",
+  "api_or_function_name": "/cmn/qualificationmst/i",
+  "method_or_type": "POST",
+  "description": "Registers a new qualification/license record for a student; backs R212's registration flow."
+}
+
+2. {
+  "file": "01_基本設計/Node/Node_設計書_資格免許.xlsx",
+  "api_or_function_name": "/cmn/qualificationmst/ud",
+  "method_or_type": "POST",
+  "description": "Updates or deletes (via a 削除 flag: 0=update, 1=delete) a qualification/license record; backs R212's update flow."
+}
+
+3. {
+  "file": "01_基本設計/Node/Node_設計書_資格免許.xlsx",
+  "api_or_function_name": "/cmn/qualificationmst/d",
+  "method_or_type": "POST",
+  "description": "Deletes a qualification/license record identified by student category, student ID, and qualification content, from the student-info-derived deletion flow (referenced as 'R48_学生情報' in the source)."
+}
+

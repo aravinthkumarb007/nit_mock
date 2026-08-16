@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. Name fields (kana/kanji) limited to 20 characters, name-change date in YYYYMMDD (10 chars), sex 2 characters, RH factor 1 character, relationship 4 characters, hobbies/talents 50 characters, phone/mobile 15 characters, student ID 8 characters.
+

@@ -1,0 +1,9 @@
+Validations & UI Fields
+=======================
+
+1. Caller email must exist in 000_NITAS_ユーザー.
+
+2. Student category CD1-CD3: at least one must be specified.
+
+3. Duplicate qualification content per student is detected and reported via the log table rather than silently overwritten.
+

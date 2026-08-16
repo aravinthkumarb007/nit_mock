@@ -1,0 +1,13 @@
+Business Rules
+==============
+
+1. Purpose and item lists sorted by their respective display-order columns.
+
+2. Item options filtered by the selected purpose.
+
+3. Department name resolution prefers 024_学籍基本情報, falls back to 学籍番号管理MST/TBL_学科.
+
+4. Year filter uses an April 1 - March 31 academic year boundary.
+
+5. Drillthrough to reception slip update screen passes date/time and student parameters.
+

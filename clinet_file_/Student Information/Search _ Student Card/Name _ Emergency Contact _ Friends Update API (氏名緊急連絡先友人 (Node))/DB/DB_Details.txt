@@ -1,0 +1,22 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_氏名緊急連絡先友人.xlsx",
+  "procedure_or_object_name": "DB mapping for /cmn/studentinformation/iu",
+  "schema": "N/A (Node/DB2 mapping)",
+  "tables": [
+    "002_学籍基本情報MST",
+    "002_趣味特技MST",
+    "002_緊急連絡先MST",
+    "002_学内友人"
+  ],
+  "key_columns": [
+    "学生分類CD",
+    "学籍番号",
+    "DB学生分類CD",
+    "DB学籍番号"
+  ],
+  "description": "Node-to-DB2 mapping that updates four tables in one call: basic info (name/birthdate/blood type/nationality/former-name history/alive-deceased flag), hobbies, emergency contact, and up to 3 school friends, all keyed by DB学生分類CD/DB学籍番号."
+}
+

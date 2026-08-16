@@ -1,0 +1,13 @@
+Business Rules
+==============
+
+1. Enrollment change type must be one of a fixed enumerated list (開始/休学/再入学/修了/終了/除籍/進級/早期修了/早期進学/卒業/退学/退学処分/中断/入学/入学辞退/半期修了/半期進学/復学/編入学/満期退学/留年).
+
+2. At least one of up to three target student category code parameters must be specified; specifying none is an error.
+
+3. Leave-of-absence (休学) reason text is composed from the start/end period dates plus the reason code.
+
+4. Auditing/research/special-auditing students are auto-transitioned to '終了' when their student ID card validity period has elapsed as of fiscal year end.
+
+5. Graduate students are advanced a grade ('進級') via a dedicated batch separate from the general end-of-term batch; students who fail to advance are subsequently reclassified as '留年' (repeating a year).
+

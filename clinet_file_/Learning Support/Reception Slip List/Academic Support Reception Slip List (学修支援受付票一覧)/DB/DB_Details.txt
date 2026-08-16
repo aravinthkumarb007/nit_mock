@@ -1,0 +1,33 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Cognos/R26_Cognos_設計書_【学修支援】受付票一覧.xlsx",
+  "procedure_or_object_name": "R26 report/search query and Excel export",
+  "schema": "学修支援センター",
+  "tables": [
+    "008_学修支援受付票",
+    "064_T_利用情報",
+    "学籍番号管理MST",
+    "学籍基本情報MST",
+    "024_学籍基本情報",
+    "TBL_学科",
+    "008_用件項目",
+    "TBL_対応者",
+    "入学資格状況MST",
+    "001_TBL_学科",
+    "001_学生分類CD"
+  ],
+  "key_columns": [
+    "年度",
+    "受付日",
+    "学生分類CD",
+    "表示学籍番号",
+    "学科CD",
+    "用件CD",
+    "項目CD",
+    "対応者CD"
+  ],
+  "description": "Lists academic support consultation reception slips with search filters, supports drillthrough to register/edit screen, Excel export, and navigation to aggregation report."
+}
+

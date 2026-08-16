@@ -1,0 +1,9 @@
+Business Rules
+==============
+
+1. Log type determined by caller: ①開始ログ (start), ②終了ログ (end), ③SQL実行ログ (SQL execution) each populate a different subset of columns.
+
+2. 処理結果 field mapped from a 2-character result code: '00','01','02' => 'OK', anything else => 'NG'.
+
+3. 処理日時分秒 always populated using fnc_JST_TIMESTAMP.
+

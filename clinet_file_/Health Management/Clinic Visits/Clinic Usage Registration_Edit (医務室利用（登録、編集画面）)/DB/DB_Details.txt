@@ -1,0 +1,25 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_医務室利用.xlsx",
+  "procedure_or_object_name": "064_T_利用情報 insert/update mapping",
+  "schema": "CaratData (implied)",
+  "tables": [
+    "064_T_利用情報"
+  ],
+  "key_columns": [
+    "日付",
+    "時間",
+    "学生分類CD",
+    "学籍番号",
+    "病名分類",
+    "病名",
+    "処置(症状)",
+    "サイン",
+    "学年",
+    "AutoNo"
+  ],
+  "description": "DB mapping for clinic visit record insert/update; AutoNo generated via sequence on insert."
+}
+

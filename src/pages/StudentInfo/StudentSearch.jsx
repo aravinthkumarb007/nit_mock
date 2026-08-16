@@ -303,6 +303,22 @@ export default function StudentSearch() {
                 </Col>
               </Row>
 
+              <Row gutter={16}>
+                <Col span={12}>
+                  <Form.Item name="certPrintDateRange" label={t('ss_certPrintDate')}>
+                    <Space>
+                      <Form.Item name={['certPrintDate', 'from']} noStyle>
+                        <Input placeholder="YYYY-MM-DD" />
+                      </Form.Item>
+                      <span>~</span>
+                      <Form.Item name={['certPrintDate', 'to']} noStyle>
+                        <Input placeholder="YYYY-MM-DD" />
+                      </Form.Item>
+                    </Space>
+                  </Form.Item>
+                </Col>
+              </Row>
+
               <Divider style={{ margin: `${space.sm}px 0` }} orientation="left" plain>
                 <Text type="secondary" style={{ fontSize: 12 }}>{t('ss_studentContactCoords')}</Text>
               </Divider>

@@ -1,0 +1,7 @@
+Validations & UI Fields
+=======================
+
+1. Print/update button visibility gated by department/group flags (e.g., 学生支援課FLG, システム管理室FLG).
+
+2. Survey button only shown for departments configured to see it, and only when the student has a completed survey response.
+

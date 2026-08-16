@@ -1,0 +1,11 @@
+Business Rules
+==============
+
+1. Downloads a CSV list of examinees for the health checkup day, filterable by date and AM/PM.
+
+2. AM/PM filter is based on 受付時間 (reception time) < or >= 12:00:00.
+
+3. Output format is CSV.
+
+4. If no date is selected, all records are output.
+

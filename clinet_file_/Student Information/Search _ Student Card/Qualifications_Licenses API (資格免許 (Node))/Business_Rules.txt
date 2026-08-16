@@ -1,0 +1,7 @@
+Business Rules
+==============
+
+1. Delete flag distinguishes update vs. delete for the /ud endpoint but is never persisted to the database itself.
+
+2. Updated timestamp computed server-side (CURRENT_TIMESTAMP +9 hours to JST).
+

@@ -1,0 +1,5 @@
+Business Rules
+==============
+
+1. Certificate serial numbers are allocated per certificate type/fiscal year combination, feeding the certificate-number text shown on R242 certificates.
+

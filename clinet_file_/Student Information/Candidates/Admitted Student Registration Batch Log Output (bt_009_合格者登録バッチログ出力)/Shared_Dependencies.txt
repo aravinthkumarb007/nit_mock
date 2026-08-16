@@ -1,0 +1,5 @@
+Shared Dependencies
+===================
+
+1. 009_合格者調査票バッチログ (shared log table/procedure used by every Admissions Db2 batch procedure in this module)
+

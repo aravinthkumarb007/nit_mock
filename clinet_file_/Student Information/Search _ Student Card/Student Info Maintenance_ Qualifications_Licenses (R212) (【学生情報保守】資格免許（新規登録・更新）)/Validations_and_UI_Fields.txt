@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. Year obtained (取得年) must be a positive integer of at most 4 digits.
+

@@ -1,0 +1,21 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Cognos/R28_Cognos_設計書_【学修支援】受付票_集計.xlsx",
+  "procedure_or_object_name": "R28 aggregation report query",
+  "schema": "学修支援センター",
+  "tables": [
+    "008_TBL_用件項目",
+    "008_学修支援受付票",
+    "001_TBL_学年",
+    "001_TBL_学科"
+  ],
+  "key_columns": [
+    "年度",
+    "受付日",
+    "最新フラグ"
+  ],
+  "description": "Aggregates monthly visitor counts by purpose/item, grade, and department for a given academic year, output as Excel."
+}
+

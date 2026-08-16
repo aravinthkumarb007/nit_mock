@@ -1,0 +1,11 @@
+Business Rules
+==============
+
+1. Fixed classification value 学生分類='専門職大学院' applied.
+
+2. 学籍番号 built as '20' + last 6 digits of 表示学籍番号.
+
+3. Splits フリガナ/氏名 into surname/given-name using fnc_姓name/fnc_名name; sets '分離エラー' on split failure; converts to half-width kana via fnc_半角フリガナ.
+
+4. Registration timestamp set via fnc_JST日時.
+

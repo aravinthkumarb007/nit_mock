@@ -1,0 +1,7 @@
+Shared Dependencies
+===================
+
+1. 001_T_日工大通信発送先 table shared with R231 and New Registration screen
+
+2. Shares source Excel file and confirmation sheet with New Registration screen
+

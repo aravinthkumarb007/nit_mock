@@ -1,0 +1,9 @@
+Database Details
+================
+
+1. Master cross-module table definition list for the NITAS integrated DB system covering schema CARATDATA and others.
+
+2. Lists tables by number, name, schema, test-data link status, summary, and reference source.
+
+3. Provides column-level definitions (name, data type, length/precision, NULL allowed, primary key, default value) for CARATDATA-schema tables.
+

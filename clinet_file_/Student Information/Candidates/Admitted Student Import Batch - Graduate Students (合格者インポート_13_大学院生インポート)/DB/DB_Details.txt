@@ -1,0 +1,20 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Db2/DB2_設計書_1_合格者インポート_13_大学院生インポート.xlsx",
+  "procedure_or_object_name": "bt_13_大学院生インポート",
+  "schema": "CARATDATA",
+  "tables": [
+    "009_合格者インポート_大学院",
+    "010_T_大学院合格者調査票出身校",
+    "010_TBL_合格者調査票_処理年度設定"
+  ],
+  "key_columns": [
+    "受験番号",
+    "学生分類CD",
+    "処理日付"
+  ],
+  "description": "Batch procedure that inserts graduate-student applicant data from 009_合格者インポート_大学院 into 010_T_大学院合格者調査票出身校, restricted to the FROM/TO processing-date range."
+}
+

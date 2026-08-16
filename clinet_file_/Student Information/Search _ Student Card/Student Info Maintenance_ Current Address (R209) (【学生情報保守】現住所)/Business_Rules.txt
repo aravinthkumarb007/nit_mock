@@ -1,0 +1,11 @@
+Business Rules
+==============
+
+1. This screen only supports updating existing address records; no new-record creation is possible from this screen.
+
+2. 'Same as guarantor address' checkbox, when checked, copies the guarantor's address fields into the student's address on save.
+
+3. Address field resolution priority: (1) directly entered value, (2) value looked up from postal code master if the postal code exists, (3) guarantor's value if 'same as guarantor' is checked.
+
+4. When prefecture code is 98, the postal code field displays as blank/space.
+

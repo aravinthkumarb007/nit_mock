@@ -1,0 +1,9 @@
+Business Rules
+==============
+
+1. Aggregation report with 5 selectable summary views based on 064_T_利用情報 and 064_T_日誌.
+
+2. Journal-based summaries reuse the same per-department patient count columns as the R17 journal screen.
+
+3. Filterable by fiscal year and year-month; downloads as Excel.
+

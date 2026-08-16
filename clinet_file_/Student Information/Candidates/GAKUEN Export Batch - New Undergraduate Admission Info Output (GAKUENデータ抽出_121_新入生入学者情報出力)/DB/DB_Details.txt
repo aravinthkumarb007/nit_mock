@@ -1,0 +1,21 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Db2/DB2_設計書_12_GAKUENデータ抽出_121_新入生入学者情報出力.xlsx",
+  "procedure_or_object_name": "bt_121_新入生入学者情報出力",
+  "schema": "CARATDATA",
+  "tables": [
+    "010_T_合格者調査票",
+    "011_GAKUENエクスポート_新入生",
+    "010_TBL_合格者調査票_処理年度設定"
+  ],
+  "key_columns": [
+    "学生分類CD",
+    "学籍番号",
+    "氏名姓(漢)/氏名名(漢)",
+    "氏名姓(ｶﾅ)/氏名名(ｶﾅ)"
+  ],
+  "description": "Batch procedure that generates the '011_GAKUENエクスポート_新入生' export data for newly admitted undergraduate students (学生分類CD=1) from 010_T_合格者調査票, for downstream extraction into the university's GAKUEN system."
+}
+

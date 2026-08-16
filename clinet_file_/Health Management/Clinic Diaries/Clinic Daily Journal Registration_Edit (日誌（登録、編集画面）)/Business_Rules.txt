@@ -1,0 +1,13 @@
+Business Rules
+==============
+
+1. Combines a New/Edit report design; drill-through registers via NODE.js API after confirmation screen.
+
+2. 学生内科相談 count is computed server-side as sum of 学生呼吸器疾患+学生消化器疾患+学生循環器疾患; similarly for 教職員内科相談.
+
+3. 学生血圧測定検尿身体測定 aggregates blood pressure/urine/physical measurement counts.
+
+4. '精神相談' (mental health consultation) field is internally named unchanged but displayed to users as 'メンタル関係'.
+
+5. Print screen accessible via a dedicated PDF print button.
+

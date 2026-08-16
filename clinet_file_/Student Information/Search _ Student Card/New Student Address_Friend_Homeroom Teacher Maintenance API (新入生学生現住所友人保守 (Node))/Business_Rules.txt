@@ -1,0 +1,5 @@
+Business Rules
+==============
+
+1. This staging table feeds into the permanent 002_学生現住所MST / 002_学内友人 / 002_高校担任 masters via the MST登録①/② batch processes, rather than being written to directly by end users on permanent tables.
+

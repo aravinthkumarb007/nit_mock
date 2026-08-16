@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Cognos/R213_Cognos_設計書_【学生情報保守】家族構成.xlsx",
+  "api_or_function_name": "R213 【学生情報保守】家族構成 (Cognos report → Node API: /cmn/familycomposition/u)",
+  "method_or_type": "Cognos update-flow report submitting to Node POST endpoint",
+  "description": "Update-only screen (navigated from the Student Card) for editing up to 5 family members' name, relationship, occupation/school, age, and remarks."
+}
+

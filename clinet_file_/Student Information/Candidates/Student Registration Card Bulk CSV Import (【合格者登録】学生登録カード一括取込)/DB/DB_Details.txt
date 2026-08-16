@@ -1,0 +1,17 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Db2/DB2_設計書_学生登録カード取込.xlsx",
+  "procedure_or_object_name": "pr学生登録カード取込作業処理 / p学生登録カード更新",
+  "schema": "CARATDATA",
+  "tables": [
+    "010_WT_学生登録カード取込",
+    "010_T_学生現住所友人高校担任"
+  ],
+  "key_columns": [
+    "受験番号"
+  ],
+  "description": "pr学生登録カード取込作業処理 reads each row of work table 010_WT_学生登録カード取込 and calls p学生登録カード更新 for each row, which updates 010_T_学生現住所友人高校担任; uses row types 学生登録カード取込作業Row and 学生登録カードRow anchored to those tables."
+}
+

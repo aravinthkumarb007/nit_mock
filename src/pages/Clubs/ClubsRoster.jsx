@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import {
-  Button, Form, Select, Space, Tag, Empty
+  Button, Form, Select, Space, Tag, Empty, Card, Typography, Row, Col, Divider, Tooltip
 } from 'antd';
 import {
-  SearchOutlined, PrinterOutlined, ClearOutlined, PlusOutlined
+  SearchOutlined, PrinterOutlined, ClearOutlined, PlusOutlined, ReadOutlined, TeamOutlined, UserOutlined, RightOutlined
 } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import { mockDb } from '../../services/mockData';
@@ -11,15 +11,10 @@ import { useLanguage } from '../../i18n';
 import { confirmPrint } from '../../utils/confirm';
 
 const { Option } = Select;
-
-const cognosStyle = {
-  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Meiryo, "MS PGothic", sans-serif',
-  fontSize: 13,
-};
+const { Title, Text, Paragraph } = Typography;
 
 const DEPT_LABELS = { M: 'Mechanical (M)', E: 'Electrical (E)', I: 'Information (I)', A: 'Advanced (A)' };
 
-// R223 — Club Member Roster (構成会員名簿)
 export default function ClubsRoster() {
   const { t } = useLanguage();
   const navigate = useNavigate();
@@ -28,15 +23,6 @@ export default function ClubsRoster() {
   const [searched, setSearched] = useState(false);
   const [searchForm] = Form.useForm();
 
-  // Module 5 report (screenBehavior — R223's "Screen input required" tag is
-  // CONFIRMED accurate): R223's own design defines two drill-throughs,
-  // neither previously implemented in this file — clicking a member's
-  // Student ID opens R222's update screen for that row, and a page-level
-  // Add button opens R222's registration screen for a new member. Both use
-  // react-router navigation to /clubs/members (the only navigation pattern
-  // used elsewhere in this Clubs folder — see ClubsMembers.jsx's modal/
-  // route setup), passing the target record via route state so
-  // ClubsMembers.jsx can pre-select/open its edit (or add) modal on load.
   const openMemberEdit = (member) => {
     navigate('/clubs/members', { state: { editMemberId: member.id } });
   };
@@ -54,7 +40,6 @@ export default function ClubsRoster() {
     loadOptions();
   }, [loadOptions]);
 
-  // ── Search / Display ───────────────────────────────────────────────────────
   const handleSearch = (values) => {
     const members = mockDb.getClubMembers();
     let filtered = [...members];
@@ -71,7 +56,6 @@ export default function ClubsRoster() {
       filtered = filtered.filter(m => codesOfType.includes(m.clubCode));
     }
 
-    // Group by club
     const clubMap = {};
     filtered.forEach(m => {
       if (!clubMap[m.clubCode]) {
@@ -80,7 +64,6 @@ export default function ClubsRoster() {
       clubMap[m.clubCode].members.push(m);
     });
 
-    // Sort: captain first within each club
     const positionOrder = {
       'Captain (部長)': 0,
       'Vice-Captain (副部長)': 1,
@@ -120,283 +103,283 @@ export default function ClubsRoster() {
     confirmPrint({ t, detail: t('printRosterDetail'), onOk: () => window.print() });
   };
 
-  // ── Club type options from masters ─────────────────────────────────────────
   const clubTypeOptions = [...new Set(clubOptions.map(c => c.clubType))];
 
-  // ── Print styles injected into <head> ─────────────────────────────────────
-  // (uses @media print to hide non-roster elements)
-
   return (
-    <div style={cognosStyle}>
-      {/* ── Print stylesheet (injected once) ── */}
+    <div style={{ maxWidth: 1280, margin: '0 auto', paddingBottom: 40 }}>
+      {/* ── Print stylesheet ── */}
       <style>{`
         @media print {
           .no-print { display: none !important; }
           .print-section { page-break-inside: avoid; }
           body { font-family: "MS PGothic", Meiryo, sans-serif; font-size: 12pt; }
-          .roster-header-bar { background: #003580 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         }
       `}</style>
 
       {/* ── Page Header ── */}
       <div
-        className="roster-header-bar"
-        style={{
-          background: 'var(--color-primary)',
-          color: '#fff',
-          padding: '6px 12px',
-          marginBottom: 12,
-          fontWeight: 'bold',
-          fontSize: 14,
-        }}
-      >
-        【学内クラブ活動】Club Member Roster (R223) — 構成会員名簿
-      </div>
-
-      {/* ── Search Panel ── */}
-      <div
         className="no-print"
         style={{
-          border: '1px solid var(--color-border)',
-          padding: '10px 14px',
-          marginBottom: 12,
-          background: 'var(--color-bg-container)',
+          background: 'linear-gradient(135deg, #10239e 0%, #1677ff 100%)',
+          color: '#fff',
+          padding: '20px 24px',
+          borderRadius: 12,
+          marginBottom: 24,
+          boxShadow: '0 8px 24px rgba(22, 119, 255, 0.25)',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: 16
         }}
       >
-        <Form form={searchForm} layout="inline" onFinish={handleSearch}>
-          <Form.Item name="clubCode" label={<span style={cognosStyle}>Club Code (クラブコード)</span>}>
-            <Select
-              allowClear
-              showSearch
-              placeholder="All clubs"
-              style={{ width: 220, ...cognosStyle }}
-              optionFilterProp="label"
-            >
-              {clubOptions.map(c => (
-                <Option key={c.clubCode} value={c.clubCode} label={`${c.clubCode} ${c.clubName}`}>
-                  {c.clubCode} — {c.clubName}
-                </Option>
-              ))}
-            </Select>
-          </Form.Item>
-          <Form.Item name="academicYear" label={<span style={cognosStyle}>Academic Year (年度)</span>}>
-            <Select allowClear style={{ width: 120, ...cognosStyle }} placeholder="All years">
-              {['2026', '2025', '2024', '2023'].map(y => (
-                <Option key={y} value={y}>{y}</Option>
-              ))}
-            </Select>
-          </Form.Item>
-          <Form.Item name="clubType" label={<span style={cognosStyle}>Club Type (区分)</span>}>
-            <Select allowClear style={{ width: 160, ...cognosStyle }} placeholder="All types">
-              {clubTypeOptions.map(t => (
-                <Option key={t} value={t}>{t}</Option>
-              ))}
-            </Select>
-          </Form.Item>
-          <Form.Item>
-            <Space>
-              <Button
-                type="primary"
-                htmlType="submit"
-                icon={<SearchOutlined />}
-                style={{ background: '#1a50a1', borderColor: '#1a50a1', ...cognosStyle }}
-              >
-                {t('search')}
-              </Button>
-              <Button
-                onClick={handleShowAll}
-                style={cognosStyle}
-              >
-                All Clubs (全クラブ)
-              </Button>
-              <Button
-                icon={<ClearOutlined />}
-                onClick={handleReset}
-                style={cognosStyle}
-              >
-                {t('reset')}
-              </Button>
-              <Button
-                icon={<PrinterOutlined />}
-                onClick={handlePrint}
-                disabled={grouped.length === 0}
-                style={cognosStyle}
-              >
-                {t('print')}
-              </Button>
-              {/* Module 5 report (screenBehavior): page-level Add button —
-                  drill-through to R222's new-member registration flow.
-                  Previously entirely absent from this screen. */}
-              <Button
-                type="primary"
-                icon={<PlusOutlined />}
-                onClick={openMemberAdd}
-                style={{ background: '#217645', borderColor: '#217645', ...cognosStyle }}
-              >
-                {t('add')}
-              </Button>
-            </Space>
-          </Form.Item>
-        </Form>
+        <div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
+            <Tag color="#ffffff22" style={{ color: '#fff', borderColor: 'transparent', fontWeight: 600 }}>R223</Tag>
+            <Text style={{ color: '#e6f4ff', fontSize: 13 }}>{t('cr_subtitle')}</Text>
+          </div>
+          <Title level={3} style={{ color: '#fff', margin: 0, fontWeight: 700 }}>
+            <ReadOutlined style={{ marginRight: 10 }} />
+            {t('cr_title')}
+          </Title>
+        </div>
+        <Space wrap>
+          <Button
+            type="primary"
+            icon={<PlusOutlined />}
+            size="large"
+            onClick={openMemberAdd}
+            style={{ background: '#52c41a', borderColor: '#52c41a', borderRadius: 8, fontWeight: 600 }}
+          >
+            {t('cmemb_addMember')}
+          </Button>
+          <Button
+            icon={<PrinterOutlined />}
+            size="large"
+            onClick={handlePrint}
+            disabled={grouped.length === 0}
+            style={{ borderRadius: 8, fontWeight: 600 }}
+          >
+            {t('cr_printRoster')}
+          </Button>
+        </Space>
       </div>
+
+      {/* ── Search Panel Card ── */}
+      <Card
+        className="no-print"
+        bordered={false}
+        style={{ borderRadius: 12, marginBottom: 24, boxShadow: '0 4px 16px rgba(0,0,0,0.04)' }}
+        title={<span style={{ fontWeight: 600 }}>{t('cmemb_searchRoster')}</span>}
+      >
+        <Form form={searchForm} layout="vertical" onFinish={handleSearch}>
+          <Row gutter={[16, 8]}>
+            <Col xs={24} sm={12} md={8}>
+              <Form.Item name="clubCode" label={t('sch_colScholarshipNo')}>
+                <Select
+                  allowClear
+                  showSearch
+                  placeholder={t('search')}
+                  optionFilterProp="label"
+                  size="large"
+                >
+                  {clubOptions.map(c => (
+                    <Option key={c.clubCode} value={c.clubCode} label={`${c.clubCode} ${c.clubName}`}>
+                      {c.clubCode} — {c.clubName}
+                    </Option>
+                  ))}
+                </Select>
+              </Form.Item>
+            </Col>
+            <Col xs={24} sm={12} md={8}>
+              <Form.Item name="academicYear" label={t('cm_targetAcademicYear')}>
+                <Select allowClear size="large" placeholder={t('search')}>
+                  {['2026', '2025', '2024', '2023'].map(y => (
+                    <Option key={y} value={y}>{y}</Option>
+                  ))}
+                </Select>
+              </Form.Item>
+            </Col>
+            <Col xs={24} sm={12} md={8}>
+              <Form.Item name="clubType" label={t('sch_type')}>
+                <Select allowClear size="large" placeholder={t('search')}>
+                  {clubTypeOptions.map(t => (
+                    <Option key={t} value={t}>{t}</Option>
+                  ))}
+                </Select>
+              </Form.Item>
+            </Col>
+          </Row>
+
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, marginTop: 8 }}>
+            <Button icon={<ClearOutlined />} onClick={handleReset} style={{ borderRadius: 6 }}>
+              {t('reset')}
+            </Button>
+            <Button onClick={handleShowAll} style={{ borderRadius: 6 }}>
+              {t('ss_all')}
+            </Button>
+            <Button
+              type="primary"
+              htmlType="submit"
+              icon={<SearchOutlined />}
+              style={{ borderRadius: 6, paddingInline: 24, fontWeight: 600 }}
+            >
+              {t('search')}
+            </Button>
+          </div>
+        </Form>
+      </Card>
 
       {/* ── Roster Output ── */}
       {!searched ? (
-        <div
-          style={{
-            textAlign: 'center',
-            color: '#999',
-            padding: '48px 0',
-            border: '1px dashed #ccc',
-          }}
-        >
-          Select a club and click Display, or click All Clubs to show all rosters.
-        </div>
+        <Card bordered={false} style={{ borderRadius: 12, textAlign: 'center', padding: '48px 0', background: '#fafafa' }}>
+          <ReadOutlined style={{ fontSize: 48, color: '#91caff', marginBottom: 12 }} />
+          <Title level={4} style={{ color: '#595959' }}>Search Roster Directory</Title>
+          <Paragraph type="secondary">
+            Select a club code or academic year and click Search, or click <strong>All Clubs</strong> to render all member rosters.
+          </Paragraph>
+        </Card>
       ) : grouped.length === 0 ? (
-        <Empty description={t('noResults')} />
+        <Card bordered={false} style={{ borderRadius: 12, textAlign: 'center', padding: '48px 0' }}>
+          <Empty description={t('noResults')} />
+        </Card>
       ) : (
-        grouped.map((group) => {
-          const clubInfo = clubOptions.find(c => c.clubCode === group.clubCode);
-          return (
-            <div
-              key={group.clubCode}
-              className="print-section"
-              style={{ marginBottom: 28 }}
-            >
-              {/* Club header */}
-              <div
-                style={{
-                  background: '#d0ddf0',
-                  border: '1px solid #7f9db9',
-                  borderBottom: 'none',
-                  padding: '5px 10px',
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
+          {grouped.map((group) => {
+            const clubInfo = clubOptions.find(c => c.clubCode === group.clubCode);
+            return (
+              <Card
+                key={group.clubCode}
+                className="print-section"
+                bordered={false}
+                style={{ borderRadius: 12, boxShadow: '0 4px 20px rgba(0,0,0,0.05)', overflow: 'hidden' }}
+                bodyStyle={{ padding: 0 }}
+              >
+                {/* Header bar */}
+                <div style={{
+                  background: 'linear-gradient(135deg, #e6f4ff 0%, #bae0ff 100%)',
+                  padding: '16px 24px',
+                  borderBottom: '1px solid #91caff',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: 16,
-                }}
-              >
-                <span style={{ fontWeight: 'bold', fontSize: 14 }}>
-                  {group.clubCode} — {group.clubName}
-                </span>
-                {clubInfo && (
-                  <>
-                    <span style={{ color: '#555' }}>
-                      Type: <strong>{clubInfo.clubType}</strong>
-                    </span>
-                    <span style={{ color: '#555' }}>
-                      Location: <strong>{clubInfo.activityLocation}</strong>
-                    </span>
-                    <span style={{ color: '#555' }}>
-                      Advisor: <strong>{clubInfo.advisorName}</strong>
-                    </span>
-                    <span style={{ color: '#555', marginLeft: 'auto' }}>
-                      Total Members: <strong>{group.members.length}</strong>
-                    </span>
-                  </>
-                )}
-              </div>
+                  justifyContent: 'space-between',
+                  flexWrap: 'wrap',
+                  gap: 12
+                }}>
+                  <div>
+                    <Text strong style={{ fontSize: 18, color: '#003a8c' }}>
+                      {group.clubCode} — {group.clubName}
+                    </Text>
+                    {clubInfo && (
+                      <div style={{ marginTop: 4, display: 'flex', gap: 16, flexWrap: 'wrap' }}>
+                        <Text type="secondary" style={{ fontSize: 13 }}>Type: <strong style={{ color: '#1677ff' }}>{clubInfo.clubType}</strong></Text>
+                        <Text type="secondary" style={{ fontSize: 13 }}>Location: <strong style={{ color: '#262626' }}>{clubInfo.activityLocation}</strong></Text>
+                        <Text type="secondary" style={{ fontSize: 13 }}>Advisor: <strong style={{ color: '#262626' }}>{clubInfo.advisorName}</strong></Text>
+                      </div>
+                    )}
+                  </div>
+                  <Tag color="blue" style={{ fontSize: 14, padding: '4px 12px', borderRadius: 12, fontWeight: 700 }}>
+                    {group.members.length} Registered Members
+                  </Tag>
+                </div>
 
-              {/* Member table */}
-              <table
-                style={{
-                  width: '100%',
-                  borderCollapse: 'collapse',
-                  fontSize: 13,
-                  fontFamily: cognosStyle.fontFamily,
-                }}
-              >
-                <thead>
-                  <tr style={{ background: '#eaf0fb' }}>
-                    {[
-                      '#',
-                      'Student ID (学籍番号)',
-                      'Student Name (氏名)',
-                      'Dept. (学科)',
-                      'Grade (学年)',
-                      'Position (役職)',
-                      'Join Date (加入日)',
-                      'Leave Date (退部日)',
-                      'Remarks (備考)',
-                    ].map((h) => (
-                      <th
-                        key={h}
-                        style={{
-                          border: '1px solid #7f9db9',
-                          padding: '4px 8px',
-                          textAlign: 'left',
-                          fontWeight: 'bold',
-                          whiteSpace: 'nowrap',
-                        }}
-                      >
-                        {h}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {group.members.map((m, idx) => (
-                    <tr
-                      key={m.id}
-                      style={{ background: idx % 2 === 0 ? '#fff' : '#f5f8ff' }}
-                    >
-                      <td style={tdStyle}>{idx + 1}</td>
-                      {/* Module 5 report (screenBehavior): Student ID
-                          drill-through to R222's update screen for this
-                          specific member — previously plain text with no
-                          click handler anywhere in this file. */}
-                      <td style={tdStyle}>
-                        <a onClick={() => openMemberEdit(m)} style={{ cursor: 'pointer' }}>
-                          {m.studentId}
-                        </a>
-                      </td>
-                      <td style={tdStyle}>{m.studentName}</td>
-                      <td style={tdStyle}>
-                        <Tag
-                          color={
-                            m.department === 'M' ? 'blue'
-                            : m.department === 'E' ? 'orange'
-                            : m.department === 'I' ? 'green'
-                            : 'default'
-                          }
-                          style={{ fontSize: 11 }}
+                {/* Member table */}
+                <div style={{ overflowX: 'auto' }}>
+                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+                    <thead>
+                      <tr style={{ background: '#fafafa', borderBottom: '2px solid #f0f0f0' }}>
+                        {[
+                          '#',
+                          'Student ID (学籍番号)',
+                          'Student Name (氏名)',
+                          'Dept (学科)',
+                          'Grade (学年)',
+                          'Position (役職)',
+                          'Join Date (加入日)',
+                          'Leave Date (退部日)',
+                          'Remarks (備考)',
+                        ].map((h) => (
+                          <th
+                            key={h}
+                            style={{
+                              padding: '10px 14px',
+                              textAlign: 'left',
+                              fontWeight: 600,
+                              color: '#595959',
+                              whiteSpace: 'nowrap'
+                            }}
+                          >
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {group.members.map((m, idx) => (
+                        <tr
+                          key={m.id}
+                          style={{
+                            borderBottom: '1px solid #f0f0f0',
+                            background: idx % 2 === 0 ? '#fff' : '#fafafa',
+                            transition: 'background 0.2s'
+                          }}
                         >
-                          {DEPT_LABELS[m.department] || m.department}
-                        </Tag>
-                      </td>
-                      <td style={{ ...tdStyle, textAlign: 'center' }}>{m.grade}</td>
-                      <td style={tdStyle}>{m.position}</td>
-                      <td style={tdStyle}>{m.joinDate || '—'}</td>
-                      <td style={tdStyle}>{m.leaveDate || '—'}</td>
-                      <td style={tdStyle}>{m.remarks || '—'}</td>
-                    </tr>
-                  ))}
-                </tbody>
-                <tfoot>
-                  <tr style={{ background: '#eaf0fb' }}>
-                    <td
-                      colSpan={9}
-                      style={{
-                        border: '1px solid #7f9db9',
-                        padding: '4px 10px',
-                        fontWeight: 'bold',
-                        textAlign: 'right',
-                      }}
-                    >
-                      Total (合計): {group.members.length} member{group.members.length !== 1 ? 's' : ''}
-                    </td>
-                  </tr>
-                </tfoot>
-              </table>
-            </div>
-          );
-        })
+                          <td style={{ padding: '10px 14px' }}>{idx + 1}</td>
+                          <td style={{ padding: '10px 14px' }}>
+                            <Tooltip title="Click to edit member details">
+                              <a
+                                onClick={() => openMemberEdit(m)}
+                                style={{
+                                  fontWeight: 600,
+                                  color: '#1677ff',
+                                  cursor: 'pointer',
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: 4
+                                }}
+                              >
+                                {m.studentId} <RightOutlined style={{ fontSize: 10 }} />
+                              </a>
+                            </Tooltip>
+                          </td>
+                          <td style={{ padding: '10px 14px', fontWeight: 600 }}>{m.studentName}</td>
+                          <td style={{ padding: '10px 14px' }}>
+                            <Tag color={m.department === 'M' ? 'blue' : m.department === 'E' ? 'orange' : 'green'}>
+                              {DEPT_LABELS[m.department] || m.department}
+                            </Tag>
+                          </td>
+                          <td style={{ padding: '10px 14px', textAlign: 'center', fontWeight: 600 }}>{m.grade} Year</td>
+                          <td style={{ padding: '10px 14px' }}>
+                            <Tag color={m.position?.includes('Captain') ? 'gold' : 'cyan'}>{m.position}</Tag>
+                          </td>
+                          <td style={{ padding: '10px 14px' }}>{m.joinDate || '—'}</td>
+                          <td style={{ padding: '10px 14px' }}>{m.leaveDate || '—'}</td>
+                          <td style={{ padding: '10px 14px', color: '#8c8c8c' }}>{m.remarks || '—'}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                    <tfoot>
+                      <tr style={{ background: '#f0f5ff', borderTop: '2px solid #adc6ff' }}>
+                        <td
+                          colSpan={9}
+                          style={{
+                            padding: '10px 16px',
+                            fontWeight: 700,
+                            textAlign: 'right',
+                            color: '#1d39c4'
+                          }}
+                        >
+                          Total Active Roster: {group.members.length} Members
+                        </td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+              </Card>
+            );
+          })}
+        </div>
       )}
     </div>
   );
 }
-
-const tdStyle = {
-  border: '1px solid #b5b8c8',
-  padding: '4px 8px',
-  whiteSpace: 'nowrap',
-};

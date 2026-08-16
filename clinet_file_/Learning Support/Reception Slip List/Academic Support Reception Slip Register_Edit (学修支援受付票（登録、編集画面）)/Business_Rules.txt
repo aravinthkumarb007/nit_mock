@@ -1,0 +1,11 @@
+Business Rules
+==============
+
+1. Update screen allows deleting a record via checkbox.
+
+2. SA responder field only enabled/displayed when responder is set to 'SA'.
+
+3. End time must be later than start time, otherwise validation error.
+
+4. Duplicate check flags an error if the record is already registered and not being updated.
+

@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. Student category limited to 1-digit integer, student ID to 8 characters, residence period text to 10 characters, residence card number to 15 characters, alphabet name to 50 characters, special remarks to 80 characters.
+

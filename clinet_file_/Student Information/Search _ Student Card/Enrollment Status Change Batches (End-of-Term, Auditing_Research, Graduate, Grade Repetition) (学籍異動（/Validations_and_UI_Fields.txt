@@ -1,0 +1,11 @@
+Validations & UI Fields
+=======================
+
+1. Caller email must exist in 000_NITAS_ユーザー.
+
+2. FROM/TO date parameters must be valid and FROM <= TO for the applicable procedures.
+
+3. Student category CD1-CD3 parameters: at least one non-null value is required.
+
+4. For the graduate transition batch, 異動種別 parameter must be exactly '修了' or '進級'; anything else is an error, and 異動年月日 is required when 異動種別='修了'.
+

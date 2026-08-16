@@ -1,0 +1,17 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Db2/DB2_設計書_合格者調査票取込.xlsx",
+  "procedure_or_object_name": "pr合格者調査票取込作業処理 / pr合格者調査票更新",
+  "schema": "CARATDATA",
+  "tables": [
+    "010_WT_合格者調査票取込",
+    "010_T_合格者調査票"
+  ],
+  "key_columns": [
+    "受験番号"
+  ],
+  "description": "pr合格者調査票取込作業処理 reads each row of the work table 010_WT_合格者調査票取込 and calls pr合格者調査票更新 for each row, which updates the matching record in 010_T_合格者調査票; uses row types 合格者調査票取込作業Row and 合格者調査票Row anchored to those tables. Aborts and returns an error code/SQLSTATE on the first failure."
+}
+

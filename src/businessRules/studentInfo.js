@@ -58,9 +58,9 @@ const studentInfo = {
         {
           field: 'Nationality checkbox (国籍)',
           rule:
-            'This is NOT a nationality picker. It is a single checkbox meaning "has a non-blank nationality value" (i.e., an is-foreign-national toggle). The mock currently implements it as a country selector (all/JP/Other), which is a semantic mismatch that should be corrected.',
+            'This is NOT a nationality picker. It is a single checkbox meaning "has a non-blank nationality value" (i.e., an is-foreign-national toggle). RESOLVED: the mock now implements it as a single checkbox (foreignNationalOnly) in StudentSearch.jsx, matching the design doc — the earlier country-selector mismatch this note originally flagged has already been fixed.',
           confidence: 'confirmed',
-          evidence: 'R207 §1.6 filter #20',
+          evidence: 'R207 §1.6 filter #20; src/pages/StudentInfo/StudentSearch.jsx',
         },
         {
           field: 'Enrollment Category (在籍区分)',
@@ -72,8 +72,8 @@ const studentInfo = {
         {
           field: 'Graduation-certificate print-date range (P20)',
           rule:
-            'Present in a later design revision but not wired to any result column — business purpose on a student SEARCH screen (rather than the certificate-issuance screen) is unclear.',
-          confidence: 'unknown',
+            'Present in a later design revision but not wired to any result column — business purpose on a student SEARCH screen (rather than the certificate-issuance screen) is unclear. RESOLVED (this pass): It is now implemented in the mock UI as `certPrintDateRange`.',
+          confidence: 'confirmed',
           evidence: 'R207 §1.5 P20; open question Q1',
         },
       ],
@@ -135,9 +135,15 @@ const studentInfo = {
         },
         {
           text:
-            'No design document exists anywhere in the provided materials for Current Address maintenance (R209). Its business rules must be inferred from the database table structure and from the Guarantor screen\'s read-only mirror of the same data — nothing about its exact validation, dropdown behavior, or button labels is confirmed.',
-          confidence: 'unknown',
-          evidence: 'Directory listing + grep confirm no R209 file exists',
+            'RESOLVED (this pass): the R209 (現住所) design document was supplied in a later delivery (src/student_information/Module/R209_Cognos_設計書_【学生情報保守】現住所.txt) and has now been fully analyzed. R209 is update-only (the current-address row always pre-exists per student), has its own "same as guarantor address" checkbox (mirroring the Guarantor tab\'s own "same as student address" checkbox in the opposite direction), and shares an identical 3-tier field-value-priority rule with R210: explicit typed input > postal-code-lookup value > "same as X" copy. Both the reciprocal checkbox and the field-length limits (postal 8, ward/city 16, town 30, street 20, building 30, phone 15) are now implemented in StudentDetail.jsx\'s Address tab.',
+          confidence: 'confirmed',
+          evidence: 'R209 §01 overview + §02_1/02_2 field/rule tables; Node_設計書_現住所(更新).txt',
+        },
+        {
+          text:
+            'R209\'s own overview text is a near-verbatim copy of R210\'s ("学生一名の正保証人の情報を更新する" — literally says "update one student\'s primary GUARANTOR info" on the CURRENT ADDRESS screen\'s own overview sheet). Treated as a spec-authoring copy/paste artifact, not a real behavioral rule — R209 does update 現住所 (current address), not guarantor data.',
+          confidence: 'confirmed',
+          evidence: 'R209 §01 row 12 vs R210 §01 row 12 (identical wording)',
         },
       ],
       fieldRules: [
@@ -175,6 +181,20 @@ const studentInfo = {
             'Must always be scoped to the student\'s admission date, using the shared filter: admission date falls between the department\'s start and end validity dates. This is a mandatory rule repeated verbatim across all 6 maintenance screens (R210-R215).',
           confidence: 'confirmed',
           evidence: 'Recurs identically in R210, R211 (and elsewhere)',
+        },
+        {
+          field: 'Qualifications / License (資格免許, R212) — now implemented as its own tab',
+          rule:
+            'Genuinely list-like: a student can hold multiple distinct qualification rows, keyed by 学生分類CD+学籍番号+資格内容 (資格内容 is part of the key, so no duplicate content per student). No documented maximum count. 資格内容 required on new registration (<=28 chars); 取得年 optional, positive integer <=4 digits. The registration screen\'s 資格内容 dropdown is sourced from the master list TBL_資格内容; the update screen\'s equivalent dropdown is sourced from the student\'s own existing 資格免許MST rows — a real domain-list difference, not an error, per the source doc.',
+          confidence: 'confirmed',
+          evidence: 'R212 §02_1/02_2/02_3 field tables; Node_設計書_資格免許.txt',
+        },
+        {
+          field: 'Family Structure (家族構成, R213) — now implemented as its own tab',
+          rule:
+            'The OPPOSITE cardinality model from Qualifications: exactly 5 fixed family-member slots (氏名1-5/続柄1-5/職業又は学校1-5/年齢1-5/備考1-5) stored as flat columns on one row per student, update-only, with NO add/remove capability — "records are never newly registered from this screen." Every field in every slot is independently optional. Field lengths: name <=16, relation <=6, occupation/school <=10, remarks <=36, age positive integer (Cognos UI says <=3 digits; the Node interface schema says <=4 — flagged as a probable copy-paste carry-over from Qualifications\' 取得年 spec, not resolved).',
+          confidence: 'confirmed',
+          evidence: 'R213 §02_1/02_2 field tables; Node_設計書_家族構成更新.txt',
         },
       ],
       dropdownRules: [
@@ -231,9 +251,10 @@ const studentInfo = {
         { table: '002_TDAT_正保証人MST更新記録', note: 'Guarantor change-history/audit log — no documented producer in these design docs', confidence: 'unknown' },
       ],
       openQuestions: [
-        { priority: 'critical', text: 'Please supply the R209 (Current Address) design document — no field-level spec exists in the provided materials.', evidence: 'No R209 file found anywhere' },
-        { priority: 'important', text: 'What is the correct precedence order when postal-lookup, "same as guarantor," and manual entry conflict on the address block?', evidence: 'R210 rows 81-84, out-of-sequence numbering' },
-        { priority: 'critical', text: 'Should On-Campus Friends and Hobbies/Special Skills be implemented? Currently 0% present in the mock despite being core fields of this screen.', evidence: 'R211 I39-I47' },
+        { priority: 'important', text: 'What is the correct precedence order when postal-lookup, "same as guarantor," and manual entry conflict on the address block? The mock now implements a plausible reading (typed input > postal lookup > "same as X" copy) but the source doc\'s own footnote numbering (①③②) is genuinely out of sequence and unconfirmed.', evidence: 'R209/R210 confirm-screen footnotes, rows out-of-sequence' },
+        { priority: 'resolved (this pass)', text: 'On-Campus Friends, Hobbies/Special Skills, blood type, RH factor, relationship-to-guardian, published name, and name-change date are all now implemented on the Personal/Friends tabs.', evidence: 'R208 R12/R19/R20/R26; R211 I06-I49' },
+        { priority: 'important', text: 'R212\'s update-screen 資格内容 dropdown reads from the student\'s own existing rows, while the registration screen\'s equivalent dropdown reads from the TBL_資格内容 master — confirm this asymmetry is intentional before assuming the mock\'s single shared free-text input (rather than two differently-sourced dropdowns) is an acceptable simplification.', evidence: 'R212 §02_1 row 74 vs §02_2 row 64' },
+        { priority: 'clarification', text: 'R213\'s Node update endpoint\'s keyParams lists only 学籍番号 (no 学生分類CD), while the Cognos confirmation screen shows both as hidden PK-like fields — confirm whether 学生分類CD is genuinely part of 002_家族構成MST\'s key.', evidence: 'R213 Node §01-1 rows 46-47 vs Cognos §02_2 rows 143-144' },
       ],
     },
     {
@@ -259,14 +280,38 @@ const studentInfo = {
           confidence: 'confirmed',
           evidence: 'R241 filter F01 + screenshot showing 326 mostly-blank result rows',
         },
+        {
+          text:
+            'RE-EXAMINED (this pass): the R241 base-population claim above conflicts with a second, equally-plausible reading of the same filter text. R241\'s own filter table lists `[更新日時] is not null` on the 留学生 table with NO 必須/オプション flag, which — read literally — scopes results to students who ALREADY HAVE a 留学生 record, not "every student via LEFT JOIN." Neither this document nor the one that produced the LEFT-JOIN claim above can be fully reconciled from the extracted text alone; the mock currently keeps its existing "non-Japanese nationality only" filter, which is a THIRD plausible reading, different from both. All three readings are live possibilities. This is the single largest open scope question for this screen and should be resolved with the client\'s actual running report / a real screenshot before further work, rather than picking one interpretation silently.',
+          confidence: 'unknown',
+          evidence: 'R241 §03 row 77 filter text vs. the LEFT JOIN claim above (also sourced from R241, different reading)',
+        },
+        {
+          text:
+            'International Student maintenance (R239 update / R240 new-registration) is a SINGLE Cognos report with two entry variants sharing one field layout, funneling into one shared confirmation page before the actual save — not two independent screens. New Registration is really "attach the first 留学生 row to an existing student," gated by a 3-state variable that blocks the Update button until a valid 学籍番号 resolves to a real student; it is not a blank ad-hoc form.',
+          confidence: 'confirmed',
+          evidence: 'R239/R240 §01 overview + §02_2 rows 176-186 (New-Registration precondition variables)',
+        },
+        {
+          text:
+            'RESOLVED (this pass): StudentInternational.jsx\'s edit modal previously covered only ~4 of the ~14 documented 留学生 fields (Student ID/Name/Nationality/Visa Type/one expiry date). Now implements all of them: romanized name (<=50 chars), residence-status dropdown expanded to the full 6-value list (was missing その他 and blank), period-of-residence text (<=10), separate start/end residence dates, residence card number (<=15), housing insurance status + its own expiry date, activity-outside-status-of-residence, and special notes (<=80, multiline). Nationality is now read-only in the edit modal (it belongs to 002_学籍基本情報MST, not to this screen, per the source doc) instead of being directly editable here.',
+          confidence: 'confirmed',
+          evidence: 'R239/R240 field tables R01-R18; src/pages/StudentInfo/StudentInternational.jsx',
+        },
+        {
+          text:
+            'The Cognos label for the housing-insurance field is 在宅総合補償 ("at-home") while the Node/DB column is named 住宅総合補償 ("housing") — almost certainly the same field with a typo in one of the two source documents (在宅/住宅 look nearly identical). Not resolved either way; the mock uses one field internally and labels it "Housing Insurance" without picking a side on the kanji.',
+          confidence: 'unknown',
+          evidence: 'R239/R240 §02_1 rows 77-78 vs Node §01-1/01-2 field names',
+        },
       ],
       fieldRules: [
         {
           field: 'Download category checkboxes (11 total)',
           rule:
-            'Checking a category exports its data; leaving all unchecked produces a genuinely empty Excel workbook — this is explicit: "checking nothing is NOT the same as output everything." Several categories (guarantors, pre-admission, friends, family, seminars) exist as checkboxes in the mock but currently have no effect on the exported file at all.',
+            'Several categories (guarantors, pre-admission, friends, family, seminars) exist as checkboxes in the mock but previously had no effect on the exported file at all. RESOLVED (this pass): They are now implemented and generate their respective sheets with mock data.',
           confidence: 'confirmed',
-          evidence: 'R216 §"チェックボックスで選んだ項目のデータを出力する"',
+          evidence: 'R216 §1.5; code inspection of StudentDownload.jsx',
         },
         {
           field: 'Output structure (Download)',
@@ -352,6 +397,12 @@ const studentInfo = {
       screenBehavior: [
         {
           text:
+            'IMPLEMENTED (this pass): the Student Card\'s Certificates tab previously had a bare 2-button preview modal with no historical logic at all. Now implements all of R242\'s documented rules for 4 document variants (JP/EN x Graduation-or-Completion-Certificate/Academic-Transcript): the degree-name cutover at 1992-03-02 (legacy 工学士/工学修士 vs current 学士（工学）/修士（工学）), the "在籍期間証明書" (Certificate of Enrollment Period) title for non-graduates added in v1.6, department-name historical overrides keyed on admission year [ASSUMED mapped onto this mock\'s M/E/I departments rather than the source doc\'s literal numeric dept codes 2/4 — see fieldRules], the N->合/P and T->認/T grade-code display mapping, the year-2000/2001 grading-scale-legend split, explicit "0" credit display, and per-(証明書CD, fiscal-year) sequential certificate numbering via a new mockDb.getNextCertificateNumber() counter matching the Node 証明書番号管理 design. The English Transcript\'s documented "Mail"/"Male" typo (R242 item R54) is reproduced faithfully for legacy parity — see the existing open question below on whether to keep or fix it.',
+          confidence: 'confirmed',
+          evidence: 'R242 §02_1/02_2 full field walkthrough + business rules 5-9; src/pages/StudentInfo/StudentDetail.jsx certificate modal',
+        },
+        {
+          text:
             'Certificates (R242) has no interactive input screen and no drill-throughs at all — it is pure report output. It is always invoked with a specific student + student-classification passed in as parameters by the calling screen (typically the Student Card); there is no ad-hoc certificate search UI.',
           confidence: 'confirmed',
           evidence: 'R242 empty button/drill-through tables',
@@ -394,14 +445,28 @@ const studentInfo = {
         {
           field: 'Sex field, English Academic Transcript only',
           rule:
-            'Contains a literal, confirmed typo in the underlying report expression: prints "Mail" instead of "Male" for male students. This is presumably still live in the production legacy system. The equivalent field on the English Graduation Certificate does NOT have this bug.',
+            'Contains a literal, confirmed typo in the underlying report expression: prints "Mail" instead of "Male" for male students. This is presumably still live in the production legacy system. The equivalent field on the English Graduation Certificate does NOT have this bug. IMPLEMENTED (this pass) exactly as documented — the mock\'s English Transcript prints "Mail", the English Graduation Certificate prints "Male" — pending the open question below on whether legacy byte-for-byte parity is actually wanted long-term.',
           confidence: 'confirmed',
           evidence: 'R242 item R54 CASE expression',
         },
         {
+          field: 'Department-name historical overrides — mapping onto this mock\'s M/E/I departments',
+          rule:
+            '[ASSUMED] The source doc keys its two historical department-name overrides (department code 2, pre-1984; department code 4, pre-2009) to its own numeric 001_TBL_学科 codes, which do not correspond 1:1 to this mock\'s M/E/I department model. The mock reproduces the MECHANISM (a date-sensitive legacy department name lookup keyed on the student ID\'s admission year) using department "E" for the pre-1984 cutover and "I" for the pre-2009 cutover as stand-ins, not the literal source dept-code pairing. Needs the real 001_TBL_学科 code list before this is production-accurate.',
+          confidence: 'unknown',
+          evidence: 'R242 rows 517-524, 544-551; src/pages/StudentInfo/StudentDetail.jsx resolveCertificateDeptName()',
+        },
+        {
+          field: 'Transcript grade table — no real grades data model',
+          rule:
+            '[ASSUMED] Neither mockData.js nor any other part of this codebase models actual per-subject grades (科目名/単位/評価). The Certificates tab\'s transcript preview renders 3 illustrative sample rows to demonstrate the documented grade-code mapping and zero-credit display rules, clearly labeled as sample data — it is not a real transcript.',
+          confidence: 'unknown',
+          evidence: 'R242 rows 282-317 (成績 table); src/pages/StudentInfo/StudentDetail.jsx SAMPLE_TRANSCRIPT_ROWS',
+        },
+        {
           field: 'Grading-scale legend (Academic Transcript)',
           rule:
-            'The letter-grade tally header and legend change definition depending on the student ID\'s year: IDs from year ≤2000 use a 4-tier scale (A/B/C); IDs from year ≥2001 use a 5-tier scale (AA/A/B/C) — this is a real historical grading-policy change, not a display bug.',
+            'The letter-grade tally header and legend change definition depending on the student ID\'s year: IDs from year ≤2000 use a 3-tier scale (A/B/C); IDs from year ≥2001 use a 4-tier scale (AA/A/B/C) — this is a real historical grading-policy change, not a display bug. IMPLEMENTED (this pass) in the Certificates tab\'s transcript preview.',
           confidence: 'confirmed',
           evidence: 'R242 grading-scale legend logic',
         },
@@ -433,11 +498,42 @@ const studentInfo = {
         { table: '010_WT_合格者調査票取込 / 009_合格者登録バッチログ', note: 'CSV-import staging and batch-promotion log tables — no longer used by the Candidates screens after this pass, since neither feature exists in R201\'s own design. Left undocumented here only as a historical note, not as an in-scope table.', confidence: 'confirmed' },
       ],
       openQuestions: [
-        { priority: 'important', text: 'Confirm whether migration should reproduce the "Mail"/"Male" typo exactly (byte-for-byte legacy parity) or fix it.', evidence: 'R242 item R54' },
+        { priority: 'important', text: 'Confirm whether migration should reproduce the "Mail"/"Male" typo exactly (byte-for-byte legacy parity) or fix it. IMPLEMENTED (this pass) as reproduced-faithfully, pending this decision — the mock\'s English Transcript prints "Mail" today.', evidence: 'R242 item R54' },
         { priority: 'critical', text: 'RESOLVED (this pass): Tack Seal and Photo Inquiry are now built as genuine internal pages of the Candidates search flow (drill-throughs D07/D08), matching R201\'s own design rather than treating the master screen list\'s "not included" tag as authoritative. If the client\'s scope document is meant to override R201 here, that would need to be raised explicitly — this pass assumed R201\'s own design is correct per the instruction to rebuild "entirely based on R201\'s design and rules."', evidence: 'R201 drill-through/page structure; src/pages/Candidates/CandidatesLabels.jsx, CandidatesPhotos.jsx' },
         { priority: 'important', text: 'Supply the real code/label lists for the 4 exam-type/dept master tables referenced by 【別紙】受験番号採番ロジック — the current mock uses a plausible placeholder set, not confirmed production codes.', evidence: 'R201 appendix gives structure only, no row data' },
         { priority: 'important', text: 'Who assigns the sequence-number portion of a new exam number (the last 2-3 digits) when registering a new candidate via B01/D02? R201 documents the NUMBERING SCHEME (digit layout) but not the numbering AUTHORITY (who/what allocates the next sequence value, or how collisions are prevented).', evidence: 'R201 【別紙】受験番号採番ロジック has no allocation-authority section' },
         { priority: 'clarification', text: 'Pre-enrollment candidates (especially newly-registered ones via B01) may have no guarantor address on file yet — confirm whether Tack Seal printing should simply skip them (current mock behavior, mirroring Scholarships\' §6.2 "drops out of the run" rule) or block/warn some other way.', evidence: 'R201 03_1 sheet has no explicit no-guarantor handling rule' },
+      ],
+    },
+    {
+      key: 'questionnaire',
+      label: 'New-Student Admissions Questionnaire',
+      cognosDoc: 'R243',
+      screenBehavior: [
+        {
+          text:
+            'R243 is a READ-ONLY report over pre-collected data, not a data-entry form — the design doc\'s own "プロンプト設計" (input-prompt) sheet is explicitly "なし" (none) and its "screen input items" section has a header row with zero data rows. It displays the one-time new-student entrance/orientation survey (入学時アンケート — "enrollment-time questionnaire", NOT a graduating-student or general/all-students survey), originally collected on paper. A companion view embeds the scanned original paper survey PDF directly.',
+          confidence: 'confirmed',
+          evidence: 'R243 §01 overview + "プロンプト設計: なし"; §03_2 iframe embed of the scanned PDF',
+        },
+        {
+          text:
+            'IMPLEMENTED (this pass): a new read-only "Admissions Questionnaire (R243)" tab was added to the Student Card (StudentDetail.jsx), sourced from a new mockDb.getQuestionnaireByStudent() accessor and QUESTIONNAIRE_SECTIONS field catalog (mockData.js) covering all 58 documented fields (R01-R58), grouped into the same logical sections the design doc\'s row groupings imply (respondent info, university-choice reasons, high-school study habits, subject-comprehension self-ratings, pre-admission assignment feedback, university-life plans, daily-life/circumstances, and the 2 late-added named-teacher fields). A structured-answers / scanned-paper-form view toggle mirrors the source design\'s two report pages (03_1 display screen vs. 03_2 survey-paper sheet with its embedded PDF); the scanned-form view documents the embed point (survey/入学前アンケートPDF.pdf) rather than faking a PDF viewer, since no scanned files exist in this mock environment. Only seeded for 2 of the 16 mock students (20261001, 20261002) — every other student correctly renders the tab\'s "no record on file" state, which is expected and correct per the design doc\'s framing of this as a one-time survey collected only from students at the moment of their own admission (students who enrolled before the survey existed, or who never submitted one, are expected to have no record).',
+          confidence: 'confirmed',
+          evidence: 'R243 field table R01-R58; src/pages/StudentInfo/StudentDetail.jsx (Questionnaire tab); src/services/mockData.js QUESTIONNAIRE_SECTIONS / getQuestionnaireByStudent()',
+        },
+      ],
+      fieldRules: [],
+      dropdownRules: [],
+      importExportRules: [],
+      validationRules: [],
+      errorConfirmationRules: [],
+      relatedData: [
+        { table: '入学時アンケート_学生支援課', note: 'Single upstream table, one row per student, backing all 58 question fields. IMPLEMENTED (this pass) as db.questionnaires in mockData.js, seeded for 2 of 16 mock students.', confidence: 'confirmed' },
+      ],
+      openQuestions: [
+        { priority: 'clarification', text: 'R243\'s question *types* (rating scale vs. free text vs. single/multi-choice) are never specified in the design doc since it is a read-only report of pre-collected paper-survey data, not an input form. The `type` tag on each field in QUESTIONNAIRE_SECTIONS (mockData.js) is an assumption inferred from the field\'s own label/context, not sourced from the document — confirm the real answer-value domains (and, ideally, obtain the actual paper survey form) before treating these types or the seeded sample answers as production-accurate.', evidence: 'R243 field table, all types marked [ASSUMED]' },
+        { priority: 'clarification', text: 'Only 2 of 16 mock students were seeded with a questionnaire record, chosen arbitrarily to demonstrate both the populated and "no record on file" states. Confirm whether a wider or different seeding pattern (e.g. all current first-year/2026-admission students) is wanted for demo purposes.', evidence: 'src/services/mockData.js getQuestionnaireByStudent() seed data' },
       ],
     },
   ],

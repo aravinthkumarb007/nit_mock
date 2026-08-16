@@ -1,0 +1,7 @@
+Validations & UI Fields
+=======================
+
+1. Numeric parameter checks: presence, integer-digit overflow, decimal-digit overflow.
+
+2. Text parameter checks: presence, character length overflow.
+

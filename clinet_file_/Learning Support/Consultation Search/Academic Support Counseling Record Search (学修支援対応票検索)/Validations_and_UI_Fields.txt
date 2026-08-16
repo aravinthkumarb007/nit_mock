@@ -1,0 +1,7 @@
+Validations & UI Fields
+=======================
+
+1. All prompt fields are optional.
+
+2. Search with no criteria returns all records.
+

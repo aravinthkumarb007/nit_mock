@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. P_メールアドレス required; must correspond to an existing user ID in 000_NITAS_ユーザー.
+

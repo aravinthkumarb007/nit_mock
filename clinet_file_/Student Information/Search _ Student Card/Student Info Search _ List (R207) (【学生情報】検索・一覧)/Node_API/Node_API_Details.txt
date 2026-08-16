@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Cognos/R207_Cognos_設計書_【学生情報】検索・一覧.xlsx",
+  "api_or_function_name": "R207 【学生情報】検索・一覧 (Cognos report, report group: システム部/学生支援課/総務課)",
+  "method_or_type": "Cognos report (HTML output, on-demand)",
+  "description": "Main student search/list screen supporting search by student category, department, grade, enrollment category, enrollment status, origin prefecture, guarantor postal code/prefecture/city, student postal code/prefecture/city, student ID (partial/prefix/suffix match), name (kanji/kana), birthdate, sex, nationality, and certificate issue date range. Drills through to the Student Card report (R208) passing student ID/category, and supports bulk print."
+}
+

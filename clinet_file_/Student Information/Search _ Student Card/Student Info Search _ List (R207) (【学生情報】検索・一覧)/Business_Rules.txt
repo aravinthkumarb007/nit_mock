@@ -1,0 +1,13 @@
+Business Rules
+==============
+
+1. Users are restricted to viewing only students belonging to their own department group via a Business View security filter on student category, department, and grade.
+
+2. Enrollment status filter supports three states: enrolled only (在籍F='*'), non-enrolled (在籍F<>'*' or null), or all.
+
+3. Student ID search supports partial, prefix, or suffix matching based on a selectable match-type parameter.
+
+4. Department name displayed depends on the student's admission date falling within a department's effective date range, allowing historical department name changes to display correctly.
+
+5. Nationality checkbox filter only returns students where nationality name is non-null and non-blank.
+

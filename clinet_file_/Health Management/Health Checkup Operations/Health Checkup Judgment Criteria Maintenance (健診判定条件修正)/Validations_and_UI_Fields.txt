@@ -1,0 +1,7 @@
+Validations & UI Fields
+=======================
+
+1. 登録年度 (target year) required, integer up to 4 digits.
+
+2. Threshold numeric fields validated as integer 5 digits, decimal 5 digits max.
+

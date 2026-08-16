@@ -1,0 +1,15 @@
+Business Rules
+==============
+
+1. Output is a printable PDF notification sent to either the student (living together with guardian), the student and guardian separately (living apart), or a research-student-specific layout without blood test items.
+
+2. Layout selection depends on 別居・研究生以外フラグ and 別居フラグ, computed by comparing student's current address vs. guarantor's address (postal code, prefecture, ward/city).
+
+3. Foreign students with prefecture code >= 98 excluded from batch/print unless navigated to directly via drill-through from Student Health Management/Student Card/Health Checkup History.
+
+4. For 学生分類CD = 9 (international students), displayed department name is replaced with '留学生別科' instead of the actual department name.
+
+5. Prompt page shows only the fiscal-year prompt when invoked via drill-through; otherwise shows all prompts for batch mode.
+
+6. Judgment thresholds referenced via 064_TBL_検査判定結果; chest X-ray/ECG/internal medicine findings text is derived with special-case logic.
+

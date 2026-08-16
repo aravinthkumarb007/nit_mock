@@ -1,0 +1,7 @@
+Business Rules
+==============
+
+1. 学籍番号 built as '20' + last 6 digits of 表示学籍番号.
+
+2. Registration timestamp set via fixed value/fnc_JST日時.
+

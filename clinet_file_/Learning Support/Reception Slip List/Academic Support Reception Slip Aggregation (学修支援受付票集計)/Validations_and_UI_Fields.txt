@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. Year parameter is required (passed from Reception Slip List).
+

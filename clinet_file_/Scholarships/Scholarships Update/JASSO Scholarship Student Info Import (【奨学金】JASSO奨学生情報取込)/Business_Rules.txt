@@ -1,0 +1,11 @@
+Business Rules
+==============
+
+1. Accessed from Cognos report R229 button 'CSV取り込み' which transitions to the Node.js CSV import screen.
+
+2. CSV format: comma-separated, Shift-JIS encoding, has header row, expects 51 fields.
+
+3. Validates Origin header, userid, file attributes, row-level checks; truncates and loads 511_WT_JASSO; checks student ID exists in 002_学籍番号管理MST; checks for duplicates; commits and invokes pr_201_奨学金情報登録 if all checks pass.
+
+4. On duplicate data, confirmation dialog allows forced execution (forceexecute=yes) or cancel.
+

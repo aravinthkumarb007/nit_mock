@@ -1,0 +1,9 @@
+Business Rules
+==============
+
+1. When a kana or kanji surname/given name is changed, the previous value is copied into the corresponding 旧氏名 (former name) column; if the previous value was NULL it is stored as an empty string rather than NULL.
+
+2. This screen only supports updates; no new-record creation.
+
+3. 生死区分 (alive/deceased flag) value 9999 is converted to NULL by the Node layer when persisted.
+

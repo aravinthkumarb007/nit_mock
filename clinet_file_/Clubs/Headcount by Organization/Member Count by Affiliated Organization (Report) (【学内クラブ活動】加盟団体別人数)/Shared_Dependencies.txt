@@ -1,0 +1,5 @@
+Shared Dependencies
+===================
+
+1. Aggregates data maintained via Club Master Maintenance screen
+

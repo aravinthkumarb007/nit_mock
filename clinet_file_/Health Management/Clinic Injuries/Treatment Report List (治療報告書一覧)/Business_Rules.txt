@@ -1,0 +1,11 @@
+Business Rules
+==============
+
+1. Lists treatment reports filterable by fiscal year (4/1 cutoff).
+
+2. Displays occurrence date/time, student ID, name, disease name, department, grade.
+
+3. Department display filtered by enrollment date falling within department's active date range.
+
+4. 'Add' button drill-throughs to Treatment Report registration screen (R19).
+

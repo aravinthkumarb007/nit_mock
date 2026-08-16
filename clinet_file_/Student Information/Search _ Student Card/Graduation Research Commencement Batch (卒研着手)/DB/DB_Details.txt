@@ -1,0 +1,20 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Db2/DB2_設計書_5_MST登録_53_卒研着手.xlsx",
+  "procedure_or_object_name": "bt_53_卒研着手",
+  "schema": "CARATDATA",
+  "tables": [
+    "009_卒研着手",
+    "002_学籍番号管理MST",
+    "010_TBL_合格者調査票_処理年度設定"
+  ],
+  "key_columns": [
+    "DB学生分類CD",
+    "DB学籍番号",
+    "卒研着手"
+  ],
+  "description": "Updates 002_学籍番号管理MST's 卒研着手 (graduation research commencement) flag and related fields from the input table 009_卒研着手, restricted to the configured admission year/term via 010_TBL_合格者調査票_処理年度設定."
+}
+

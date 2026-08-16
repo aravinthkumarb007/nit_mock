@@ -1,0 +1,11 @@
+Validations & UI Fields
+=======================
+
+1. Display student ID input limited to 8 characters.
+
+2. Only student type codes 1, 2, or 3 can be registered.
+
+3. Error message shown if the student is already a club member.
+
+4. 役職 (position) field limited to 40 characters.
+

@@ -1,0 +1,9 @@
+Validations & UI Fields
+=======================
+
+1. userid is a required string field on every request.
+
+2. Date fields must conform to YYYYMMDD format.
+
+3. Enrollment category code and enrollment category text limited to 1 and 20 characters respectively; reason limited to 30 characters.
+

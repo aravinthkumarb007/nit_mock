@@ -1,0 +1,9 @@
+Business Rules
+==============
+
+1. Only records with a non-null 更新日時 (last-updated timestamp) on the international student record are shown (i.e., only students who have an international student record at all).
+
+2. Search-match-type parameter governs prefix vs. suffix matching on student ID.
+
+3. Enrollment status filter supports enrolled-only vs. non-enrolled via 在籍F.
+

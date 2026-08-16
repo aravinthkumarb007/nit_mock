@@ -1,0 +1,5 @@
+Validations & UI Fields
+=======================
+
+1. Postal code up to 8 characters, prefecture up to 10 characters/2-digit code, city/ward up to 16 characters, town up to 30 characters, street number up to 20 characters, phone up to 15 characters, friend grade is a positive single-digit integer, homeroom teacher name up to 40 characters.
+

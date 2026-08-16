@@ -1,0 +1,9 @@
+Validations & UI Fields
+=======================
+
+1. Postal code limited to 8 characters.
+
+2. City/ward (区群市) limited to 16 characters, town (町村字) to 30 characters, street number (番地) to 20 characters.
+
+3. Phone number fields limited to 15 characters.
+

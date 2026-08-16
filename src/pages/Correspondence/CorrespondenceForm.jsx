@@ -19,6 +19,8 @@ import {
   FIELD_MAX_LENGTHS,
   validateGraduationYm,
   confirmHeaderText,
+  JOB_TITLE_OPTIONS,
+  GRAD_DEPT_OPTIONS,
 } from './correspondenceLogic';
 
 const PREFECTURES = [
@@ -30,35 +32,16 @@ const PREFECTURES = [
   '98 外国 (Overseas)',
 ];
 
-// Sample high-school master for the school-search widget (R232/R233 I18,
-// TCD_学校住所). Kept small and explicitly labeled sample data — the real
-// master (~6,590 rows per businessRules) is out of scope for this mock.
-const SCHOOL_MASTER = [
-  { cd: '011100', name: '札幌工業高校', pref: '北海道', establishment: '公立', schedule: '全日制' },
-  { cd: '112101', name: '埼玉工業高校', pref: '埼玉県', establishment: '私立', schedule: '全日制' },
-  { cd: '112102', name: '越ヶ谷高等学校', pref: '埼玉県', establishment: '公立', schedule: '全日制' },
-  { cd: '112103', name: '宮代高等学校', pref: '埼玉県', establishment: '公立', schedule: '定時制' },
-  { cd: '130001', name: '日比谷高等学校', pref: '東京都', establishment: '公立', schedule: '全日制' },
-  { cd: '130002', name: '都立工業高校', pref: '東京都', establishment: '公立', schedule: '全日制' },
-  { cd: '141201', name: '横浜翠嵐高校', pref: '神奈川県', establishment: '公立', schedule: '全日制' },
-];
-
-const JOB_TITLE_OPTIONS = [
-  { value: '1', label: '教諭' },
-  { value: '2', label: '教頭' },
-  { value: '3', label: '校長' },
-  { value: '4', label: '非常勤講師' },
-  { value: '9', label: 'その他' },
-];
-
-const DEPT_OPTIONS = [
-  { value: 'M', label: '機械工学科' },
-  { value: 'E', label: '電気電子工学科' },
-  { value: 'I', label: '情報工学科' },
-  { value: 'C', label: '応用化学科' },
-  { value: 'A', label: '建築学科' },
-  { value: 'D', label: 'デザイン学科' },
-];
+// School master for the school-search widget (R232/R233 I18, TCD_学校住所).
+// REBUILT: this used to be a local hardcoded sample list, disconnected from
+// the Alumni/Graduate-Faculty module's own school-master screens (R236/
+// R237). Both R231's D05 drillthrough and R232/R233's B02/D01 confirm this
+// module should search/read the SAME 001_TCD_学校住所 master that Alumni
+// exclusively WRITES via R236/R237 — see businessRules/alumni.js's
+// screenBehavior for the corroborating evidence (3 independent sources
+// agree Module 6 only reads this table, Alumni is its only write path).
+// Now sourced from mockDb.getSchoolMasters() so edits made in Alumni's
+// school-master screen are immediately visible here.
 
 const STOP_OPTIONS = ['発送', '停止', '不明'];
 
@@ -105,6 +88,7 @@ export default function CorrespondenceForm() {
 
   const allDispatches = useMemo(() => mockDb.getDispatches ? mockDb.getDispatches() : [], []);
   const existing = useMemo(() => (isEdit ? allDispatches.find(d => d.id === id) : null), [isEdit, id, allDispatches]);
+  const schoolMaster = useMemo(() => mockDb.getSchoolMasters(), []);
 
   const [deleteRecord, setDeleteRecord] = useState(false); // I02 — Update screen only
 
@@ -158,7 +142,7 @@ export default function CorrespondenceForm() {
     }
   };
 
-  const filteredSchools = SCHOOL_MASTER.filter(
+  const filteredSchools = schoolMaster.filter(
     s => (!schoolKeyword || s.name.includes(schoolKeyword)) && (!schoolPrefFilter || s.pref === schoolPrefFilter)
   );
 
@@ -218,7 +202,7 @@ export default function CorrespondenceForm() {
       jobTitle: (JOB_TITLE_OPTIONS.find(j => j.value === jobTitleCd) || {}).label || '',
       graduationYm: isGrad ? graduationYm : '',
       graduationDeptCd: isGrad ? graduationDeptCd : '',
-      graduationDept: isGrad ? ((DEPT_OPTIONS.find(d => d.value === graduationDeptCd) || {}).label || '') : '',
+      graduationDept: isGrad ? ((GRAD_DEPT_OPTIONS.find(d => d.value === graduationDeptCd) || {}).label || '') : '',
       companyName: isCompany ? companyName : '',
       highSchoolCd: isSchool ? highSchoolCd : '',
       highSchoolName: isSchool ? highSchoolName : '',
@@ -314,7 +298,7 @@ export default function CorrespondenceForm() {
                 </Descriptions.Item>
                 <Descriptions.Item label="卒業学科 (Graduation Department)">
                   <Select allowClear value={graduationDeptCd || undefined} onChange={setGraduationDeptCd} style={{ width: '100%' }} disabled={deleteRecord}>
-                    {DEPT_OPTIONS.map(o => <Select.Option key={o.value} value={o.value}>{o.label}</Select.Option>)}
+                    {GRAD_DEPT_OPTIONS.map(o => <Select.Option key={o.value} value={o.value}>{o.label}</Select.Option>)}
                   </Select>
                 </Descriptions.Item>
               </>
@@ -350,6 +334,16 @@ export default function CorrespondenceForm() {
                         ))}
                         {filteredSchools.length === 0 && <div style={{ color: '#999', fontSize: 12 }}>{t('noResults')}</div>}
                       </Space>
+                      {/* R231 D05 / R232-233 B02+D01: "学校マスタ追加" drills
+                          through to the Alumni module's own school-master
+                          registration screen (R236/R237) — not a local
+                          add-school form. That screen is the ONLY write path
+                          for 001_TCD_学校住所 (see businessRules/alumni.js). */}
+                      <div style={{ marginTop: 8, textAlign: 'right' }}>
+                        <Button size="small" onClick={() => navigate('/alumni/schools/new')}>
+                          学校マスタ追加 (Add New School — opens Alumni module)
+                        </Button>
+                      </div>
                     </div>
                   )}
                 </Descriptions.Item>
@@ -429,7 +423,7 @@ export default function CorrespondenceForm() {
               <Descriptions.Item label="発送分類">{category} {CATEGORY_MAP[category]}</Descriptions.Item>
               <Descriptions.Item label={nameFieldLabel(category)}>{name}</Descriptions.Item>
               {isGrad && <Descriptions.Item label="卒業年月">{graduationYm || '—'}</Descriptions.Item>}
-              {isGrad && <Descriptions.Item label="卒業学科">{(DEPT_OPTIONS.find(d => d.value === graduationDeptCd) || {}).label || '—'}</Descriptions.Item>}
+              {isGrad && <Descriptions.Item label="卒業学科">{(GRAD_DEPT_OPTIONS.find(d => d.value === graduationDeptCd) || {}).label || '—'}</Descriptions.Item>}
               {isCompany && <Descriptions.Item label="会社名・学校名" span={2}>{companyName || '—'}</Descriptions.Item>}
               {isSchool && <Descriptions.Item label="学校名" span={2}>{highSchoolName || '—'}</Descriptions.Item>}
               <Descriptions.Item label="〒">{postalCode || '—'}</Descriptions.Item>

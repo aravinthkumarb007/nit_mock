@@ -1,0 +1,13 @@
+Validations & UI Fields
+=======================
+
+1. File extension must be 'csv'; size must be >0 and <=2MB.
+
+2. Each row must have exactly 28 fields.
+
+3. 受験番号 (exam number) is required (Null不可); other identity/address fields have length limits (e.g., 郵便番号 8 chars numeric+hyphen, 都道府県コード 2-digit numeric, 携帯電話番号/電話番号 15 chars numeric+hyphen, 担任氏名 fields max 40 chars).
+
+4. Existence check: 受験番号 must already exist in 010_T_学生現住所友人高校担任, otherwise the row errors out.
+
+5. Origin header must match configured server origin (HTTP 403 otherwise).
+

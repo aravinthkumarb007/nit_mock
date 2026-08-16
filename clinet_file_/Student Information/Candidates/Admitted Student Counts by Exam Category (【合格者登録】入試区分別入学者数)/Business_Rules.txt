@@ -1,0 +1,11 @@
+Business Rules
+==============
+
+1. Report ID R204, output format Excel, executed on demand.
+
+2. PRM_選択 toggle controls whether the year/term come from the latest processing year master (0) or are freely typed by the user (1).
+
+3. Withdrawn applicants (辞退F='FALSE' excluded... i.e. only non-withdrawn) are excluded from the count (入学辞退者はカウントから外す).
+
+4. Only rows with 学生分類CD<>0 are counted; latest-flag filter (最新フラグ=1 or null) applied on department master to avoid duplicate department names.
+

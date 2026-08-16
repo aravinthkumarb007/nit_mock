@@ -1,0 +1,21 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_学籍履歴保守.xlsx",
+  "procedure_or_object_name": "DB mapping for /mng/academicbackground/*",
+  "schema": "N/A (Node/DB2 mapping)",
+  "tables": [
+    "002_学籍MST",
+    "002_学籍番号管理MST",
+    "002_学籍基本情報"
+  ],
+  "key_columns": [
+    "学生分類CD",
+    "学籍番号",
+    "年月日",
+    "学籍区分CD"
+  ],
+  "description": "Node-to-DB2 mapping backing the enrollment history register/update-delete endpoints: writes to 002_学籍MST (enrollment category, grade, reason, enrolled flag), conditionally propagates the latest values to 002_学籍番号管理MST, and updates 生死区分 on 002_学籍基本情報 (update only, never inserted from this flow)."
+}
+

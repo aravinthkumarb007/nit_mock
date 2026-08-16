@@ -1,0 +1,9 @@
+Validations & UI Fields
+=======================
+
+1. Filter based on graduate-presence flag and mailing category.
+
+2. Optional filters for school code, prefecture, name, school name.
+
+3. 'Print-disallowed exclusion' checkbox filters postal code and mailing stop status.
+

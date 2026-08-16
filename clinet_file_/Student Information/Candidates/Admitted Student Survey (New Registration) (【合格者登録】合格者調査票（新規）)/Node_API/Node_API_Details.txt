@@ -1,0 +1,10 @@
+Node.js API Details
+===================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_合格者調査票（新規登録、更新）( Register Details).xlsx",
+  "api_or_function_name": "/mng/passsurveyreport/i",
+  "method_or_type": "POST",
+  "description": "Registers a new applicant record into 010_T_合格者調査票 by invoking DB2 procedure pr_合格者調査票登録, using bindingParams (学生分類, 学生分類CD, 年度, 旧学籍番号, 入学時期, 受験番号)."
+}
+

@@ -1,0 +1,17 @@
+Database Details
+================
+
+1. {
+  "file": "01_基本設計/Node/Node_設計書_現住所(更新).xlsx",
+  "procedure_or_object_name": "DB mapping for /sss/studentsaddressmaintnance/u",
+  "schema": "N/A (Node/DB2 mapping)",
+  "tables": [
+    "002_学生現住所MST"
+  ],
+  "key_columns": [
+    "学生分類CD",
+    "学籍番号"
+  ],
+  "description": "Node-to-DB2 mapping updating a currently-enrolled student's address record (postal code, prefecture, city/ward, town, street, building, residence type, phone numbers) in 002_学生現住所MST."
+}
+

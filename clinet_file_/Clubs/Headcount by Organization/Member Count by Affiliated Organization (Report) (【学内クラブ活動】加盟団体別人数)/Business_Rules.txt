@@ -1,0 +1,7 @@
+Business Rules
+==============
+
+1. Prompt allows selecting target fiscal year with an Execute button.
+
+2. Report aggregates by affiliated organization showing total headcount, female headcount, and new-student headcount.
+
