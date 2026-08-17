@@ -23,7 +23,7 @@ export default function ReceptionSlipList() {
   const currentFY = dayjs().month() < 3 ? dayjs().year() - 1 : dayjs().year(); // R28 note: FY runs 4/1-3/31
 
   const runSearch = (values) => {
-    const fy = values?.fiscalYear ?? currentFY;
+    const fy = values?.fiscalYear ? Number(values.fiscalYear) : currentFY;
     let rows = mockDb.getReceptionSlips().filter((r) => r.fiscalYear === fy);
 
     if (values) {
@@ -40,7 +40,8 @@ export default function ReceptionSlipList() {
         const matchDateTo = !dTo || r.receiptDate <= dTo.format('YYYY/MM/DD');
         const matchLastKana = !values.lastNameKana || (s && (s.lastNameKana || '').includes(values.lastNameKana.trim()));
         const matchFirstKana = !values.firstNameKana || (s && (s.firstNameKana || '').includes(values.firstNameKana.trim()));
-        return matchId && matchDept && matchGrade && matchTask && matchItem && matchResponder && matchDateFrom && matchDateTo && matchLastKana && matchFirstKana;
+        const matchStudentClass = !values.studentClassCd || values.studentClassCd === 'all' || String(r.studentClassCd) === values.studentClassCd;
+        return matchId && matchDept && matchGrade && matchTask && matchItem && matchResponder && matchDateFrom && matchDateTo && matchLastKana && matchFirstKana && matchStudentClass;
       });
     }
 
@@ -117,19 +118,33 @@ export default function ReceptionSlipList() {
       <SectionCard>
         <Form form={searchForm} onFinish={runSearch} layout="vertical" initialValues={{ fiscalYear: currentFY }}>
           <Row gutter={16}>
+            <Col span={3}>
+              <Form.Item
+                name="fiscalYear"
+                label={t('rsl_fiscalYear')}
+                rules={[
+                  { required: true, message: t('rsl_fyRequired') },
+                  { pattern: /^\d{4}$/, message: t('rsl_fyInvalid') }
+                ]}
+              >
+                <Input maxLength={4} placeholder={String(currentFY)} />
+              </Form.Item>
+            </Col>
             <Col span={4}>
-              <Form.Item name="fiscalYear" label={t('rsl_fiscalYear')} rules={[{ required: true, message: t('rsl_fyRequired') }]}>
+              <Form.Item name="studentClassCd" label={t('ss_studentClass')} initialValue="all">
                 <Select>
-                  {[currentFY - 2, currentFY - 1, currentFY, currentFY + 1].map((y) => (<Select.Option key={y} value={y}>{y}</Select.Option>))}
+                  <Select.Option value="all">{t('ss_allClassifications')}</Select.Option>
+                  <Select.Option value="1">{t('ss_undergraduate')}</Select.Option>
+                  <Select.Option value="2">{t('ss_graduate')}</Select.Option>
                 </Select>
               </Form.Item>
             </Col>
-            <Col span={7}>
+            <Col span={6}>
               <Form.Item name="dateRange" label={t('rsl_dateRange')}>
                 <RangePicker style={{ width: '100%' }} format="YYYY/MM/DD" />
               </Form.Item>
             </Col>
-            <Col span={4}>
+            <Col span={3}>
               <Form.Item name="departmentCd" label={t('cs_department')} initialValue="all">
                 <Select>
                   <Select.Option value="all">{t('ss_allDepartments')}</Select.Option>
@@ -139,7 +154,7 @@ export default function ReceptionSlipList() {
                 </Select>
               </Form.Item>
             </Col>
-            <Col span={4}>
+            <Col span={3}>
               <Form.Item name="grade" label={t('cs_grade')} initialValue="all">
                 <Select>
                   <Select.Option value="all">{t('ss_allGrades')}</Select.Option>

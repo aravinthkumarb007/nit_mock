@@ -88,65 +88,188 @@ export default function ConsultationSearch() {
 
   return (
     <div>
+      <style dangerouslySetInnerHTML={{ __html: `
+        .cs-search-banner {
+          background-color: #b4c7eb;
+          padding: 8px 12px;
+          font-weight: bold;
+          font-size: 15px;
+          color: #000000;
+          border: 1px solid #99b4e6;
+          margin-bottom: 12px;
+        }
+        .cs-grid-container {
+          display: flex;
+          gap: 16px;
+          margin-bottom: 12px;
+        }
+        .cs-panel-box {
+          flex: 1;
+        }
+        .cs-search-table {
+          width: 100%;
+          border-collapse: collapse;
+          border: 1px solid #bbbbbb;
+        }
+        .cs-search-table td {
+          border: 1px solid #bbbbbb;
+          padding: 4px 8px;
+          vertical-align: middle;
+          height: 38px;
+        }
+        .cs-label-cell {
+          background-color: #e8e8e8;
+          width: 140px;
+          color: #333333;
+          font-size: 14px;
+        }
+        .cs-input-cell {
+          background-color: #ffffff;
+        }
+        .cs-header-cell {
+          background-color: #d8d8d8;
+          font-weight: bold;
+          color: #9e4a07;
+          font-size: 14px;
+          height: 38px;
+        }
+        .cs-btn-container {
+          text-align: right;
+          margin-top: 12px;
+        }
+        .cs-search-button {
+          background-color: #1d427d !important;
+          color: #ffffff !important;
+          border: none !important;
+          border-radius: 2px !important;
+          width: 140px;
+          height: 38px;
+          font-weight: bold;
+          font-size: 14px;
+          cursor: pointer;
+        }
+        .cs-search-button:hover {
+          background-color: #2b5fa8 !important;
+        }
+        .cs-input-field {
+          width: 100%;
+          border: 1px solid #ccc;
+          border-radius: 2px;
+          padding: 4px 8px;
+          height: 28px;
+        }
+        .cs-select-field {
+          width: 100%;
+          height: 28px;
+        }
+        .cs-select-field .ant-select-selector {
+          height: 28px !important;
+          padding: 0 8px !important;
+          border-radius: 2px !important;
+          display: flex;
+          align-items: center;
+        }
+        .cs-select-field .ant-select-selection-item {
+          line-height: 26px !important;
+        }
+      `}} />
       <PageHeader title={t('cs_title')} subtitle={t('cs_subtitle')} />
       <SectionCard>
-        <Form form={searchForm} onFinish={handleSearch} layout="vertical">
-          <Row gutter={16}>
-            <Col span={5}>
-              <Form.Item name="studentId" label={t('cs_studentId')}>
-                <Input placeholder="e.g. 20261001" />
-              </Form.Item>
-            </Col>
-            <Col span={5}>
-              <Form.Item name="departmentCd" label={t('cs_department')} initialValue="all">
-                <Select>
-                  <Select.Option value="all">{t('ss_allDepartments')}</Select.Option>
-                  <Select.Option value="M">{t('ss_mechanical')}</Select.Option>
-                  <Select.Option value="E">{t('ss_electrical')}</Select.Option>
-                  <Select.Option value="I">{t('ss_information')}</Select.Option>
-                </Select>
-              </Form.Item>
-            </Col>
-            <Col span={4}>
-              <Form.Item name="grade" label={t('cs_grade')} initialValue="all">
-                <Select>
-                  <Select.Option value="all">{t('ss_allGrades')}</Select.Option>
-                  <Select.Option value="1">{t('ss_grade1')}</Select.Option>
-                  <Select.Option value="2">{t('ss_grade2')}</Select.Option>
-                  <Select.Option value="3">{t('ss_grade3')}</Select.Option>
-                  <Select.Option value="4">{t('ss_grade4')}</Select.Option>
-                </Select>
-              </Form.Item>
-            </Col>
-            <Col span={5}>
-              <Form.Item name="lastNameKana" label={t('cs_lastNameKana')}>
-                <Input placeholder="ヤマダ" />
-              </Form.Item>
-            </Col>
-            <Col span={5}>
-              <Form.Item name="firstNameKana" label={t('cs_firstNameKana')}>
-                <Input placeholder="タロウ" />
-              </Form.Item>
-            </Col>
-          </Row>
-          <Row gutter={16} align="middle">
-            <Col span={5}>
-              <Form.Item name="nonEnrolled" valuePropName="checked" style={{ marginBottom: 0 }}>
-                <Checkbox>{t('cs_nonEnrolled')}</Checkbox>
-              </Form.Item>
-            </Col>
-            <Col span={5}>
-              <Form.Item name="hasHistory" valuePropName="checked" style={{ marginBottom: 0 }}>
-                <Checkbox>{t('cs_hasHistory')}</Checkbox>
-              </Form.Item>
-            </Col>
-            <Col span={14} style={{ textAlign: 'right' }}>
-              <Space>
-                <Button type="primary" htmlType="submit" icon={<SearchOutlined />}>{t('search')}</Button>
-                <Button onClick={handleClear} icon={<ClearOutlined />}>{t('reset')}</Button>
-              </Space>
-            </Col>
-          </Row>
+        <div className="cs-search-banner">
+          {t('cs_banner_title')}
+        </div>
+        <Form form={searchForm} onFinish={handleSearch}>
+          <div className="cs-grid-container">
+            <div className="cs-panel-box">
+              <table className="cs-search-table">
+                <tbody>
+                  <tr>
+                    <td className="cs-label-cell">{t('cs_studentId')}</td>
+                    <td className="cs-input-cell">
+                      <Form.Item name="studentId" style={{ marginBottom: 0 }}>
+                        <Input className="cs-input-field" placeholder="e.g. 20261001" />
+                      </Form.Item>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="cs-label-cell">{t('cs_department')}</td>
+                    <td className="cs-input-cell">
+                      <Form.Item name="departmentCd" initialValue="all" style={{ marginBottom: 0 }}>
+                        <Select className="cs-select-field">
+                          <Select.Option value="all">{t('ss_allDepartments')}</Select.Option>
+                          <Select.Option value="M">{t('ss_mechanical')}</Select.Option>
+                          <Select.Option value="E">{t('ss_electrical')}</Select.Option>
+                          <Select.Option value="I">{t('ss_information')}</Select.Option>
+                        </Select>
+                      </Form.Item>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="cs-label-cell">{t('cs_grade')}</td>
+                    <td className="cs-input-cell">
+                      <Form.Item name="grade" initialValue="all" style={{ marginBottom: 0 }}>
+                        <Select className="cs-select-field">
+                          <Select.Option value="all">{t('ss_allGrades')}</Select.Option>
+                          <Select.Option value="1">{t('ss_grade1')}</Select.Option>
+                          <Select.Option value="2">{t('ss_grade2')}</Select.Option>
+                          <Select.Option value="3">{t('ss_grade3')}</Select.Option>
+                          <Select.Option value="4">{t('ss_grade4')}</Select.Option>
+                        </Select>
+                      </Form.Item>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="cs-label-cell">{t('cs_nonEnrolled')}</td>
+                    <td className="cs-input-cell">
+                      <Form.Item name="nonEnrolled" valuePropName="checked" style={{ marginBottom: 0 }}>
+                        <Checkbox />
+                      </Form.Item>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div className="cs-panel-box">
+              <table className="cs-search-table">
+                <tbody>
+                  <tr>
+                    <td colSpan={2} className="cs-header-cell">{t('cs_furigana_header')}</td>
+                  </tr>
+                  <tr>
+                    <td className="cs-label-cell">{t('cs_lastName')}</td>
+                    <td className="cs-input-cell">
+                      <Form.Item name="lastNameKana" style={{ marginBottom: 0 }}>
+                        <Input className="cs-input-field" placeholder="ヤマダ" />
+                      </Form.Item>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="cs-label-cell">{t('cs_firstName')}</td>
+                    <td className="cs-input-cell">
+                      <Form.Item name="firstNameKana" style={{ marginBottom: 0 }}>
+                        <Input className="cs-input-field" placeholder="タロウ" />
+                      </Form.Item>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="cs-label-cell">{t('cs_counselingHistory')}</td>
+                    <td className="cs-input-cell">
+                      <Form.Item name="hasHistory" valuePropName="checked" style={{ marginBottom: 0 }}>
+                        <Checkbox />
+                      </Form.Item>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="cs-btn-container">
+            <Button type="primary" htmlType="submit" className="cs-search-button">
+              {t('search')}
+            </Button>
+          </div>
         </Form>
       </SectionCard>
 

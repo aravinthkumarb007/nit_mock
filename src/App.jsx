@@ -19,6 +19,7 @@ import CandidatesNew from './pages/Candidates/CandidatesNew';
 import Scholarships from './pages/Scholarships'
 import ConsultationSearch from './pages/AcademicSupport/ConsultationSearch';
 import ConsultationCard from './pages/AcademicSupport/ConsultationCard';
+import SearchList from './pages/AcademicSupport/SearchList';
 import ReceptionSlipList from './pages/AcademicSupport/ReceptionSlipList';
 import ReceptionSlipForm from './pages/AcademicSupport/ReceptionSlipForm';
 import ReceptionSlipSummary from './pages/AcademicSupport/ReceptionSlipSummary';
@@ -98,6 +99,7 @@ export default function App() {
               reached only via a search-result click (drillthrough D1, not
               browsed to directly), matching R25's own design. */}
           <Route path="/learning-support" element={<ConsultationSearch />} />
+          <Route path="/learning-support/search-list" element={<SearchList />} />
           <Route path="/learning-support/card/:studentId" element={<ConsultationCard />} />
           <Route path="/learning-support/reception" element={<ReceptionSlipList />} />
           <Route path="/learning-support/reception/:id" element={<ReceptionSlipForm />} />

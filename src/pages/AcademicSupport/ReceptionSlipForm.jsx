@@ -54,7 +54,6 @@ export default function ReceptionSlipForm() {
         startMin: rec.startMin,
         endHour: rec.endHour,
         endMin: rec.endMin,
-        grade: rec.grade,
         taskCode: rec.taskCode,
         itemCode: rec.itemCode,
         responderCode: rec.responderCode,
@@ -137,7 +136,7 @@ export default function ReceptionSlipForm() {
         durationMin: values.endHour && values.endMin
           ? (parseInt(values.endHour, 10) * 60 + parseInt(values.endMin, 10)) - (parseInt(values.startHour, 10) * 60 + parseInt(values.startMin, 10))
           : null,
-        grade: values.grade,
+        grade: foundStudent ? String(foundStudent.grade) : '',
         taskCode: values.taskCode,
         itemCode: values.itemCode,
         responderCode: values.responderCode,
@@ -219,39 +218,29 @@ export default function ReceptionSlipForm() {
         <SectionCard title={t('rsf_detailsTitle')}>
           <Form form={form} layout="vertical">
             <Row gutter={16}>
-              <Col span={5}>
+              <Col span={6}>
                 <Form.Item name="receiptDate" label={t('rsl_colDate')} rules={[{ required: true, message: t('rsf_dateRequired') }]}>
                   <DatePicker style={{ width: '100%' }} format="YYYY/MM/DD" />
                 </Form.Item>
               </Col>
-              <Col span={3}>
+              <Col span={4}>
                 <Form.Item name="startHour" label={t('rsf_startHour')} rules={[{ required: true, message: t('rsf_required') }]}>
                   <Select>{HOURS.map((h) => (<Select.Option key={h} value={h}>{h}</Select.Option>))}</Select>
                 </Form.Item>
               </Col>
-              <Col span={3}>
+              <Col span={4}>
                 <Form.Item name="startMin" label={t('rsf_startMin')} rules={[{ required: true, message: t('rsf_required') }]}>
                   <Select>{MINUTES.map((m) => (<Select.Option key={m} value={m}>{m}</Select.Option>))}</Select>
                 </Form.Item>
               </Col>
-              <Col span={3}>
+              <Col span={4}>
                 <Form.Item name="endHour" label={t('rsf_endHour')}>
                   <Select allowClear>{HOURS.map((h) => (<Select.Option key={h} value={h}>{h}</Select.Option>))}</Select>
                 </Form.Item>
               </Col>
-              <Col span={3}>
+              <Col span={6}>
                 <Form.Item name="endMin" label={t('rsf_endMin')}>
                   <Select allowClear>{MINUTES.map((m) => (<Select.Option key={m} value={m}>{m}</Select.Option>))}</Select>
-                </Form.Item>
-              </Col>
-              <Col span={4}>
-                <Form.Item name="grade" label={t('cc_grade')}>
-                  <Select allowClear>
-                    <Select.Option value="1">{t('ss_grade1')}</Select.Option>
-                    <Select.Option value="2">{t('ss_grade2')}</Select.Option>
-                    <Select.Option value="3">{t('ss_grade3')}</Select.Option>
-                    <Select.Option value="4">{t('ss_grade4')}</Select.Option>
-                  </Select>
                 </Form.Item>
               </Col>
             </Row>

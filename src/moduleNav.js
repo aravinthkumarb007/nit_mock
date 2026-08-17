@@ -54,6 +54,7 @@ export const moduleNav = [
         // directly, so only the 2 search/list entry points are sidebar items.
     screens: [
       { label: 'Consultation Search', labelKey: 'nav_learning_support_center', labelJp: '学修支援対応票検索', path: '/learning-support' },
+      { label: 'Search/List', labelKey: 'nav_search_list', labelJp: '検索・一覧', path: '/learning-support/search-list' },
       { label: 'Reception Slip List', labelKey: 'nav_reception_slip_list', labelJp: '学修支援受付票一覧', path: '/learning-support/reception' },
     ],
   },
